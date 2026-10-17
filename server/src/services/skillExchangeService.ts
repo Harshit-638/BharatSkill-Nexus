@@ -1,15 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import { resolveDataFilePath } from '../utils/dataPath.js';
 
 const getFilePath = (): string => {
-  const cwd = process.cwd();
-  if (fs.existsSync(path.join(cwd, 'server', 'data', 'skillExchanges.json'))) {
-    return path.join(cwd, 'server', 'data', 'skillExchanges.json');
-  }
-  if (fs.existsSync(path.join(cwd, 'data', 'skillExchanges.json'))) {
-    return path.join(cwd, 'data', 'skillExchanges.json');
-  }
-  return path.resolve(cwd, 'data', 'skillExchanges.json');
+  return resolveDataFilePath('skillExchanges.json');
 };
 
 export interface SkillExchangeItem {
@@ -53,14 +47,19 @@ let memoryExchanges: SkillExchangeItem[] = [];
 export function readSkillExchanges(): SkillExchangeItem[] {
   const filePath = getFilePath();
   try {
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      const data = JSON.parse(raw) as SkillExchangeItem[];
-      memoryExchanges = data;
-      return data;
+    if (!fs.existsSync(filePath)) {
+      console.warn(`[skillExchangeService] Data file missing at resolved path: ${filePath}. Falling back to in-memory store.`);
+      return memoryExchanges;
     }
-  } catch (error) {
-    console.error('Error reading skillExchanges.json:', error);
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    const data = JSON.parse(raw);
+    if (Array.isArray(data)) {
+      memoryExchanges = data as SkillExchangeItem[];
+      return memoryExchanges;
+    }
+    console.error(`[skillExchangeService] Invalid schema in ${filePath}: expected an array, got ${typeof data}`);
+  } catch (error: any) {
+    console.error(`[skillExchangeService] Error reading skillExchanges from ${filePath}:`, error?.message || error);
   }
   return memoryExchanges;
 }
@@ -81,13 +80,15 @@ export function createSkillExchange(item: Omit<SkillExchangeItem, 'id' | 'rating
   exchanges.unshift(newItem);
   memoryExchanges = exchanges;
 
+  const filePath = getFilePath();
   try {
-    const filePath = getFilePath();
-    if (fs.existsSync(path.dirname(filePath))) {
-      fs.writeFileSync(filePath, JSON.stringify(exchanges, null, 2), 'utf-8');
+    const dir = path.dirname(filePath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
     }
-  } catch (e) {
-    console.warn('Could not write skillExchanges to disk, kept in memory:', e);
+    fs.writeFileSync(filePath, JSON.stringify(exchanges, null, 2), 'utf-8');
+  } catch (e: any) {
+    console.warn(`[skillExchangeService] Could not write skillExchanges to ${filePath} (${e?.message || e}), kept in memory store.`);
   }
 
   return newItem;

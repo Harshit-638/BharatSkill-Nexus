@@ -2,16 +2,10 @@ import fs from 'fs';
 import path from 'path';
 import { UserProfile, getUserById } from './userService.js';
 import { verifyAndSettlePayment, X402VerificationResult } from './x402Service.js';
+import { resolveDataFilePath } from '../utils/dataPath.js';
 
 const getServicesFilePath = (): string => {
-  const cwd = process.cwd();
-  if (fs.existsSync(path.join(cwd, 'server', 'data', 'services.json'))) {
-    return path.join(cwd, 'server', 'data', 'services.json');
-  }
-  if (fs.existsSync(path.join(cwd, 'data', 'services.json'))) {
-    return path.join(cwd, 'data', 'services.json');
-  }
-  return path.resolve(cwd, 'data', 'services.json');
+  return resolveDataFilePath('services.json');
 };
 
 export interface AgentServiceItem {
@@ -74,12 +68,19 @@ export interface PremiumReportResult {
 export function readServices(): AgentServiceItem[] {
   const filePath = getServicesFilePath();
   try {
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      return JSON.parse(raw) as AgentServiceItem[];
+    if (!fs.existsSync(filePath)) {
+      console.error(`[paymentService] Data file missing at resolved path: ${filePath}`);
+      return [];
     }
-  } catch (error) {
-    console.error('Error reading services.json:', error);
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) {
+      console.error(`[paymentService] Invalid schema in ${filePath}: expected an array, got ${typeof data}`);
+      return [];
+    }
+    return data as AgentServiceItem[];
+  } catch (error: any) {
+    console.error(`[paymentService] Error reading services from ${filePath}:`, error?.message || error);
   }
   return [];
 }

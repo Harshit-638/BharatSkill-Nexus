@@ -1,16 +1,10 @@
 import fs from 'fs';
 import path from 'path';
+import { resolveDataFilePath } from '../utils/dataPath.js';
 
-// Resolve data directory robustly whether run from root or server dir
+// Resolve data directory deterministically relative to server package root
 const getStorageFilePath = (): string => {
-  const cwd = process.cwd();
-  if (fs.existsSync(path.join(cwd, 'server', 'data'))) {
-    return path.join(cwd, 'server', 'data', 'users.json');
-  }
-  if (fs.existsSync(path.join(cwd, 'data'))) {
-    return path.join(cwd, 'data', 'users.json');
-  }
-  return path.resolve(cwd, 'data', 'users.json');
+  return resolveDataFilePath('users.json');
 };
 
 export interface UserProfile {
@@ -84,17 +78,21 @@ export function calculateProfileStrength(data: Partial<CreateProfileInput>): num
  * Read all user profiles from JSON storage with memory fallback
  */
 export function readUsers(): UserProfile[] {
+  const filePath = getStorageFilePath();
   try {
-    const filePath = getStorageFilePath();
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      const data = JSON.parse(raw) as UserProfile[];
-      if (Array.isArray(data) && data.length > 0) {
-        memoryUsers = data;
-      }
+    if (!fs.existsSync(filePath)) {
+      console.warn(`[userService] Data file missing at resolved path: ${filePath}. Falling back to in-memory store.`);
+      return memoryUsers;
     }
-  } catch (error) {
-    // Silently fall back to memory on serverless environments
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    const data = JSON.parse(raw);
+    if (Array.isArray(data) && data.length > 0) {
+      memoryUsers = data as UserProfile[];
+    } else {
+      console.warn(`[userService] Data file at ${filePath} does not contain a non-empty array. Preserving in-memory store.`);
+    }
+  } catch (error: any) {
+    console.error(`[userService] Error reading users from ${filePath}:`, error?.message || error);
   }
   return memoryUsers;
 }
@@ -104,15 +102,15 @@ export function readUsers(): UserProfile[] {
  */
 export function writeUsers(users: UserProfile[]): void {
   memoryUsers = users;
+  const filePath = getStorageFilePath();
   try {
-    const filePath = getStorageFilePath();
     const dir = path.dirname(filePath);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
     fs.writeFileSync(filePath, JSON.stringify(users, null, 2), 'utf-8');
-  } catch (error) {
-    // Harmless in serverless environment (read-only file system)
+  } catch (error: any) {
+    console.warn(`[userService] Could not persist users to ${filePath} (${error?.message || error}), kept in memory store.`);
   }
 }
 

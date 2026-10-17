@@ -2,16 +2,10 @@ import fs from 'fs';
 import path from 'path';
 import { UserProfile } from './userService.js';
 import { getAnalysisByUserId, AgentAnalysisReport } from './agentAnalysisService.js';
+import { resolveDataFilePath } from '../utils/dataPath.js';
 
 const getOpportunitiesFilePath = (): string => {
-  const cwd = process.cwd();
-  if (fs.existsSync(path.join(cwd, 'server', 'data', 'opportunities.json'))) {
-    return path.join(cwd, 'server', 'data', 'opportunities.json');
-  }
-  if (fs.existsSync(path.join(cwd, 'data', 'opportunities.json'))) {
-    return path.join(cwd, 'data', 'opportunities.json');
-  }
-  return path.resolve(cwd, 'data', 'opportunities.json');
+  return resolveDataFilePath('opportunities.json');
 };
 
 export interface OpportunityPrerequisites {
@@ -67,12 +61,19 @@ export interface OpportunityMatchResult extends Opportunity {
 export function readOpportunities(): Opportunity[] {
   const filePath = getOpportunitiesFilePath();
   try {
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      return JSON.parse(raw) as Opportunity[];
+    if (!fs.existsSync(filePath)) {
+      console.error(`[opportunityService] Data file missing at resolved path: ${filePath}`);
+      return [];
     }
-  } catch (error) {
-    console.error('Error reading opportunities.json:', error);
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) {
+      console.error(`[opportunityService] Invalid schema in ${filePath}: expected an array, got ${typeof data}`);
+      return [];
+    }
+    return data as Opportunity[];
+  } catch (error: any) {
+    console.error(`[opportunityService] Error reading opportunities from ${filePath}:`, error?.message || error);
   }
   return [];
 }

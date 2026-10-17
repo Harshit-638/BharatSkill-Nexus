@@ -1,18 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 import { UserProfile } from './userService.js';
+import { resolveDataFilePath } from '../utils/dataPath.js';
 
-// Resolve analyses data storage path
+// Resolve analyses data storage path deterministically relative to server package root
 const getStorageFilePath = (): string => {
-  const cwd = process.cwd();
-  if (fs.existsSync(path.join(cwd, 'server', 'data'))) {
-    return path.join(cwd, 'server', 'data', 'analyses.json');
-  }
-  if (fs.existsSync(path.join(cwd, 'data'))) {
-    return path.join(cwd, 'data', 'analyses.json');
-  }
-  const fallback = path.resolve(cwd, 'data');
-  return path.join(fallback, 'analyses.json');
+  return resolveDataFilePath('analyses.json');
 };
 
 export interface RoadmapPhase {
@@ -66,17 +59,21 @@ let memoryAnalyses: AgentAnalysisReport[] = [];
  * Read all stored analyses with memory fallback
  */
 export function readAnalyses(): AgentAnalysisReport[] {
+  const filePath = getStorageFilePath();
   try {
-    const filePath = getStorageFilePath();
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      const data = JSON.parse(raw) as AgentAnalysisReport[];
-      if (Array.isArray(data) && data.length > 0) {
-        memoryAnalyses = data;
-      }
+    if (!fs.existsSync(filePath)) {
+      console.warn(`[agentAnalysisService] Data file missing at resolved path: ${filePath}. Falling back to in-memory store.`);
+      return memoryAnalyses;
     }
-  } catch (error) {
-    // Silently fall back to memory on serverless
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    const data = JSON.parse(raw);
+    if (Array.isArray(data) && data.length > 0) {
+      memoryAnalyses = data as AgentAnalysisReport[];
+    } else {
+      console.warn(`[agentAnalysisService] Data file at ${filePath} does not contain a non-empty array. Preserving in-memory store.`);
+    }
+  } catch (error: any) {
+    console.error(`[agentAnalysisService] Error reading analyses from ${filePath}:`, error?.message || error);
   }
   return memoryAnalyses;
 }
@@ -86,15 +83,15 @@ export function readAnalyses(): AgentAnalysisReport[] {
  */
 export function writeAnalyses(analyses: AgentAnalysisReport[]): void {
   memoryAnalyses = analyses;
+  const filePath = getStorageFilePath();
   try {
-    const filePath = getStorageFilePath();
     const dir = path.dirname(filePath);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
     fs.writeFileSync(filePath, JSON.stringify(analyses, null, 2), 'utf-8');
-  } catch (error) {
-    // Harmless in serverless environment
+  } catch (error: any) {
+    console.warn(`[agentAnalysisService] Could not persist analyses to ${filePath} (${error?.message || error}), kept in memory store.`);
   }
 }
 
