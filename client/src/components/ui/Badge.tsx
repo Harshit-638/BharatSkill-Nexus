@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type BadgeVariant = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'outline';
+export type BadgeVariant = 'neutral' | 'brand' | 'violet' | 'coral' | 'success' | 'warning' | 'danger' | 'outline';
 export type BadgeSize = 'sm' | 'md';
 
 interface BadgeProps {
@@ -24,12 +24,14 @@ export const Badge: React.FC<BadgeProps> = ({
   };
 
   const variantClasses = {
-    neutral: 'bg-slate-100 text-slate-700 border border-slate-200',
-    brand: 'bg-blue-50 text-blue-700 border border-blue-200',
-    success: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
-    warning: 'bg-amber-50 text-amber-800 border border-amber-200',
-    danger: 'bg-rose-50 text-rose-800 border border-rose-200',
-    outline: 'bg-white text-slate-700 border border-slate-300',
+    neutral: 'bg-[#E9EDF6] text-[#17213D] border border-[#D6DDEC]',
+    brand: 'bg-[#DDE2FF] text-[#17213D] border border-[#657BFA]/30',
+    violet: 'bg-[#F3E8FF] text-[#6B21A8] border border-[#A18AF5]/30',
+    coral: 'bg-[#FFF3ED] text-[#C2410C] border border-[#FF986B]/40',
+    success: 'bg-[#DCFCE7] text-[#166534] border border-[#86EFAC]',
+    warning: 'bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]',
+    danger: 'bg-[#FEE2E2] text-[#991B1B] border border-[#FCA5A5]',
+    outline: 'bg-transparent text-[#17213D] border border-[#D6DDEC]',
   };
 
   return (

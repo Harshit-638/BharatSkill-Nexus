@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'coral' | 'secondary' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -23,23 +23,24 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const sizeClasses = {
-    sm: 'text-xs px-3 py-1.5 rounded-md gap-1.5 font-medium',
-    md: 'text-sm px-4 py-2 rounded-md gap-2 font-medium',
-    lg: 'text-base px-5 py-2.5 rounded-md gap-2.5 font-semibold',
+    sm: 'text-xs px-3 py-1.5 rounded-lg gap-1.5 font-medium',
+    md: 'text-sm px-4 py-2 rounded-lg gap-2 font-medium',
+    lg: 'text-base px-5 py-2.5 rounded-xl gap-2.5 font-semibold',
   };
 
   const variantClasses = {
-    primary: 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm disabled:bg-blue-300',
-    secondary: 'bg-slate-900 hover:bg-slate-800 text-white shadow-sm disabled:bg-slate-400',
-    outline: 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-sm disabled:bg-slate-100 disabled:text-slate-400',
-    ghost: 'bg-transparent hover:bg-slate-100 text-slate-700 disabled:text-slate-400',
-    danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm disabled:bg-rose-300',
+    primary: 'bg-[#657BFA] hover:bg-[#5266E5] text-white shadow-sm hover:shadow-md disabled:bg-[#657BFA]/40 disabled:shadow-none',
+    coral: 'bg-[#FF986B] hover:bg-[#F28251] text-[#17213D] font-semibold shadow-sm hover:shadow-md disabled:bg-[#FF986B]/40 disabled:shadow-none',
+    secondary: 'bg-[#17213D] hover:bg-[#202E54] text-white border border-[#29385C] shadow-sm disabled:opacity-50',
+    outline: 'bg-white hover:bg-[#E9EDF6] text-[#17213D] border border-[#D6DDEC] shadow-sm disabled:opacity-50',
+    ghost: 'bg-transparent hover:bg-[#E9EDF6] text-[#17213D] disabled:opacity-40',
+    danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm disabled:bg-rose-400',
   };
 
   return (
     <button
       disabled={disabled || isLoading}
-      className={`inline-flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer disabled:cursor-not-allowed ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
+      className={`inline-flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-accent-blue/30 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:active:scale-100 ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
       {...props}
     >
       {isLoading ? (

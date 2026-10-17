@@ -26,19 +26,19 @@ export const SkillChip: React.FC<SkillChipProps> = ({
 }) => {
   const statusStyles: Record<SkillStatus, { container: string; icon: React.ReactNode }> = {
     matched: {
-      container: 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100',
-      icon: <Check className="w-3.5 h-3.5 text-emerald-700 stroke-[2.5]" />,
+      container: 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC] hover:bg-[#BBF7D0]',
+      icon: <Check className="w-3.5 h-3.5 text-[#166534] stroke-[2.5]" />,
     },
     gap: {
-      container: 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100',
-      icon: <AlertTriangle className="w-3.5 h-3.5 text-amber-700 stroke-[2.5]" />,
+      container: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A] hover:bg-[#FDE68A]',
+      icon: <AlertTriangle className="w-3.5 h-3.5 text-[#92400E] stroke-[2.5]" />,
     },
     missing: {
-      container: 'bg-rose-50 text-rose-900 border-rose-200 hover:bg-rose-100',
-      icon: <X className="w-3.5 h-3.5 text-rose-700 stroke-[2.5]" />,
+      container: 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5] hover:bg-[#FECACA]',
+      icon: <X className="w-3.5 h-3.5 text-[#991B1B] stroke-[2.5]" />,
     },
     neutral: {
-      container: 'bg-white text-slate-800 border-slate-200 hover:border-slate-300 hover:bg-slate-50',
+      container: 'bg-white text-[#17213D] border-[#D6DDEC] hover:border-[#657BFA]/40 hover:bg-[#E9EDF6]/50',
       icon: null,
     },
   };
@@ -49,14 +49,14 @@ export const SkillChip: React.FC<SkillChipProps> = ({
     return (
       <span
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
           onClick ? 'cursor-pointer' : ''
         } ${current.container} ${className}`}
       >
         {current.icon}
         <span>{name}</span>
         {evidenceCount !== undefined && evidenceCount > 0 && (
-          <span className="text-[10px] text-slate-500 font-normal">
+          <span className="text-[10px] text-[#53617B] font-normal">
             ({evidenceCount})
           </span>
         )}
@@ -74,16 +74,16 @@ export const SkillChip: React.FC<SkillChipProps> = ({
       <div className="flex items-center gap-2">
         {current.icon}
         <div>
-          <div className="text-xs font-semibold leading-tight">{name}</div>
-          {level && <div className="text-[11px] text-slate-500">{level}</div>}
+          <div className="text-xs font-semibold leading-tight text-[#17213D]">{name}</div>
+          {level && <div className="text-[11px] text-[#53617B]">{level}</div>}
         </div>
       </div>
 
       {(evidenceCount !== undefined || confidence) && (
-        <div className="flex items-center gap-1 text-[11px] text-slate-500 shrink-0">
+        <div className="flex items-center gap-1 text-[11px] text-[#53617B] shrink-0">
           {confidence === 'High' && (
             <span title="High Evidence Confidence">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#166534]" />
             </span>
           )}
           {evidenceCount !== undefined && (

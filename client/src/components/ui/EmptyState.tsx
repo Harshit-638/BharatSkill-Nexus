@@ -20,15 +20,15 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <div
-      className={`p-10 text-center flex flex-col items-center justify-center bg-white rounded-xl border border-dashed border-slate-300 ${className}`}
+      className={`p-10 text-center flex flex-col items-center justify-center bg-white rounded-card border border-dashed border-[#D6DDEC] ${className}`}
     >
       {icon && (
-        <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 flex items-center justify-center mb-3">
+        <div className="w-12 h-12 rounded-xl bg-[#E9EDF6] border border-[#D6DDEC] text-[#657BFA] flex items-center justify-center mb-3">
           {icon}
         </div>
       )}
-      <h4 className="text-base font-semibold text-slate-900">{title}</h4>
-      <p className="text-xs text-slate-500 max-w-sm mt-1 mb-5 leading-relaxed">
+      <h4 className="text-base font-semibold text-[#17213D]">{title}</h4>
+      <p className="text-xs text-[#53617B] max-w-sm mt-1 mb-5 leading-relaxed">
         {description}
       </p>
       {actionText && onAction && (

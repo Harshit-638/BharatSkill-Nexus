@@ -147,38 +147,38 @@ export const SkillGraph3D: React.FC<{ className?: string }> = ({ className = '' 
       case 'student':
         return 'fill-slate-900 stroke-blue-500 stroke-2';
       case 'skill':
-        return isFocus ? 'fill-blue-600 stroke-blue-300 stroke-2' : 'fill-blue-50 stroke-blue-600 stroke-2';
+        return isFocus ? 'fill-[#657BFA] stroke-[#DDE2FF] stroke-2' : 'fill-[#DDE2FF] stroke-[#657BFA] stroke-2';
       case 'evidence':
-        return isFocus ? 'fill-emerald-600 stroke-emerald-300 stroke-2' : 'fill-emerald-50 stroke-emerald-600 stroke-2';
+        return isFocus ? 'fill-emerald-600 stroke-emerald-200 stroke-2' : 'fill-emerald-50 stroke-emerald-600 stroke-2';
       case 'opportunity':
-        return isFocus ? 'fill-amber-600 stroke-amber-300 stroke-2' : 'fill-amber-50 stroke-amber-600 stroke-2';
+        return isFocus ? 'fill-[#FF986B] stroke-[#FFF3ED] stroke-2' : 'fill-[#FFF3ED] stroke-[#FF986B] stroke-2';
     }
   };
 
   return (
-    <div className={`bg-white rounded-xl border border-slate-200 p-6 space-y-4 shadow-sm ${className}`}>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+    <div className={`bg-white rounded-card border border-[#D6DDEC] p-6 space-y-4 shadow-sm ${className}`}>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D6DDEC]">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 uppercase tracking-wider mb-0.5">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#657BFA] uppercase tracking-wider mb-0.5">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Interactive 3D Skill Graph</span>
           </div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[#17213D]">
             Skill & Evidence Knowledge Map
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#53617B]">
             Hover and click nodes to explore the verified relationships between your skills, evidence proofs, and target opportunities.
           </p>
         </div>
 
         {/* Legend */}
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#53617B]">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-900 border border-blue-500" />
-            <span>Student</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#17213D] border border-[#657BFA]" />
+            <span className="text-[#17213D] font-medium">Student</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-100 border border-blue-600" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#DDE2FF] border border-[#657BFA]" />
             <span>Skills</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -186,14 +186,14 @@ export const SkillGraph3D: React.FC<{ className?: string }> = ({ className = '' 
             <span>Evidence</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-100 border border-amber-600" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FFF3ED] border border-[#FF986B]" />
             <span>Opportunity</span>
           </div>
         </div>
       </div>
 
       {/* 3D Depth Interactive Canvas Container */}
-      <div className="perspective-1000 relative w-full h-[380px] sm:h-[420px] bg-slate-50/70 rounded-xl border border-slate-200 overflow-hidden select-none">
+      <div className="perspective-1000 relative w-full h-[380px] sm:h-[420px] bg-[#E9EDF6]/40 rounded-card border border-[#D6DDEC] overflow-hidden select-none">
         {/* SVG connection lines with depth styling */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none">
           {GRAPH_NODES.flatMap((node) =>
@@ -211,7 +211,7 @@ export const SkillGraph3D: React.FC<{ className?: string }> = ({ className = '' 
                   y1={`${node.y}%`}
                   x2={`${target.x}%`}
                   y2={`${target.y}%`}
-                  stroke={connectedToFocus ? '#2563EB' : isDimmed ? '#E2E8F0' : '#CBD5E1'}
+                  stroke={connectedToFocus ? '#657BFA' : isDimmed ? '#D6DDEC' : '#A3B4D4'}
                   strokeWidth={connectedToFocus ? 2.5 : 1.2}
                   strokeDasharray={node.category === 'opportunity' || target.category === 'opportunity' ? '4 4' : undefined}
                   className="transition-all duration-300"
@@ -249,18 +249,18 @@ export const SkillGraph3D: React.FC<{ className?: string }> = ({ className = '' 
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold shadow-sm transition-all duration-200 ${
                   node.category === 'student'
-                    ? 'bg-slate-900 text-white ring-4 ring-blue-500/30'
+                    ? 'bg-[#17213D] text-white ring-4 ring-[#657BFA]/30'
                     : node.category === 'skill'
                     ? isSelected
-                      ? 'bg-blue-600 text-white shadow-md'
-                      : 'bg-white text-blue-800 border-2 border-blue-600 hover:border-blue-700'
+                      ? 'bg-[#657BFA] text-white shadow-md'
+                      : 'bg-white text-[#17213D] border-2 border-[#657BFA] hover:border-[#657BFA]'
                     : node.category === 'evidence'
                     ? isSelected
                       ? 'bg-emerald-600 text-white shadow-md'
                       : 'bg-white text-emerald-800 border-2 border-emerald-600'
                     : isSelected
-                    ? 'bg-amber-600 text-white shadow-md'
-                    : 'bg-white text-amber-800 border-2 border-amber-600'
+                    ? 'bg-[#FF986B] text-white shadow-md'
+                    : 'bg-white text-[#FF986B] border-2 border-[#FF986B]'
                 }`}
               >
                 {node.category === 'student' ? (
@@ -278,8 +278,8 @@ export const SkillGraph3D: React.FC<{ className?: string }> = ({ className = '' 
               <span
                 className={`mt-1 text-[11px] font-semibold whitespace-nowrap px-2 py-0.5 rounded transition-colors ${
                   isSelected
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-white/90 text-slate-800 border border-slate-200 shadow-xs'
+                    ? 'bg-[#17213D] text-white'
+                    : 'bg-white/95 text-[#17213D] border border-[#D6DDEC] shadow-xs'
                 }`}
               >
                 {node.label}
@@ -289,11 +289,11 @@ export const SkillGraph3D: React.FC<{ className?: string }> = ({ className = '' 
         })}
 
         {/* Selected Node Details Card (Bottom Overlay) */}
-        <div className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl p-3.5 shadow-md z-20 animate-fade-in-up">
+        <div className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-sm border border-[#D6DDEC] rounded-card p-3.5 shadow-md z-20 animate-fade-in-up">
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 mb-0.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#53617B]">
                   {activeNode.typeLabel}
                 </span>
                 {activeNode.confidence && (
@@ -302,11 +302,11 @@ export const SkillGraph3D: React.FC<{ className?: string }> = ({ className = '' 
                   </Badge>
                 )}
               </div>
-              <h4 className="text-sm font-bold text-slate-900">{activeNode.label}</h4>
-              <p className="text-xs text-slate-600 mt-0.5 leading-snug">{activeNode.detail}</p>
+              <h4 className="text-sm font-bold text-[#17213D]">{activeNode.label}</h4>
+              <p className="text-xs text-[#53617B] mt-0.5 leading-snug">{activeNode.detail}</p>
             </div>
 
-            <span className="text-[11px] text-blue-600 font-semibold shrink-0">
+            <span className="text-[11px] text-[#657BFA] font-semibold shrink-0">
               {activeNode.connections.length} Links
             </span>
           </div>
