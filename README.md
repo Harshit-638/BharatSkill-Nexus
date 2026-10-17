@@ -111,7 +111,7 @@ BharatSkill Nexus operates on the **`x402-avm`** standard for internet-native mi
 ### 2. Installation
 Clone the repository and install all dependencies:
 ```bash
-git clone https://github.com/ABESAbhishek/BharatSkill-Nexus.git
+git clone https://github.com/Harshit-638/BharatSkill-Nexus.git
 cd BharatSkill-Nexus
 npm install
 ```
