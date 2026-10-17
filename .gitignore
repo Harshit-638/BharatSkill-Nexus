@@ -37,3 +37,15 @@ lerna-debug.log*
 .parcel-cache/
 .turbo/
 .eslintcache
+
+# Additional environment files
+.env.*
+!.env.example
+
+# Local data and secrets
+*.pem
+*.key
+
+# Local debug files
+.DS_Store
+Thumbs.db

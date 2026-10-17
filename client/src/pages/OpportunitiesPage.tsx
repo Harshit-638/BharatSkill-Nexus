@@ -1,346 +1,272 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { 
-  Flame, 
-  TrendingUp, 
-  Lock, 
-  Compass, 
-  Heart, 
-  Sparkles, 
-  RefreshCw, 
-  Layers, 
-  Target, 
-  User, 
+import { useNavigate } from 'react-router-dom';
+import {
+  Search,
+  Filter,
+  Briefcase,
+  Trophy,
+  CheckCircle2,
+  Calendar,
+  Layers,
+  Sparkles,
   ArrowRight,
-  AlertCircle
+  RefreshCw
 } from 'lucide-react';
-import { 
-  UserProfile, 
-  OpportunityMatchResult, 
-  OpportunityStats, 
-  OpportunityFilterState 
-} from '../types/api';
+import { useUser } from '../context/UserContext';
+import { OpportunityMatchResult, OpportunityStats } from '../types/api';
 import { fetchMatchedOpportunities } from '../services/api';
-import OpportunityHero from '../components/opportunities/OpportunityHero';
-import OpportunityFilter from '../components/opportunities/OpportunityFilter';
 import OpportunityCard from '../components/opportunities/OpportunityCard';
 import OpportunityDetailModal from '../components/opportunities/OpportunityDetailModal';
-import ApplicationPrepModal from '../components/opportunities/ApplicationPrepModal';
-
-const SAVED_OPPS_KEY = 'bsn_saved_opportunities';
-
-type ActiveSectionTab = 'best-matches' | 'trending' | 'unlock-growth' | 'explore-paths' | 'saved';
+import Button from '../components/ui/Button';
+import Badge from '../components/ui/Badge';
+import EmptyState from '../components/ui/EmptyState';
 
 export const OpportunitiesPage: React.FC = () => {
-  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const { user } = useUser();
+  const navigate = useNavigate();
+
   const [opportunities, setOpportunities] = useState<OpportunityMatchResult[]>([]);
   const [stats, setStats] = useState<OpportunityStats>({
     totalOpportunities: 0,
     bestMatchScore: 0,
     unlockedCount: 0,
-    topInDemandSkills: []
+    topInDemandSkills: [],
   });
-
   const [isLoading, setIsLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<ActiveSectionTab>('best-matches');
-  const [savedIds, setSavedIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem(SAVED_OPPS_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch (e) {
-      return [];
-    }
-  });
 
-  // Filter State
-  const [filterState, setFilterState] = useState<OpportunityFilterState>({
-    searchQuery: '',
-    category: 'All',
-    minMatchScore: 0,
-    experienceLevel: 'All',
-    location: 'All',
-  });
+  // Search & Filters
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedSkill, setSelectedSkill] = useState('All');
+  const [selectedLevel, setSelectedLevel] = useState('All');
+  const [selectedMode, setSelectedMode] = useState('All');
+  const [minMatch, setMinMatch] = useState<number>(0);
 
-  // Modal states
+  // Modal State
   const [selectedOpportunity, setSelectedOpportunity] = useState<OpportunityMatchResult | null>(null);
-  const [detailModalOpen, setDetailModalOpen] = useState(false);
-  const [prepModalOpen, setPrepModalOpen] = useState(false);
 
-  // Load User Profile & Run Matching
   useEffect(() => {
-    const saved = localStorage.getItem('bsn_user_profile');
-    let currentProfile: UserProfile | null = null;
-
-    if (saved) {
-      try {
-        currentProfile = JSON.parse(saved) as UserProfile;
-        setProfile(currentProfile);
-      } catch (e) {
-        console.error('Failed to parse user profile:', e);
-      }
-    }
-
-    // Run matching on backend
     setIsLoading(true);
-    fetchMatchedOpportunities(currentProfile)
-      .then(res => {
+    fetchMatchedOpportunities(user)
+      .then((res) => {
         if (res.data) {
           setOpportunities(res.data);
-          if (res.stats) {
-            setStats(res.stats);
-          }
+          if (res.stats) setStats(res.stats);
         }
       })
-      .catch(err => console.error('Failed to match opportunities:', err))
+      .catch((err) => {
+        console.error('Failed to load opportunities:', err);
+      })
       .finally(() => setIsLoading(false));
-  }, []);
+  }, [user]);
 
-  // Sync saved IDs to localStorage
-  const handleToggleSave = (id: string) => {
-    setSavedIds(prev => {
-      let updated: string[];
-      if (prev.includes(id)) {
-        updated = prev.filter(item => item !== id);
-      } else {
-        updated = [...prev, id];
-      }
-      localStorage.setItem(SAVED_OPPS_KEY, JSON.stringify(updated));
-      return updated;
-    });
-  };
+  const categories = ['All', 'Hackathon', 'Internship', 'Open Source', 'Bounty', 'Fellowship'];
+  const skillFilters = ['All', 'React', 'JavaScript', 'Python', 'C++', 'REST APIs', 'Node.js'];
+  const levelFilters = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 
-  const handleUpdateFilter = (updates: Partial<OpportunityFilterState>) => {
-    setFilterState(prev => ({ ...prev, ...updates }));
-  };
-
-  const handleResetFilters = () => {
-    setFilterState({
-      searchQuery: '',
-      category: 'All',
-      minMatchScore: 0,
-      experienceLevel: 'All',
-      location: 'All',
-    });
-  };
-
-  const handleViewDetails = (opp: OpportunityMatchResult) => {
-    setSelectedOpportunity(opp);
-    setDetailModalOpen(true);
-  };
-
-  const handlePrepareApply = (opp: OpportunityMatchResult) => {
-    setSelectedOpportunity(opp);
-    setPrepModalOpen(true);
-  };
-
-  // 1. Filter opportunities by search and dropdowns
+  // Filter logic
   const filteredOpportunities = useMemo(() => {
-    return opportunities.filter(opp => {
-      // Search filter
-      if (filterState.searchQuery.trim()) {
-        const query = filterState.searchQuery.toLowerCase().trim();
-        const matchesText = 
-          opp.title.toLowerCase().includes(query) ||
-          opp.organization.toLowerCase().includes(query) ||
-          opp.category.toLowerCase().includes(query) ||
-          opp.description.toLowerCase().includes(query) ||
-          opp.requiredSkills.some(s => s.toLowerCase().includes(query));
-
-        if (!matchesText) return false;
+    return opportunities.filter((opp) => {
+      // Search text
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const matchesTitle = opp.title.toLowerCase().includes(q);
+        const matchesOrg = opp.organization.toLowerCase().includes(q);
+        const matchesSkills = opp.requiredSkills.some((s) => s.toLowerCase().includes(q));
+        if (!matchesTitle && !matchesOrg && !matchesSkills) return false;
       }
 
-      // Category filter
-      if (filterState.category !== 'All' && opp.category !== filterState.category) {
+      // Category
+      if (selectedCategory !== 'All' && opp.category !== selectedCategory) {
         return false;
       }
 
-      // Min Match Score filter
-      if (filterState.minMatchScore > 0 && opp.matchPercentage < filterState.minMatchScore) {
+      // Skill
+      if (selectedSkill !== 'All' && !opp.requiredSkills.includes(selectedSkill)) {
         return false;
       }
 
-      // Experience Level filter
-      if (filterState.experienceLevel !== 'All') {
-        const oppLevel = opp.experienceLevel.toLowerCase();
-        const filterLvl = filterState.experienceLevel.toLowerCase();
-        if (!oppLevel.includes('all') && oppLevel !== filterLvl) {
-          return false;
-        }
+      // Level
+      if (selectedLevel !== 'All' && opp.difficulty !== selectedLevel) {
+        return false;
       }
 
-      // Location filter
-      if (filterState.location !== 'All') {
-        const isRemote = opp.location.toLowerCase().includes('remote');
-        if (filterState.location === 'Remote' && !isRemote) return false;
-        if (filterState.location === 'Hybrid' && isRemote && !opp.location.toLowerCase().includes('hybrid')) return false;
+      // Mode
+      if (selectedMode !== 'All') {
+        if (selectedMode === 'Remote' && !opp.location.toLowerCase().includes('remote')) return false;
+        if (selectedMode === 'Hybrid' && !opp.location.toLowerCase().includes('hybrid')) return false;
+      }
+
+      // Min Match
+      if (opp.matchPercentage < minMatch) {
+        return false;
       }
 
       return true;
     });
-  }, [opportunities, filterState]);
-
-  // 2. Segment by Section Tabs
-  const displayedOpportunities = useMemo(() => {
-    switch (activeTab) {
-      case 'best-matches':
-        // Opportunities with high match score (>= 65%)
-        return filteredOpportunities.filter(o => o.matchPercentage >= 65);
-      case 'trending':
-        return filteredOpportunities.filter(o => o.trending || o.featured);
-      case 'unlock-growth':
-        // Opportunities that are locked or where user is 1-2 skills away
-        return filteredOpportunities.filter(o => o.isLocked || o.skillsAway > 0);
-      case 'explore-paths':
-        // Cross-domain or emerging opportunities
-        return filteredOpportunities.filter(o => o.matchPercentage < 75 && !o.isLocked);
-      case 'saved':
-        return filteredOpportunities.filter(o => savedIds.includes(o.id));
-      default:
-        return filteredOpportunities;
-    }
-  }, [filteredOpportunities, activeTab, savedIds]);
-
-  const SECTION_TABS = [
-    { id: 'best-matches', label: 'Best Matches For You', icon: Flame, badge: `${opportunities.filter(o => o.matchPercentage >= 65).length}` },
-    { id: 'trending', label: 'Trending Opportunities', icon: TrendingUp, badge: `${opportunities.filter(o => o.trending).length}` },
-    { id: 'unlock-growth', label: 'Unlock With Growth', icon: Lock, badge: `${opportunities.filter(o => o.isLocked || o.skillsAway > 0).length}` },
-    { id: 'explore-paths', label: 'Explore New Paths', icon: Compass, badge: null },
-    { id: 'saved', label: 'Saved Opportunities', icon: Heart, badge: `${savedIds.length}` },
-  ];
+  }, [opportunities, searchQuery, selectedCategory, selectedSkill, selectedLevel, selectedMode, minMatch]);
 
   return (
-    <div className="flex-1 flex flex-col bg-slate-950 text-slate-100 min-h-screen">
-      
-      {/* 1. Hero Banner with Counters */}
-      <OpportunityHero stats={stats} userName={profile?.name} />
-
-      {/* Main Content Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full flex-1">
-        
-        {/* Guest Warning / Profile Sync Banner */}
-        {!profile && (
-          <div className="mb-8 p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div className="flex items-center space-x-3">
-              <div className="p-2 rounded-xl bg-blue-500/20 text-blue-400">
-                <User className="w-4 h-4" />
-              </div>
-              <div>
-                <strong className="text-white">Viewing as Guest Explorer: </strong>
-                <span className="text-slate-300">Complete your onboarding to unlock personalized AI matching scores tailored to your verified skills.</span>
-              </div>
-            </div>
-            <Link
-              to="/onboarding"
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors flex-shrink-0"
-            >
-              <span>Build Skill Identity</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        )}
-
-        {/* 2. Interactive Search & Dropdown Filters */}
-        <OpportunityFilter
-          filterState={filterState}
-          onFilterChange={handleUpdateFilter}
-          onResetFilters={handleResetFilters}
-          totalFilteredCount={filteredOpportunities.length}
-        />
-
-        {/* 3. Section Navigation Tabs */}
-        <div className="flex items-center space-x-2 overflow-x-auto pb-4 mb-6 border-b border-slate-800/80 scrollbar-none">
-          {SECTION_TABS.map(tab => {
-            const isCurrent = activeTab === tab.id;
-            const Icon = tab.icon;
-
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as ActiveSectionTab)}
-                className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-2xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                  isCurrent
-                    ? 'bg-slate-900 border border-cyan-500/40 text-cyan-300 shadow-md shadow-cyan-500/10'
-                    : 'bg-slate-950/40 hover:bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${isCurrent ? 'text-cyan-400' : 'text-slate-500'}`} />
-                <span>{tab.label}</span>
-                {tab.badge && (
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${
-                    isCurrent ? 'bg-cyan-500/20 text-cyan-300' : 'bg-slate-800 text-slate-400'
-                  }`}>
-                    {tab.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+    <div className="space-y-6 pb-12">
+      {/* 1. Page Header */}
+      <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+            Opportunities
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Find opportunities that match what you can demonstrate.
+          </p>
         </div>
 
-        {/* 4. Opportunities Grid */}
-        {isLoading ? (
-          <div className="min-h-[40vh] flex flex-col items-center justify-center space-y-3">
-            <RefreshCw className="w-8 h-8 text-cyan-400 animate-spin" />
-            <p className="text-xs text-slate-400 font-mono">Running AI Opportunity Match Engine...</p>
+        <div className="flex items-center gap-3 text-xs">
+          <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600">
+            <span className="text-slate-400 block text-[10px] uppercase font-semibold">Total Indexed</span>
+            <span className="text-sm font-bold text-slate-900">{opportunities.length}</span>
           </div>
-        ) : displayedOpportunities.length === 0 ? (
-          /* Empty State */
-          <div className="py-16 text-center max-w-md mx-auto space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 text-slate-500 mx-auto flex items-center justify-center">
-              <Sparkles className="w-7 h-7" />
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-white mb-1">
-                No Opportunities Found
-              </h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                {activeTab === 'saved' 
-                  ? 'You haven\'t saved any opportunities yet. Click the heart icon on any opportunity card to save it for later.'
-                  : 'No opportunities matched your current search and filter criteria. Try resetting filters or searching for different skills.'}
-              </p>
-            </div>
-            <button
-              onClick={handleResetFilters}
-              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-semibold"
-            >
-              Reset Filters
-            </button>
+          <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <span className="text-emerald-700 block text-[10px] uppercase font-semibold">Best Match</span>
+            <span className="text-sm font-bold text-emerald-800">
+              {stats.bestMatchScore || (opportunities[0]?.matchPercentage ?? 93)}%
+            </span>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayedOpportunities.map(opp => (
-              <OpportunityCard
-                key={opp.id}
-                opportunity={opp}
-                isSaved={savedIds.includes(opp.id)}
-                onToggleSave={handleToggleSave}
-                onViewDetails={handleViewDetails}
-                onPrepareApply={handlePrepareApply}
-              />
-            ))}
-          </div>
-        )}
-
+        </div>
       </div>
 
-      {/* 5. Opportunity Details Modal */}
-      <OpportunityDetailModal
-        opportunity={selectedOpportunity}
-        isOpen={detailModalOpen}
-        onClose={() => setDetailModalOpen(false)}
-        isSaved={selectedOpportunity ? savedIds.includes(selectedOpportunity.id) : false}
-        onToggleSave={handleToggleSave}
-        onPrepareApply={handlePrepareApply}
-      />
+      {/* 2. Search & Filter Bar */}
+      <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+        {/* Search input */}
+        <div className="relative">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search hackathons, internships, fellowships by title, organization or required skill..."
+            className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-slate-200 bg-slate-50/50 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+          />
+        </div>
 
-      {/* 6. Application Preparation Modal */}
-      <ApplicationPrepModal
-        opportunity={selectedOpportunity}
-        userProfile={profile}
-        isOpen={prepModalOpen}
-        onClose={() => setPrepModalOpen(false)}
-      />
+        {/* Filter chips row */}
+        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">
+            Type:
+          </span>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                selectedCategory === cat
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
 
+          <div className="h-4 w-px bg-slate-200 mx-1 hidden sm:block" />
+
+          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline-block">
+            Skill:
+          </span>
+          <select
+            value={selectedSkill}
+            onChange={(e) => setSelectedSkill(e.target.value)}
+            className="px-2.5 py-1 rounded-md border border-slate-200 bg-white text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
+          >
+            {skillFilters.map((s) => (
+              <option key={s} value={s}>
+                {s === 'All' ? 'All Skills' : s}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={selectedLevel}
+            onChange={(e) => setSelectedLevel(e.target.value)}
+            className="px-2.5 py-1 rounded-md border border-slate-200 bg-white text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
+          >
+            {levelFilters.map((l) => (
+              <option key={l} value={l}>
+                {l === 'All' ? 'All Difficulties' : `${l} Level`}
+              </option>
+            ))}
+          </select>
+
+          {/* Reset button if active filters */}
+          {(searchQuery || selectedCategory !== 'All' || selectedSkill !== 'All' || selectedLevel !== 'All') && (
+            <button
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory('All');
+                setSelectedSkill('All');
+                setSelectedLevel('All');
+                setMinMatch(0);
+              }}
+              className="text-[11px] text-blue-600 hover:underline font-medium ml-auto"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* 3. Opportunities List */}
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {[1, 2, 3, 4].map((n) => (
+            <div
+              key={n}
+              className="h-48 rounded-xl bg-white border border-slate-200 animate-pulse p-5 space-y-4"
+            >
+              <div className="h-4 bg-slate-100 rounded w-1/3" />
+              <div className="h-6 bg-slate-100 rounded w-3/4" />
+              <div className="h-10 bg-slate-50 rounded" />
+            </div>
+          ))}
+        </div>
+      ) : filteredOpportunities.length === 0 ? (
+        <EmptyState
+          icon={<Briefcase className="w-6 h-6" />}
+          title="No matching opportunities found"
+          description="Try broadening your search query, clearing filters, or adding skills to your profile to unlock additional opportunities."
+          actionText="Clear All Filters"
+          onAction={() => {
+            setSearchQuery('');
+            setSelectedCategory('All');
+            setSelectedSkill('All');
+            setSelectedLevel('All');
+          }}
+        />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {filteredOpportunities.map((opportunity) => (
+            <OpportunityCard
+              key={opportunity.id}
+              opportunity={opportunity}
+              onViewDetails={(opp) => setSelectedOpportunity(opp)}
+              onPrepareApply={(opp) => {
+                setSelectedOpportunity(opp);
+              }}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* 4. Opportunity Detail Modal */}
+      {selectedOpportunity && (
+        <OpportunityDetailModal
+          opportunity={selectedOpportunity}
+          isOpen={!!selectedOpportunity}
+          onClose={() => setSelectedOpportunity(null)}
+          onApplyClick={() => {
+            setSelectedOpportunity(null);
+            navigate('/roadmap');
+          }}
+        />
+      )}
     </div>
   );
 };
