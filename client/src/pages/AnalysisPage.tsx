@@ -23,6 +23,8 @@ import {
 } from 'lucide-react';
 import { UserProfile, AgentAnalysisReport } from '../types/api';
 import { runAgentAnalysis, fetchAgentAnalysis } from '../services/api';
+import Button from '../components/ui/Button';
+import Badge from '../components/ui/Badge';
 
 const PIPELINE_STEPS = [
   'Loading Skill Identity',
@@ -116,13 +118,13 @@ export const AnalysisPage: React.FC = () => {
   const getReadinessBadge = (label?: string) => {
     switch (label) {
       case 'Highly Prepared':
-        return 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400';
+        return 'bg-[#DCFCE7] border-[#86EFAC] text-[#166534]';
       case 'Opportunity Ready':
-        return 'bg-cyan-500/15 border-cyan-500/30 text-cyan-400';
+        return 'bg-[#DDE2FF] border-[#657BFA]/30 text-[#17213D]';
       case 'Growing':
-        return 'bg-amber-500/15 border-amber-500/30 text-amber-400';
+        return 'bg-[#FEF3C7] border-[#FDE68A] text-[#92400E]';
       default:
-        return 'bg-blue-500/15 border-blue-500/30 text-blue-400';
+        return 'bg-[#F3E8FF] border-[#A18AF5]/30 text-[#6B21A8]';
     }
   };
 
@@ -133,41 +135,37 @@ export const AnalysisPage: React.FC = () => {
   const strokeDashoffset = circumference - (score / 100) * circumference;
 
   return (
-    <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full relative">
-      {/* Ambient background lighting */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-blue-600/10 rounded-full blur-[150px] pointer-events-none -z-10" />
-      <div className="absolute top-1/3 right-10 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[130px] pointer-events-none -z-10" />
-
+    <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full relative animate-fade-in-up">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#D6DDEC]">
         <div>
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-2">
-            <Bot className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#DDE2FF] border border-[#657BFA]/30 text-[#17213D] text-xs font-semibold uppercase tracking-wider mb-2">
+            <Bot className="w-3.5 h-3.5 text-[#657BFA]" />
             <span>Autonomous Intelligence Engine</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17213D] tracking-tight">
             Growth Intelligence Report
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-[#53617B] mt-1 max-w-xl">
             Autonomous career intelligence diagnosing skill gaps and generating high-fit opportunity paths.
           </p>
         </div>
 
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-3 shrink-0">
           <Link
             to="/profile"
-            className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-semibold transition-colors"
+            className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-white hover:bg-[#E9EDF6] text-[#17213D] border border-[#D6DDEC] text-xs font-semibold transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#53617B]" />
             <span>My Profile</span>
           </Link>
 
           {profile && !isExecuting && (
             <button
               onClick={() => executePipeline(profile)}
-              className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-500/30 text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-[#DDE2FF] hover:bg-[#C8D1FF] text-[#17213D] border border-[#657BFA]/40 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#657BFA]" />
               <span>Re-run Analysis</span>
             </button>
           )}
@@ -176,21 +174,21 @@ export const AnalysisPage: React.FC = () => {
 
       {/* ================= AGENT EXECUTION PIPELINE (WHEN RUNNING) ================= */}
       {isExecuting && (
-        <div className="max-w-2xl mx-auto py-12 px-4 animate-fadeIn">
-          <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-7 sm:p-9 shadow-2xl backdrop-blur-md relative overflow-hidden">
+        <div className="max-w-2xl mx-auto py-12 px-4 animate-fade-in-up">
+          <div className="bg-white border border-[#D6DDEC] rounded-card p-7 sm:p-9 shadow-lg relative overflow-hidden transition-colors">
             
-            <div className="flex items-center space-x-3.5 mb-6 pb-4 border-b border-slate-800">
-              <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 animate-pulse">
+            <div className="flex items-center space-x-3.5 mb-6 pb-4 border-b border-[#D6DDEC]">
+              <div className="p-3 rounded-card bg-[#DDE2FF] border border-[#657BFA]/30 text-[#657BFA] animate-pulse">
                 <Cpu className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Agent Execution in Progress</h3>
-                <p className="text-xs text-slate-400">Synthesizing skill graph & target vectors for {profile?.name}...</p>
+                <h3 className="text-lg font-bold text-[#17213D]">Agent Execution in Progress</h3>
+                <p className="text-xs text-[#53617B]">Synthesizing skill graph & target vectors for {profile?.name}...</p>
               </div>
             </div>
 
             {/* Staggered Execution Activity Logs */}
-            <div className="space-y-3.5 font-mono text-xs">
+            <div className="space-y-3 font-mono text-xs">
               {PIPELINE_STEPS.map((stepName, idx) => {
                 const isPassed = activeStepIndex > idx;
                 const isCurrent = activeStepIndex === idx;
@@ -198,26 +196,26 @@ export const AnalysisPage: React.FC = () => {
                 return (
                   <div
                     key={stepName}
-                    className={`flex items-center justify-between p-3 rounded-xl border transition-all duration-300 ${
+                    className={`flex items-center justify-between p-3.5 rounded-lg border transition-all duration-300 ${
                       isPassed
-                        ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
+                        ? 'bg-[#DCFCE7] border-[#86EFAC] text-[#166534]'
                         : isCurrent
-                          ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-200 shadow-md shadow-cyan-500/10'
-                          : 'bg-slate-950/40 border-slate-800/60 text-slate-600'
+                          ? 'bg-[#DDE2FF] border-[#657BFA]/40 text-[#17213D] shadow-sm'
+                          : 'bg-[#F8FAFC] border-[#D6DDEC] text-[#53617B] opacity-70'
                     }`}
                   >
                     <div className="flex items-center space-x-3">
                       {isPassed ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#166534] flex-shrink-0" />
                       ) : isCurrent ? (
-                        <Loader2 className="w-4 h-4 text-cyan-400 animate-spin flex-shrink-0" />
+                        <Loader2 className="w-4 h-4 text-[#657BFA] animate-spin flex-shrink-0" />
                       ) : (
-                        <div className="w-4 h-4 rounded-full border border-slate-700 flex-shrink-0" />
+                        <div className="w-4 h-4 rounded-full border border-[#D6DDEC] flex-shrink-0" />
                       )}
-                      <span>{stepName}</span>
+                      <span className="font-medium">{stepName}</span>
                     </div>
 
-                    <span className="text-[10px] uppercase tracking-wider font-semibold">
+                    <span className="text-[10px] uppercase tracking-wider font-bold">
                       {isPassed ? 'Completed' : isCurrent ? 'Processing...' : 'Queued'}
                     </span>
                   </div>
@@ -225,8 +223,8 @@ export const AnalysisPage: React.FC = () => {
               })}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-800/80 text-center">
-              <span className="text-[11px] text-slate-500">
+            <div className="mt-6 pt-4 border-t border-[#D6DDEC] text-center">
+              <span className="text-[11px] text-[#53617B]">
                 Evaluating candidate eligibility against 4 ecosystem opportunity benchmarks...
               </span>
             </div>
@@ -237,12 +235,12 @@ export const AnalysisPage: React.FC = () => {
 
       {/* ================= ERROR STATE ================= */}
       {errorMessage && !isExecuting && (
-        <div className="max-w-2xl mx-auto p-6 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-center space-y-4">
-          <p className="text-sm text-rose-300">{errorMessage}</p>
+        <div className="max-w-2xl mx-auto p-6 rounded-card bg-rose-50 border border-rose-300 text-center space-y-4">
+          <p className="text-sm text-rose-800">{errorMessage}</p>
           {profile && (
             <button
               onClick={() => executePipeline(profile)}
-              className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold"
+              className="px-5 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold cursor-pointer"
             >
               Retry Agent Pipeline
             </button>
@@ -252,10 +250,10 @@ export const AnalysisPage: React.FC = () => {
 
       {/* ================= COMPLETED REPORT DASHBOARD ================= */}
       {!isExecuting && report && (
-        <div className="space-y-8 animate-fadeIn">
+        <div className="space-y-8 animate-fade-in-up">
           
           {/* 1. EXECUTIVE SUMMARY & READINESS SCORE BANNER */}
-          <div className="bg-gradient-to-br from-slate-900 via-slate-900/95 to-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden">
+          <div className="bg-white border border-[#D6DDEC] rounded-card p-6 sm:p-8 shadow-sm relative overflow-hidden transition-colors">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               
               {/* Left Summary Text */}
@@ -264,40 +262,40 @@ export const AnalysisPage: React.FC = () => {
                   <span className={`px-3 py-1 rounded-full border text-xs font-bold uppercase tracking-wider ${getReadinessBadge(report.readinessLabel)}`}>
                     {report.readinessLabel}
                   </span>
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-[#53617B] font-mono">
                     Analyzed on {new Date(report.analyzedAt).toLocaleDateString()}
                   </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#17213D] tracking-tight">
                   Strategic Profile Assessment
                 </h2>
 
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-[#53617B] leading-relaxed font-normal">
                   {report.summary}
                 </p>
 
-                <div className="flex flex-wrap gap-2 pt-2 text-xs text-slate-400">
-                  <div className="flex items-center space-x-1.5 bg-slate-950/70 border border-slate-800 px-3 py-1.5 rounded-xl">
-                    <Target className="w-3.5 h-3.5 text-orange-400" />
-                    <span>Target: <strong className="text-white">{profile?.careerGoal}</strong></span>
+                <div className="flex flex-wrap gap-2.5 pt-2 text-xs">
+                  <div className="flex items-center space-x-1.5 bg-[#F8FAFC] border border-[#D6DDEC] px-3 py-1.5 rounded-lg">
+                    <Target className="w-3.5 h-3.5 text-[#FF986B]" />
+                    <span className="text-[#53617B]">Target: <strong className="text-[#17213D]">{profile?.careerGoal}</strong></span>
                   </div>
-                  <div className="flex items-center space-x-1.5 bg-slate-950/70 border border-slate-800 px-3 py-1.5 rounded-xl">
-                    <Layers className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>Domain: <strong className="text-white">{profile?.interests.join(' & ')}</strong></span>
+                  <div className="flex items-center space-x-1.5 bg-[#F8FAFC] border border-[#D6DDEC] px-3 py-1.5 rounded-lg">
+                    <Layers className="w-3.5 h-3.5 text-[#657BFA]" />
+                    <span className="text-[#53617B]">Domain: <strong className="text-[#17213D]">{profile?.interests.join(' & ')}</strong></span>
                   </div>
                 </div>
               </div>
 
               {/* Right Circular Gauge */}
-              <div className="lg:col-span-4 flex flex-col items-center justify-center p-4 bg-slate-950/60 rounded-2xl border border-slate-800/80">
+              <div className="lg:col-span-4 flex flex-col items-center justify-center p-5 bg-[#F8FAFC] rounded-card border border-[#D6DDEC]">
                 <div className="relative w-32 h-32 flex items-center justify-center">
                   <svg className="w-full h-full transform -rotate-90">
                     <circle
                       cx="64"
                       cy="64"
                       r={radius}
-                      className="stroke-slate-800"
+                      className="stroke-[#D6DDEC]"
                       strokeWidth="10"
                       fill="transparent"
                     />
@@ -305,7 +303,7 @@ export const AnalysisPage: React.FC = () => {
                       cx="64"
                       cy="64"
                       r={radius}
-                      className="stroke-cyan-400 transition-all duration-1000 ease-out"
+                      className="stroke-[#657BFA] transition-all duration-1000 ease-out"
                       strokeWidth="10"
                       strokeDasharray={circumference}
                       strokeDashoffset={strokeDashoffset}
@@ -314,55 +312,55 @@ export const AnalysisPage: React.FC = () => {
                     />
                   </svg>
                   <div className="absolute flex flex-col items-center justify-center">
-                    <span className="text-3xl font-extrabold text-white">{score}%</span>
-                    <span className="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Readiness</span>
+                    <span className="text-3xl font-extrabold text-[#17213D]">{score}%</span>
+                    <span className="text-[9px] uppercase tracking-wider text-[#53617B] font-bold">Readiness</span>
                   </div>
                 </div>
 
-                <span className="text-xs font-semibold text-slate-200 mt-2">Opportunity Readiness</span>
-                <span className="text-[11px] text-slate-500">Benchmark Match Rating</span>
+                <span className="text-xs font-semibold text-[#17213D] mt-2.5">Opportunity Readiness</span>
+                <span className="text-[11px] text-[#53617B]">Benchmark Match Rating</span>
               </div>
 
             </div>
           </div>
 
-          {/* x402 Micropayment Deep Strategic Upgrade Banner */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-orange-950/40 via-slate-900/90 to-amber-950/40 border border-orange-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+          {/* Strategic Roadmap Banner */}
+          <div className="p-5 sm:p-6 rounded-card bg-white border border-[#D6DDEC] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm transition-colors">
             <div className="flex items-center space-x-3.5">
-              <div className="p-3 rounded-2xl bg-orange-500/15 text-orange-400 border border-orange-500/30 flex-shrink-0">
+              <div className="p-3 rounded-card bg-[#DDE2FF] text-[#657BFA] border border-[#657BFA]/30 flex-shrink-0">
                 <Zap className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] font-bold text-orange-400 uppercase tracking-wider font-mono">
-                  Algorand x402 Micropayment
+                <span className="text-[10px] font-bold text-[#657BFA] uppercase tracking-wider font-mono">
+                  Personalized Roadmap
                 </span>
-                <h3 className="text-sm sm:text-base font-bold text-white">
-                  Unlock Deep Strategic Career Intelligence Report
+                <h3 className="text-sm sm:text-base font-bold text-[#17213D]">
+                  Close High-Leverage Skill Bottlenecks
                 </h3>
-                <p className="text-xs text-slate-300">
-                  Access multi-dimensional competitive percentiles and stipend brackets for only ₹5 / 0.10 ALGO.
+                <p className="text-xs text-[#53617B]">
+                  Follow a structured milestone plan to close missing gaps and qualify for verified opportunities.
                 </p>
               </div>
             </div>
             <Link
-              to="/payments"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-bold text-xs shadow-lg shadow-orange-600/30 transition-all flex-shrink-0 hover:-translate-y-0.5"
+              to="/roadmap"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg bg-[#657BFA] hover:bg-[#5266E5] text-white font-bold text-xs shadow-sm transition-all flex-shrink-0"
             >
-              <span>Unlock with x402</span>
+              <span>View 7-Day Roadmap</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {/* 2. SKILL GAP ANALYSIS MATRIX (3 CATEGORIES) */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl backdrop-blur-md">
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-800">
+          <div className="bg-white border border-[#D6DDEC] rounded-card p-6 sm:p-8 shadow-sm transition-colors">
+            <div className="flex items-center justify-between mb-6 pb-3 border-b border-[#D6DDEC]">
               <div className="flex items-center space-x-2.5">
-                <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400">
+                <div className="p-2 rounded-lg bg-[#F3E8FF] text-[#A18AF5]">
                   <Activity className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">Skill Gap Analysis Matrix</h3>
-                  <p className="text-xs text-slate-400">Detailed categorization against target role requirements</p>
+                  <h3 className="text-lg font-bold text-[#17213D]">Skill Gap Analysis Matrix</h3>
+                  <p className="text-xs text-[#53617B]">Detailed categorization against target role requirements</p>
                 </div>
               </div>
             </div>
@@ -370,94 +368,94 @@ export const AnalysisPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               
               {/* STRENGTHS */}
-              <div className="p-5 rounded-2xl bg-slate-950/60 border border-emerald-500/20 flex flex-col justify-between">
+              <div className="p-5 rounded-card bg-[#F8FAFC] border border-[#86EFAC] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center space-x-1.5">
+                    <span className="text-xs font-bold text-[#166534] uppercase tracking-wider flex items-center space-x-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Strengths</span>
                     </span>
-                    <span className="text-[10px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                    <span className="text-[10px] font-mono bg-[#DCFCE7] text-[#166534] px-2 py-0.5 rounded-full border border-[#86EFAC]">
                       {report.strengths.length} Verified
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mb-4 leading-normal">
+                  <p className="text-[11px] text-[#53617B] mb-4 leading-normal">
                     Skills you already possess that provide immediate leverage in your target domain.
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {report.strengths.map(s => (
                       <span
                         key={s}
-                        className="px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold"
+                        className="px-2.5 py-1 rounded-md bg-[#DCFCE7] border border-[#86EFAC] text-[#166534] text-xs font-semibold"
                       >
                         {s}
                       </span>
                     ))}
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-800/80 text-[10px] text-slate-500">
+                <div className="mt-4 pt-3 border-t border-[#D6DDEC] text-[10px] text-[#53617B]">
                   Active in candidate matching
                 </div>
               </div>
 
               {/* GROWING AREAS */}
-              <div className="p-5 rounded-2xl bg-slate-950/60 border border-amber-500/20 flex flex-col justify-between">
+              <div className="p-5 rounded-card bg-[#F8FAFC] border border-[#FDE68A] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center space-x-1.5">
+                    <span className="text-xs font-bold text-[#92400E] uppercase tracking-wider flex items-center space-x-1.5">
                       <TrendingUp className="w-3.5 h-3.5" />
                       <span>Growing Areas</span>
                     </span>
-                    <span className="text-[10px] font-mono bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full border border-amber-500/20">
+                    <span className="text-[10px] font-mono bg-[#FEF3C7] text-[#92400E] px-2 py-0.5 rounded-full border border-[#FDE68A]">
                       {report.growingAreas.length || report.strengths.length} Active
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mb-4 leading-normal">
+                  <p className="text-[11px] text-[#53617B] mb-4 leading-normal">
                     Adjacent skills and foundational competencies ready for practical project scaling.
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {(report.growingAreas.length > 0 ? report.growingAreas : report.strengths.slice(0, 2)).map(s => (
                       <span
                         key={s}
-                        className="px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold"
+                        className="px-2.5 py-1 rounded-md bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-xs font-semibold"
                       >
                         {s}
                       </span>
                     ))}
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-800/80 text-[10px] text-slate-500">
+                <div className="mt-4 pt-3 border-t border-[#D6DDEC] text-[10px] text-[#53617B]">
                   Reinforce with peer pair-building
                 </div>
               </div>
 
               {/* SKILL GAPS */}
-              <div className="p-5 rounded-2xl bg-slate-950/60 border border-cyan-500/20 flex flex-col justify-between">
+              <div className="p-5 rounded-card bg-[#F8FAFC] border border-[#657BFA]/40 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center space-x-1.5">
-                      <Target className="w-3.5 h-3.5" />
+                    <span className="text-xs font-bold text-[#17213D] uppercase tracking-wider flex items-center space-x-1.5">
+                      <Target className="w-3.5 h-3.5 text-[#657BFA]" />
                       <span>Skill Gaps</span>
                     </span>
-                    <span className="text-[10px] font-mono bg-cyan-500/10 text-cyan-400 px-2 py-0.5 rounded-full border border-cyan-500/20">
+                    <span className="text-[10px] font-mono bg-[#DDE2FF] text-[#17213D] px-2 py-0.5 rounded-full border border-[#657BFA]/30">
                       {report.recommendedSkills.length} High Priority
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mb-4 leading-normal">
+                  <p className="text-[11px] text-[#53617B] mb-4 leading-normal">
                     High-impact missing requirements to master to unlock maximum fit for your target opportunities.
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {report.recommendedSkills.map(s => (
                       <span
                         key={s}
-                        className="px-3 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs font-semibold shadow-sm"
+                        className="px-2.5 py-1 rounded-md bg-[#DDE2FF] border border-[#657BFA]/30 text-[#17213D] text-xs font-semibold shadow-xs"
                       >
                         + {s}
                       </span>
                     ))}
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-800/80 text-[10px] text-slate-500">
+                <div className="mt-4 pt-3 border-t border-[#D6DDEC] text-[10px] text-[#53617B]">
                   Integrated into Growth Roadmap below
                 </div>
               </div>
@@ -466,15 +464,15 @@ export const AnalysisPage: React.FC = () => {
           </div>
 
           {/* 3. PERSONALIZED 4-PHASE GROWTH ROADMAP */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl backdrop-blur-md">
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-800">
+          <div className="bg-white border border-[#D6DDEC] rounded-card p-6 sm:p-8 shadow-sm transition-colors">
+            <div className="flex items-center justify-between mb-6 pb-3 border-b border-[#D6DDEC]">
               <div className="flex items-center space-x-2.5">
-                <div className="p-2 rounded-xl bg-blue-500/10 text-blue-400">
+                <div className="p-2 rounded-lg bg-[#DDE2FF] text-[#657BFA]">
                   <Layers className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">Personalized Growth Roadmap</h3>
-                  <p className="text-xs text-slate-400">4-phase actionable blueprint to reach target readiness</p>
+                  <h3 className="text-lg font-bold text-[#17213D]">Personalized Growth Roadmap</h3>
+                  <p className="text-xs text-[#53617B]">4-phase actionable blueprint to reach target readiness</p>
                 </div>
               </div>
             </div>
@@ -483,43 +481,43 @@ export const AnalysisPage: React.FC = () => {
               {report.growthRoadmap.map((phase) => (
                 <div
                   key={phase.phase}
-                  className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800/90 flex flex-col justify-between hover:border-slate-700 transition-all duration-200"
+                  className="p-5 rounded-card bg-[#F8FAFC] border border-[#D6DDEC] flex flex-col justify-between hover:border-[#657BFA]/50 transition-all duration-200"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-md border border-cyan-500/20">
+                      <span className="text-xs font-mono font-bold text-[#17213D] bg-[#DDE2FF] px-2 py-0.5 rounded-md border border-[#657BFA]/20">
                         {phase.phase}
                       </span>
                     </div>
 
-                    <h4 className="text-base font-bold text-white mb-1">
+                    <h4 className="text-base font-bold text-[#17213D] mb-1">
                       {phase.title}
                     </h4>
-                    <p className="text-xs text-slate-400 font-medium mb-3">
+                    <p className="text-xs text-[#53617B] font-medium mb-3">
                       {phase.subtitle}
                     </p>
 
-                    <p className="text-xs text-slate-300 leading-relaxed mb-4 pb-3 border-b border-slate-800/80">
+                    <p className="text-xs text-[#53617B] leading-relaxed mb-4 pb-3 border-b border-[#D6DDEC]">
                       {phase.description}
                     </p>
 
                     {/* Actionable items */}
                     <div className="space-y-2">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                      <span className="text-[10px] font-bold text-[#53617B] uppercase tracking-wider block">
                         Action Checklist:
                       </span>
                       {phase.actions.map((act, i) => (
-                        <div key={i} className="flex items-start space-x-2 text-[11px] text-slate-300">
-                          <Check className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0 mt-0.5" />
+                        <div key={i} className="flex items-start space-x-2 text-[11px] text-[#17213D]">
+                          <Check className="w-3.5 h-3.5 text-[#657BFA] flex-shrink-0 mt-0.5" />
                           <span>{act}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between text-[10px] text-slate-500">
+                  <div className="mt-5 pt-3 border-t border-[#D6DDEC] flex items-center justify-between text-[10px] text-[#53617B]">
                     <span>Autonomous Roadmap</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#53617B]" />
                   </div>
                 </div>
               ))}
@@ -527,18 +525,18 @@ export const AnalysisPage: React.FC = () => {
           </div>
 
           {/* 4. OPPORTUNITY MATCHES PREVIEW */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl backdrop-blur-md">
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-800">
+          <div className="bg-white border border-[#D6DDEC] rounded-card p-6 sm:p-8 shadow-sm transition-colors">
+            <div className="flex items-center justify-between mb-6 pb-3 border-b border-[#D6DDEC]">
               <div className="flex items-center space-x-2.5">
-                <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
+                <div className="p-2 rounded-lg bg-[#DCFCE7] text-[#166534]">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">Opportunities You Could Unlock</h3>
-                  <p className="text-xs text-slate-400">Ecosystem opportunities dynamically matched to your skill graph</p>
+                  <h3 className="text-lg font-bold text-[#17213D]">Opportunities You Could Unlock</h3>
+                  <p className="text-xs text-[#53617B]">Ecosystem opportunities dynamically matched to your skill graph</p>
                 </div>
               </div>
-              <span className="text-xs text-slate-500 font-mono">
+              <span className="text-xs text-[#53617B] font-mono">
                 {report.opportunityMatches.length} Matches Found
               </span>
             </div>
@@ -547,36 +545,36 @@ export const AnalysisPage: React.FC = () => {
               {report.opportunityMatches.map((opp) => (
                 <div
                   key={opp.id}
-                  className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800/80 hover:border-slate-700 transition-all flex flex-col justify-between"
+                  className="p-5 rounded-card bg-[#F8FAFC] border border-[#D6DDEC] hover:border-[#657BFA]/50 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-3">
                       <div>
-                        <span className="text-[11px] font-semibold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-md border border-cyan-500/20">
+                        <span className="text-[11px] font-semibold text-[#17213D] bg-[#DDE2FF] px-2 py-0.5 rounded-md border border-[#657BFA]/20">
                           {opp.category}
                         </span>
-                        <h4 className="text-base font-bold text-white mt-1.5">
+                        <h4 className="text-base font-bold text-[#17213D] mt-1.5">
                           {opp.title}
                         </h4>
                       </div>
 
                       <div className="flex flex-col items-end">
-                        <span className="text-base font-extrabold text-emerald-400 font-mono">
+                        <span className="text-base font-extrabold text-[#166534] font-mono">
                           {opp.matchPercentage}%
                         </span>
-                        <span className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">
+                        <span className="text-[9px] uppercase tracking-wider text-[#53617B] font-bold">
                           Fit Match
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-400 mb-3.5">
+                    <p className="text-xs text-[#53617B] mb-3.5">
                       {opp.fitReason}
                     </p>
 
                     {opp.stipendOrReward && (
-                      <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs text-amber-400 font-semibold mb-3">
-                        <Award className="w-3.5 h-3.5" />
+                      <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#D6DDEC] text-xs text-[#FF986B] font-semibold mb-3">
+                        <Award className="w-3.5 h-3.5 text-[#FF986B]" />
                         <span>{opp.stipendOrReward}</span>
                       </div>
                     )}
@@ -585,7 +583,7 @@ export const AnalysisPage: React.FC = () => {
                       {opp.requiredSkills.map((sk: string) => (
                         <span
                           key={sk}
-                          className="px-2.5 py-0.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-[11px]"
+                          className="px-2.5 py-0.5 rounded-md bg-white border border-[#D6DDEC] text-[#53617B] text-[11px]"
                         >
                           {sk}
                         </span>
@@ -593,9 +591,9 @@ export const AnalysisPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                  <div className="mt-5 pt-3 border-t border-[#D6DDEC] flex items-center justify-between text-xs text-[#53617B]">
                     <span>Full application unlocks in Marketplace</span>
-                    <span className="text-cyan-400 font-medium">Previewed</span>
+                    <span className="text-[#657BFA] font-medium">Previewed</span>
                   </div>
                 </div>
               ))}

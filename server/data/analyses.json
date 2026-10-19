@@ -704,5 +704,1784 @@
       }
     ],
     "analyzedAt": "2026-09-02T07:54:12.919Z"
+  },
+  {
+    "id": "analysis_1789285015962_ojf4",
+    "userId": "bsn_demo_student_01",
+    "readinessScore": 77,
+    "readinessLabel": "Opportunity Ready",
+    "summary": "Harshit Sharma demonstrates a solid foundation with 2 verified strengths in React, Tailwind CSS. To achieve your target goal of \"Full-Stack Software Engineer\" in Web Development & Artificial Intelligence & Open Source, closing gaps in TypeScript and Node.js will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "React",
+      "Tailwind CSS"
+    ],
+    "growingAreas": [
+      "C++",
+      "DSA",
+      "JavaScript",
+      "Git"
+    ],
+    "skillGaps": [
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "SQL",
+      "Git/GitHub",
+      "Python",
+      "Machine Learning",
+      "Data Structures",
+      "Deep Learning",
+      "Statistics",
+      "Prompt Engineering",
+      "Vector Databases"
+    ],
+    "recommendedSkills": [
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on TypeScript.",
+        "actions": [
+          "Master foundational syntax and core paradigms for TypeScript",
+          "Review open-source codebases demonstrating TypeScript best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in React with newly acquired TypeScript.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate Node.js and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on React to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Full-Stack Software Engineer",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Full-Stack Software Engineer openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 85,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your React & Tailwind CSS profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 82,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in AI."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 77,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 73,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-09-13T07:36:55.962Z"
+  },
+  {
+    "id": "analysis_1792261078443_eruo",
+    "userId": "bsn_1792261078379_novhu",
+    "readinessScore": 77,
+    "readinessLabel": "Opportunity Ready",
+    "summary": "Harshit Sharma demonstrates a solid foundation with 2 verified strengths in Python, React. To achieve your target goal of \"Get an Internship\" in Artificial Intelligence & Web Development, closing gaps in Machine Learning and Data Structures will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python",
+      "React"
+    ],
+    "growingAreas": [
+      "Graphic Design"
+    ],
+    "skillGaps": [
+      "Machine Learning",
+      "Data Structures",
+      "Deep Learning",
+      "Statistics",
+      "Prompt Engineering",
+      "Vector Databases",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "Machine Learning",
+      "Data Structures",
+      "Deep Learning",
+      "Statistics"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Artificial Intelligence, focusing specifically on Machine Learning.",
+        "actions": [
+          "Master foundational syntax and core paradigms for Machine Learning",
+          "Review open-source codebases demonstrating Machine Learning best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired Machine Learning.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Artificial Intelligence",
+          "Integrate Data Structures and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 85,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python & React profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 82,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in AI."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 77,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 73,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-17T18:17:58.443Z"
+  },
+  {
+    "id": "analysis_1792294535060_wig3",
+    "userId": "bsn_1792294535036_p0fs4",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T03:35:35.060Z"
+  },
+  {
+    "id": "analysis_1792294864834_ezbl",
+    "userId": "bsn_1792294864794_2ibt4",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T03:41:04.834Z"
+  },
+  {
+    "id": "analysis_1792295270945_y9o4",
+    "userId": "bsn_1792295270884_64n58",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T03:47:50.945Z"
+  },
+  {
+    "id": "analysis_1792296191673_n8ia",
+    "userId": "bsn_1792296191630_f0olf",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T04:03:11.673Z"
+  },
+  {
+    "id": "analysis_1792296303927_7us8",
+    "userId": "bsn_1792296303860_3n2ov",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T04:05:03.927Z"
+  },
+  {
+    "id": "analysis_1792296729178_x44u",
+    "userId": "bsn_1792296729128_s62y4",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T04:12:09.178Z"
+  },
+  {
+    "id": "analysis_1792296828987_weat",
+    "userId": "bsn_1792296828942_tt8ia",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T04:13:48.987Z"
+  },
+  {
+    "id": "analysis_1792297009649_jaz5",
+    "userId": "bsn_1792297009606_agg2l",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T04:16:49.649Z"
+  },
+  {
+    "id": "analysis_1792300587478_gwj6",
+    "userId": "bsn_1792300587459_x4hzk",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T05:16:27.478Z"
+  },
+  {
+    "id": "analysis_1792301281209_rwc2",
+    "userId": "bsn_1792301281165_xby0f",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-18T05:28:01.209Z"
+  },
+  {
+    "id": "analysis_1792387368882_45u6",
+    "userId": "bsn_1792387368811_oqntz",
+    "readinessScore": 56,
+    "readinessLabel": "Growing",
+    "summary": "Test Candidate demonstrates a solid foundation with 1 verified strength in Python. To achieve your target goal of \"Get an Internship\" in Web Development, closing gaps in React and TypeScript will elevate your opportunity readiness into the top tier.",
+    "strengths": [
+      "Python"
+    ],
+    "growingAreas": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "skillGaps": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs",
+      "Next.js",
+      "Tailwind CSS",
+      "SQL",
+      "Git/GitHub"
+    ],
+    "recommendedSkills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "REST APIs"
+    ],
+    "growthRoadmap": [
+      {
+        "phase": "PHASE 01",
+        "title": "Foundation & Gap Closing",
+        "subtitle": "Close critical knowledge bottlenecks",
+        "description": "Target high-leverage missing skills in Web Development, focusing specifically on React.",
+        "actions": [
+          "Master foundational syntax and core paradigms for React",
+          "Review open-source codebases demonstrating React best practices",
+          "Complete diagnostic self-assessments in the BharatSkill peer guild"
+        ]
+      },
+      {
+        "phase": "PHASE 02",
+        "title": "Practical Project Build",
+        "subtitle": "Translate knowledge into demonstrable proof",
+        "description": "Build an end-to-end full-stack project combining your strength in Python with newly acquired React.",
+        "actions": [
+          "Architect a live prototype solving a practical problem in Web Development",
+          "Integrate TypeScript and write comprehensive automated integration tests",
+          "Publish a clean, documented repository with an interactive live demo"
+        ]
+      },
+      {
+        "phase": "PHASE 03",
+        "title": "Peer Validation & Community Review",
+        "subtitle": "Validate with peer feedback and SkillCredits",
+        "description": "Collaborate within BharatSkill Nexus peer learning rooms, perform code reviews, and earn SkillCredits.",
+        "actions": [
+          "Submit your project for peer guild code review and score validation",
+          "Mentor junior peers on Python to earn community endorsement badges",
+          "Refactor architecture based on community feedback to harden security and performance"
+        ]
+      },
+      {
+        "phase": "PHASE 04",
+        "title": "Opportunity Matching & Application",
+        "subtitle": "Unlock target opportunities for: Get an Internship",
+        "description": "Leverage AI Agent matchmaking to connect directly with verified hackathons, internships, and bounties matching your verified skill graph.",
+        "actions": [
+          "Submit verified portfolio to AI-curated hackathon teams and hiring bounties",
+          "Apply to high-fit Get an Internship openings with your dynamic verified skill graph",
+          "Execute pre-interview agentic simulations to prepare for technical screenings"
+        ]
+      }
+    ],
+    "opportunityMatches": [
+      {
+        "id": "opp_1",
+        "title": "Junior Full-Stack Developer Intern",
+        "category": "Internship",
+        "matchPercentage": 70,
+        "stipendOrReward": "₹25,000 / month",
+        "requiredSkills": [
+          "React",
+          "Node.js",
+          "REST APIs",
+          "Git/GitHub"
+        ],
+        "fitReason": "Strong alignment with your Python profile."
+      },
+      {
+        "id": "opp_2",
+        "title": "Agentic AI & Web3 Innovation Bounty",
+        "category": "Hackathon / Bounty",
+        "matchPercentage": 68,
+        "stipendOrReward": "₹1,50,000 Prize Pool",
+        "requiredSkills": [
+          "Python",
+          "AI Agents",
+          "API Integration",
+          "Smart Contracts"
+        ],
+        "fitReason": "Directly matches your interest in Modern Software."
+      },
+      {
+        "id": "opp_3",
+        "title": "Algorand Ecosystem Developer Fellowship",
+        "category": "Fellowship",
+        "matchPercentage": 65,
+        "stipendOrReward": "₹40,000 Grant",
+        "requiredSkills": [
+          "Algorand Fundamentals",
+          "PyTeal",
+          "Web3 Concepts",
+          "TypeScript"
+        ],
+        "fitReason": "Sponsored opportunity tailored for aspiring decentralized technology builders."
+      },
+      {
+        "id": "opp_4",
+        "title": "Open Source Community Maintainer",
+        "category": "Open Source Gig",
+        "matchPercentage": 60,
+        "stipendOrReward": "SkillCredits + Bounty",
+        "requiredSkills": [
+          "Communication",
+          "Code Review",
+          "Git/GitHub",
+          "Problem Solving"
+        ],
+        "fitReason": "Matches your preferred learning style: Build Projects."
+      }
+    ],
+    "analyzedAt": "2026-10-19T05:22:48.882Z"
   }
 ]

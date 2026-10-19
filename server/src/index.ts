@@ -6,9 +6,16 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 const app: Express = express();
 
+// Specific allowed origins for CORS (configured client URL and local development)
+const allowedOrigins = Array.from(new Set([
+  config.clientUrl,
+  'http://localhost:5173',
+  'http://127.0.0.1:5173'
+].filter(Boolean)));
+
 // Security & Parsing Middlewares
 app.use(cors({
-  origin: '*',
+  origin: allowedOrigins,
   credentials: true
 }));
 app.use(express.json());

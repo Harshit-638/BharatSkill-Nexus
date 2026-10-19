@@ -12,12 +12,12 @@ interface OrbitItem {
 }
 
 const ORBIT_ITEMS: OrbitItem[] = [
-  { name: 'React', angle: 0, level: 'Intermediate', evidenceText: '2 Projects • 1 Challenge • 1 Review', opportunitiesCount: 5, color: 'border-blue-600 text-blue-700 bg-blue-50' },
-  { name: 'C++', angle: 60, level: 'Intermediate', evidenceText: '1 Project • 2 Challenges', opportunitiesCount: 4, color: 'border-slate-700 text-slate-800 bg-slate-100' },
-  { name: 'DSA', angle: 120, level: 'Intermediate', evidenceText: '3 Benchmark Tests', opportunitiesCount: 6, color: 'border-emerald-600 text-emerald-700 bg-emerald-50' },
-  { name: 'REST APIs', angle: 180, level: 'Beginner (Gap)', evidenceText: '1 Learning Module (Active Gap)', opportunitiesCount: 3, color: 'border-amber-500 text-amber-800 bg-amber-50' },
-  { name: 'Git & GitHub', angle: 240, level: 'Intermediate', evidenceText: '1 Project • Multi-Contributor PR', opportunitiesCount: 4, color: 'border-purple-600 text-purple-700 bg-purple-50' },
-  { name: 'TypeScript', angle: 300, level: 'Intermediate', evidenceText: '1 Dashboard Application', opportunitiesCount: 4, color: 'border-cyan-600 text-cyan-800 bg-cyan-50' },
+  { name: 'React', angle: 0, level: 'Intermediate', evidenceText: '2 Projects • 1 Challenge • 1 Review', opportunitiesCount: 5, color: 'border-[#657BFA]/40 text-[#17213D] bg-[#DDE2FF]' },
+  { name: 'C++', angle: 60, level: 'Intermediate', evidenceText: '1 Project • 2 Challenges', opportunitiesCount: 4, color: 'border-[#D6DDEC] text-[#17213D] bg-[#E9EDF6]' },
+  { name: 'DSA', angle: 120, level: 'Intermediate', evidenceText: '3 Benchmark Tests', opportunitiesCount: 6, color: 'border-[#86EFAC] text-[#166534] bg-[#DCFCE7]' },
+  { name: 'REST APIs', angle: 180, level: 'Beginner (Gap)', evidenceText: '1 Learning Module (Active Gap)', opportunitiesCount: 3, color: 'border-[#FDE68A] text-[#92400E] bg-[#FEF3C7]' },
+  { name: 'Git & GitHub', angle: 240, level: 'Intermediate', evidenceText: '1 Project • Multi-Contributor PR', opportunitiesCount: 4, color: 'border-[#A18AF5]/40 text-[#6B21A8] bg-[#F3E8FF]' },
+  { name: 'TypeScript', angle: 300, level: 'Intermediate', evidenceText: '1 Dashboard Application', opportunitiesCount: 4, color: 'border-[#A5F3FC] text-[#155E75] bg-[#ECFEFF]' },
 ];
 
 export const SkillOrbit3D: React.FC<{ onSkillClick?: (skillName: string) => void }> = ({ onSkillClick }) => {
@@ -28,19 +28,19 @@ export const SkillOrbit3D: React.FC<{ onSkillClick?: (skillName: string) => void
   const radius = 135; // px orbit distance from center
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4 shadow-sm">
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+    <div className="bg-white rounded-card border border-[#D6DDEC] p-6 space-y-4 shadow-sm transition-colors">
+      <div className="flex items-center justify-between pb-3 border-b border-[#D6DDEC]">
         <div>
-          <span className="text-[10px] uppercase font-bold text-blue-600 tracking-wider block">
+          <span className="text-[10px] uppercase font-bold text-[#657BFA] tracking-wider block">
             Signature Skill Architecture
           </span>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[#17213D]">
             Interactive Skill Orbit
           </h3>
         </div>
         <button
           onClick={() => setIsRotating(!isRotating)}
-          className="text-xs text-slate-500 hover:text-slate-800 font-medium px-2 py-1 rounded bg-slate-100"
+          className="text-xs text-[#53617B] hover:text-[#17213D] font-medium px-2.5 py-1 rounded-lg bg-[#E9EDF6] border border-[#D6DDEC] transition-colors"
         >
           {isRotating ? 'Pause Orbit' : 'Resume Orbit'}
         </button>
@@ -54,17 +54,17 @@ export const SkillOrbit3D: React.FC<{ onSkillClick?: (skillName: string) => void
           onMouseLeave={() => setIsRotating(true)}
         >
           {/* Orbital path rings */}
-          <div className="absolute inset-4 rounded-full border border-dashed border-slate-200 pointer-events-none" />
-          <div className="absolute inset-16 rounded-full border border-slate-100 pointer-events-none" />
+          <div className="absolute inset-4 rounded-full border border-dashed border-[#D6DDEC] pointer-events-none" />
+          <div className="absolute inset-16 rounded-full border border-[#D6DDEC]/60 pointer-events-none" />
 
           {/* Center Student Nucleus */}
-          <div className="relative z-20 w-16 h-16 rounded-full bg-slate-900 text-white flex flex-col items-center justify-center shadow-lg border-2 border-blue-500 text-center cursor-default">
+          <div className="relative z-20 w-16 h-16 rounded-full bg-[#17213D] text-white flex flex-col items-center justify-center shadow-lg border-2 border-[#657BFA] text-center cursor-default">
             <span className="text-xs font-bold leading-none">STUDENT</span>
-            <span className="text-[9px] text-blue-300 mt-0.5 font-mono">Evidence</span>
+            <span className="text-[9px] text-[#657BFA] mt-0.5 font-mono">Evidence</span>
           </div>
 
           {/* Orbiting Skill Satellites */}
-          {ORBIT_ITEMS.map((item, index) => {
+          {ORBIT_ITEMS.map((item) => {
             const rad = (item.angle * Math.PI) / 180;
             const x = Math.cos(rad) * radius;
             const y = Math.sin(rad) * radius;
@@ -82,9 +82,9 @@ export const SkillOrbit3D: React.FC<{ onSkillClick?: (skillName: string) => void
                 style={{
                   transform: `translate(${x}px, ${y}px) ${isSelected ? 'scale(1.15)' : 'scale(1)'}`,
                 }}
-                className={`absolute z-30 cursor-pointer transition-all duration-300 px-3 py-1.5 rounded-lg border text-xs font-bold shadow-sm flex items-center gap-1.5 ${
+                className={`absolute z-30 cursor-pointer transition-all duration-300 px-3 py-1.5 rounded-xl border text-xs font-bold shadow-sm flex items-center gap-1.5 ${
                   item.color
-                } ${isSelected ? 'ring-2 ring-blue-500 shadow-md' : 'hover:scale-110'}`}
+                } ${isSelected ? 'ring-2 ring-[#657BFA] shadow-md' : 'hover:scale-110'}`}
               >
                 <span>{item.name}</span>
               </div>
@@ -93,46 +93,35 @@ export const SkillOrbit3D: React.FC<{ onSkillClick?: (skillName: string) => void
         </div>
 
         {/* Dynamic Skill Details Card */}
-        <div className="w-full lg:max-w-xs p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+        <div className="w-full lg:max-w-xs p-5 rounded-xl bg-[#F8FAFC] border border-[#D6DDEC] space-y-3">
           <div>
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+            <span className="text-[10px] uppercase font-bold text-[#53617B] tracking-wider block">
               Skill Orbit Inspection
             </span>
-            <div className="flex items-center justify-between mt-1">
-              <h4 className="text-lg font-bold text-slate-900">{activeSkill.name}</h4>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-700">
-                {activeSkill.level}
-              </span>
-            </div>
+            <h4 className="text-lg font-bold text-[#17213D] mt-0.5">
+              {activeSkill.name}
+            </h4>
+            <span className="text-xs font-semibold text-[#657BFA]">
+              Proficiency: {activeSkill.level}
+            </span>
           </div>
 
-          <div className="space-y-2 text-xs">
-            <div className="p-2.5 rounded bg-white border border-slate-200">
-              <span className="text-slate-400 block text-[10px] uppercase font-semibold">
-                Demonstrated Evidence
-              </span>
-              <span className="font-semibold text-slate-800 flex items-center gap-1 mt-0.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                {activeSkill.evidenceText}
-              </span>
+          <div className="text-xs space-y-2 py-2 border-y border-[#D6DDEC]">
+            <div>
+              <span className="text-[#53617B] block">Verified Evidence</span>
+              <span className="font-medium text-[#17213D]">{activeSkill.evidenceText}</span>
             </div>
-
-            <div className="p-2.5 rounded bg-white border border-slate-200">
-              <span className="text-slate-400 block text-[10px] uppercase font-semibold">
-                Associated Opportunities
-              </span>
-              <span className="font-semibold text-slate-800 flex items-center gap-1 mt-0.5">
-                <Trophy className="w-3.5 h-3.5 text-amber-600" />
-                {activeSkill.opportunitiesCount} Matching Hackathons & Roles
-              </span>
+            <div>
+              <span className="text-[#53617B] block">Active Demand</span>
+              <span className="font-semibold text-[#FF986B]">{activeSkill.opportunitiesCount} opportunities require this skill</span>
             </div>
           </div>
 
           <button
             onClick={() => navigate('/skills')}
-            className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+            className="w-full py-2 px-3 rounded-lg bg-[#657BFA] hover:bg-[#5266E5] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
           >
-            <span>View Full Skill Breakdown</span>
+            <span>Explore Skill Details</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

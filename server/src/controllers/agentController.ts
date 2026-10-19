@@ -10,15 +10,38 @@ import { getUserById, UserProfile } from '../services/userService.js';
  */
 export const runAnalysis = (req: Request, res: Response): void => {
   try {
-    const body = req.body;
+    const body = req.body || {};
     let profile: UserProfile | null = null;
 
-    if (body.userId) {
-      profile = getUserById(String(body.userId));
+    const lookupId = body.userId || body.id;
+    if (lookupId) {
+      profile = getUserById(String(lookupId));
     }
 
-    if (!profile && body.name && body.skills) {
-      profile = body as UserProfile;
+    if (!profile && (body.name || body.skills || body.email)) {
+      profile = {
+        id: String(body.id || body.userId || `usr_${Date.now()}`),
+        name: String(body.name || 'Learner'),
+        email: String(body.email || 'learner@bharatskill.nexus'),
+        location: String(body.location || 'India'),
+        education: String(body.education || 'Student'),
+        skills: Array.isArray(body.skills) ? body.skills : [],
+        interests: Array.isArray(body.interests) ? body.interests : (Array.isArray(body.targetRoles) ? body.targetRoles : ['Web Development']),
+        careerGoal: String(body.careerGoal || (Array.isArray(body.targetRoles) && body.targetRoles[0]) || 'Full-Stack Developer'),
+        experienceLevel: String(body.experienceLevel || 'Intermediate'),
+        learningPreference: String(body.learningPreference || 'Build Projects'),
+        profileStrength: typeof body.profileStrength === 'number' ? body.profileStrength : 80,
+        createdAt: String(body.createdAt || new Date().toISOString()),
+        updatedAt: new Date().toISOString()
+      };
+    } else if (profile && (body.skills || body.interests || body.careerGoal)) {
+      // Merge any updated fields passed in request
+      profile = {
+        ...profile,
+        skills: Array.isArray(body.skills) ? body.skills : profile.skills,
+        interests: Array.isArray(body.interests) ? body.interests : profile.interests,
+        careerGoal: body.careerGoal || profile.careerGoal
+      };
     }
 
     if (!profile) {

@@ -6,6 +6,8 @@ import opportunityRoutes from './opportunityRoutes.js';
 import dashboardRoutes from './dashboardRoutes.js';
 import paymentRoutes from './paymentRoutes.js';
 import skillExchangeRoutes from './skillExchangeRoutes.js';
+import credentialRoutes from './credentialRoutes.js';
+import courseRoutes from './courseRoutes.js';
 
 const router = Router();
 
@@ -16,5 +18,7 @@ router.use('/opportunities', opportunityRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/payments', paymentRoutes);
 router.use('/skill-exchange', skillExchangeRoutes);
+router.use('/credentials', credentialRoutes);
+router.use('/courses', courseRoutes);
 
 export default router;

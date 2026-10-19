@@ -15,7 +15,11 @@
     "build": "npm run build:server && npm run build:client",
     "build:server": "npm run build --prefix server",
     "build:client": "npm run build --prefix client",
-    "install:all": "npm install"
+    "install:all": "npm install",
+    "db:generate": "npm run db:generate --prefix server",
+    "db:validate": "npm run db:validate --prefix server",
+    "db:seed": "npm run db:seed --prefix server",
+    "db:seed:dry-run": "npm run db:seed:dry-run --prefix server"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
@@ -29,5 +33,8 @@
     "hackathon"
   ],
   "author": "BharatSkill Nexus Team",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  }
 }

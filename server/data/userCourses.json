@@ -1,0 +1,35 @@
+[
+  {
+    "id": "uc_1",
+    "userId": "bsn_demo_student_01",
+    "courseId": "crs_fcc_rwd",
+    "status": "in_progress",
+    "targetCompletionDate": "2026-06-15",
+    "progressPercent": 45,
+    "notes": "Completed Module 1 and 2 of official curriculum",
+    "createdAt": "2026-05-01T10:00:00.000Z",
+    "updatedAt": "2026-10-19T05:22:49.235Z"
+  },
+  {
+    "id": "uc_2",
+    "userId": "bsn_demo_student_01",
+    "courseId": "crs_edx_cs50",
+    "status": "in_progress",
+    "targetCompletionDate": "2026-11-30",
+    "progressPercent": 65,
+    "notes": "Finished Week 5 (Data Structures in C). Working on Python & SQL problem sets next.",
+    "createdAt": "2026-08-01T10:00:00.000Z",
+    "updatedAt": "2026-09-15T12:00:00.000Z"
+  },
+  {
+    "id": "uc_3",
+    "userId": "bsn_demo_student_01",
+    "courseId": "crs_ms_py_flask",
+    "status": "planned",
+    "targetCompletionDate": "2026-12-15",
+    "progressPercent": 0,
+    "notes": "Planned for upcoming holiday break to strengthen backend REST API development.",
+    "createdAt": "2026-09-20T10:00:00.000Z",
+    "updatedAt": "2026-09-20T10:00:00.000Z"
+  }
+]

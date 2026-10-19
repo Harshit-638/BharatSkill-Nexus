@@ -8,12 +8,13 @@ import {
   OpportunityMatchResponse,
   DashboardData,
   AgentServiceItem,
-  PaymentTransaction,
-  X402PaymentRequest,
   PremiumReportResult,
   SkillExchangeItem,
   BookingReceipt,
-  ApiResponse 
+  ApiResponse,
+  CertificateCredential,
+  CourseListing,
+  UserCourseProgress 
 } from '../types/api';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000');
@@ -253,28 +254,6 @@ export async function fetchAgentServices(): Promise<ApiResponse<AgentServiceItem
 }
 
 /**
- * Process x402 payment settlement (POST /api/payments/process)
- */
-export async function processX402Payment(request: X402PaymentRequest): Promise<ApiResponse<any>> {
-  const url = `${API_BASE_URL}/api/payments/process`;
-
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(request),
-  });
-
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || `Payment processing failed (${response.status})`);
-  }
-
-  return response.json();
-}
-
-/**
  * Fetch premium service result (GET /api/payments/result/:serviceId)
  */
 export async function fetchPremiumReport(serviceId: string): Promise<ApiResponse<PremiumReportResult>> {
@@ -355,6 +334,219 @@ export async function bookPeerSession(exchangeId: string, learnerName: string, s
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.message || `Failed to book session (${response.status})`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Fetch certificate credentials with optional filters (GET /api/credentials)
+ */
+export async function fetchCredentials(filters?: {
+  userId?: string;
+  category?: string;
+  issuer?: string;
+  featured?: boolean;
+  search?: string;
+}): Promise<ApiResponse<CertificateCredential[]>> {
+  const params = new URLSearchParams();
+  if (filters?.userId) params.append('userId', filters.userId);
+  if (filters?.category && filters.category !== 'all') params.append('category', filters.category);
+  if (filters?.issuer && filters.issuer !== 'all') params.append('issuer', filters.issuer);
+  if (typeof filters?.featured === 'boolean') params.append('featured', String(filters.featured));
+  if (filters?.search) params.append('search', filters.search);
+
+  const query = params.toString();
+  const url = `${API_BASE_URL}/api/credentials${query ? `?${query}` : ''}`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || `Failed to fetch credentials (${response.status})`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Fetch a single credential by ID (GET /api/credentials/:id)
+ */
+export async function fetchCredentialById(id: string): Promise<ApiResponse<CertificateCredential>> {
+  const url = `${API_BASE_URL}/api/credentials/${id}`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || `Credential not found (${response.status})`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Add a new certificate credential to vault (POST /api/credentials)
+ */
+export async function createCertificateCredential(item: Partial<CertificateCredential>): Promise<ApiResponse<CertificateCredential>> {
+  const url = `${API_BASE_URL}/api/credentials`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(item),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || `Failed to create credential (${response.status})`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Update a credential in vault (PUT /api/credentials/:id)
+ */
+export async function updateCertificateCredential(id: string, updates: Partial<CertificateCredential>): Promise<ApiResponse<CertificateCredential>> {
+  const url = `${API_BASE_URL}/api/credentials/${id}`;
+
+  const response = await fetch(url, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(updates),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || `Failed to update credential (${response.status})`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Delete a credential from vault (DELETE /api/credentials/:id)
+ */
+export async function deleteCertificateCredential(id: string): Promise<ApiResponse<void>> {
+  const url = `${API_BASE_URL}/api/credentials/${id}`;
+
+  const response = await fetch(url, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || `Failed to delete credential (${response.status})`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Toggle featured-on-profile state (PATCH /api/credentials/:id/featured)
+ */
+export async function toggleFeaturedCredential(id: string): Promise<ApiResponse<CertificateCredential>> {
+  const url = `${API_BASE_URL}/api/credentials/${id}/featured`;
+
+  const response = await fetch(url, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || `Failed to toggle showcase status (${response.status})`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Fetch courses catalog with filters (GET /api/courses)
+ */
+export async function fetchCourses(filters?: {
+  provider?: string;
+  category?: string;
+  skill?: string;
+  difficulty?: string;
+  freeCourse?: boolean;
+  freeCertificate?: boolean;
+  search?: string;
+}): Promise<ApiResponse<CourseListing[]>> {
+  const params = new URLSearchParams();
+  if (filters?.provider && filters.provider !== 'all') params.append('provider', filters.provider);
+  if (filters?.category && filters.category !== 'all') params.append('category', filters.category);
+  if (filters?.skill && filters.skill !== 'all') params.append('skill', filters.skill);
+  if (filters?.difficulty && filters.difficulty !== 'all') params.append('difficulty', filters.difficulty);
+  if (filters?.freeCourse) params.append('freeCourse', 'true');
+  if (filters?.freeCertificate) params.append('freeCertificate', 'true');
+  if (filters?.search) params.append('search', filters.search);
+
+  const query = params.toString();
+  const url = `${API_BASE_URL}/api/courses${query ? `?${query}` : ''}`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || `Failed to fetch courses (${response.status})`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Fetch user's course learning plan (GET /api/courses/user/:userId)
+ */
+export async function fetchUserLearningPlan(userId: string): Promise<ApiResponse<UserCourseProgress[]>> {
+  const url = `${API_BASE_URL}/api/courses/user/${userId}`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || `Failed to load learning plan (${response.status})`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Save or update user's course learning progress (POST /api/courses/user/progress)
+ */
+export async function saveCourseLearningProgress(payload: {
+  userId: string;
+  courseId: string;
+  status: string;
+  targetCompletionDate?: string | null;
+  progressPercent?: number;
+  notes?: string;
+}): Promise<ApiResponse<UserCourseProgress>> {
+  const url = `${API_BASE_URL}/api/courses/user/progress`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || `Failed to update learning progress (${response.status})`);
   }
 
   return response.json();

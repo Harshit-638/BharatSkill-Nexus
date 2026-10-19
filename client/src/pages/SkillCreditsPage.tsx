@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Coins,
   ShieldCheck,
@@ -9,18 +9,13 @@ import {
   BookOpen,
   Trophy,
   Users,
-  Clock,
-  Sparkles,
-  ExternalLink,
-  Info
+  Info,
+  ArrowRight,
+  Sparkles
 } from 'lucide-react';
 import { useUser } from '../context/UserContext';
-import { AgentServiceItem, PaymentTransaction } from '../types/api';
-import { fetchAgentServices, processX402Payment } from '../services/api';
 import Button from '../components/ui/Button';
 import Badge from '../components/ui/Badge';
-import Card, { CardHeader, CardBody, CardFooter } from '../components/ui/Card';
-import Modal from '../components/ui/Modal';
 
 interface CreditLog {
   id: string;
@@ -72,368 +67,202 @@ const INITIAL_LOGS: CreditLog[] = [
 ];
 
 export const SkillCreditsPage: React.FC = () => {
-  const { user, skillCredits, setSkillCredits } = useUser();
-  const navigate = useNavigate();
-
-  const [activeTab, setActiveTab] = useState<'credits' | 'advanced_agent'>('credits');
-  const [logs, setLogs] = useState<CreditLog[]>(INITIAL_LOGS);
-
-  // x402 Advanced Agent services (preserved for track compliance)
-  const [services, setServices] = useState<AgentServiceItem[]>([]);
-  const [selectedService, setSelectedService] = useState<AgentServiceItem | null>(null);
-  const [isProcessingX402, setIsProcessingX402] = useState(false);
-  const [completedTx, setCompletedTx] = useState<PaymentTransaction | null>(null);
-
-  useEffect(() => {
-    fetchAgentServices()
-      .then((res) => {
-        if (res.data) setServices(res.data);
-      })
-      .catch((err) => console.error('Failed to load agent services:', err));
-  }, []);
-
-  const handleExecuteX402 = async (service: AgentServiceItem) => {
-    setIsProcessingX402(true);
-    try {
-      const res = await processX402Payment({
-        serviceId: service.id,
-        userId: user?.id,
-        profile: user || undefined,
-        mode: 'demo',
-      });
-      if (res.transaction) {
-        setCompletedTx(res.transaction);
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setIsProcessingX402(false);
-    }
-  };
+  const { skillCredits } = useUser();
+  const [logs] = useState<CreditLog[]>(INITIAL_LOGS);
 
   return (
-    <div className="space-y-8 pb-12">
-      {/* 1. Header (Section 26) */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-8 pb-12 animate-fade-in-up">
+      {/* 1. Header */}
+      <div className="bg-white rounded-card border border-[#D6DDEC] p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-            SkillCredits
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DDE2FF] text-[#17213D] border border-[#657BFA]/30">
+              <Coins className="w-3.5 h-3.5 text-[#657BFA]" />
+              <span>Internal Reputation System</span>
+            </div>
+            <Badge variant="success" size="sm">
+              Active Balance
+            </Badge>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#17213D]">
+            SkillCredits Ledger
+          </h1>
+          <p className="text-sm text-[#53617B] mt-1 max-w-xl">
             Your internal contribution balance for peer help, code reviews, and community learning.
           </p>
         </div>
 
-        {/* View Switcher Tabs */}
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-lg text-xs font-semibold">
-          <button
-            onClick={() => setActiveTab('credits')}
-            className={`px-3 py-1.5 rounded-md transition-colors ${
-              activeTab === 'credits'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Contribution Balance
-          </button>
-          <button
-            onClick={() => setActiveTab('advanced_agent')}
-            className={`px-3 py-1.5 rounded-md transition-colors ${
-              activeTab === 'advanced_agent'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Advanced Agent (x402)
-          </button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Link to="/peers">
+            <Button variant="outline" size="sm" className="gap-1.5">
+              <Users className="w-4 h-4 text-[#53617B]" />
+              <span>Find Peer Mentors</span>
+            </Button>
+          </Link>
+          <Link to="/challenges">
+            <Button variant="primary" size="sm" className="gap-1.5">
+              <Trophy className="w-4 h-4" />
+              <span>Earn in Challenges</span>
+            </Button>
+          </Link>
         </div>
       </div>
 
-      {activeTab === 'credits' ? (
-        <div className="space-y-6">
-          {/* Clear Disclaimer Banner (Section 26) */}
-          <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600 flex items-start gap-3">
-            <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-            <div>
-              <span className="font-semibold text-slate-800">
-                Notice: SkillCredits are internal, non-monetary contribution credits.
-              </span>
-              <p className="mt-0.5 text-slate-500">
-                They are earned exclusively by teaching skills, completing challenges, and reviewing peer implementations.
-                They cannot be purchased, traded, or converted to cash.
-              </p>
-            </div>
-          </div>
-
-          {/* Balance Overview Card */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Current Balance */}
-            <div className="p-6 rounded-xl bg-white border border-slate-200 flex flex-col justify-between">
-              <div>
-                <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
-                  Available Contribution Balance
-                </span>
-                <div className="text-3xl font-bold text-slate-900 mt-1">
-                  {skillCredits} Credits
-                </div>
-              </div>
-              <p className="text-xs text-slate-500 mt-4">
-                Sufficient for ~14 peer code reviews or tutoring sessions.
-              </p>
-            </div>
-
-            {/* How to Earn */}
-            <div className="p-6 rounded-xl bg-white border border-slate-200 space-y-3">
-              <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider block">
-                How to Earn
-              </span>
-              <ul className="space-y-2 text-xs text-slate-700">
-                <li className="flex items-center justify-between">
-                  <span>Teach a peer skill</span>
-                  <span className="font-bold text-emerald-700">+20 Credits</span>
-                </li>
-                <li className="flex items-center justify-between">
-                  <span>Complete coding challenge</span>
-                  <span className="font-bold text-emerald-700">+15 Credits</span>
-                </li>
-                <li className="flex items-center justify-between">
-                  <span>Review peer project</span>
-                  <span className="font-bold text-emerald-700">+10 Credits</span>
-                </li>
-                <li className="flex items-center justify-between">
-                  <span>Help a student with a gap</span>
-                  <span className="font-bold text-emerald-700">+10 Credits</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* How to Use */}
-            <div className="p-6 rounded-xl bg-white border border-slate-200 space-y-3">
-              <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider block">
-                How to Use
-              </span>
-              <ul className="space-y-2 text-xs text-slate-700">
-                <li className="flex items-center justify-between">
-                  <span>Request 1-on-1 peer session</span>
-                  <span className="font-bold text-slate-900">10–15 Credits</span>
-                </li>
-                <li className="flex items-center justify-between">
-                  <span>Request mentor architecture review</span>
-                  <span className="font-bold text-slate-900">10 Credits</span>
-                </li>
-                <li className="flex items-center justify-between">
-                  <span>Community escrow support</span>
-                  <span className="font-bold text-slate-900">5–10 Credits</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Activity Ledger Table */}
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-              <div>
-                <h3 className="text-base font-bold text-slate-900">
-                  Contribution Activity Ledger
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Verifiable history of your earned and allocated SkillCredits.
-                </p>
-              </div>
-              <Badge variant="neutral" size="sm">
-                {logs.length} Transactions Logged
-              </Badge>
-            </div>
-
-            <div className="divide-y divide-slate-100 text-xs">
-              {logs.map((log) => {
-                const isEarned = log.category === 'Earned';
-                return (
-                  <div
-                    key={log.id}
-                    className="p-4 flex items-center justify-between hover:bg-slate-50/50 transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
-                          isEarned ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'
-                        }`}
-                      >
-                        {isEarned ? (
-                          <ArrowDownLeft className="w-4 h-4" />
-                        ) : (
-                          <ArrowUpRight className="w-4 h-4" />
-                        )}
-                      </div>
-                      <div>
-                        <div className="font-semibold text-slate-900">{log.action}</div>
-                        <div className="text-[11px] text-slate-500">
-                          {log.date}
-                          {log.counterpart && <span> • With {log.counterpart}</span>}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div
-                      className={`font-bold text-xs ${
-                        isEarned ? 'text-emerald-700' : 'text-slate-800'
-                      }`}
-                    >
-                      {isEarned ? `+${log.amount}` : `-${log.amount}`} Credits
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+      <div className="space-y-6">
+        {/* Clear Disclaimer Banner */}
+        <div className="p-4 sm:p-5 rounded-card bg-[#DDE2FF]/60 border border-[#657BFA]/30 text-xs text-[#17213D] flex items-start gap-3.5 transition-colors">
+          <Info className="w-5 h-5 text-[#657BFA] shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <span className="font-bold text-[#17213D] block text-xs sm:text-sm">
+              Notice: SkillCredits are internal, non-monetary contribution points.
+            </span>
+            <p className="text-xs text-[#53617B] leading-relaxed">
+              They are earned exclusively by solving verified coding challenges, teaching skills to peers, and reviewing peer projects.
+              They cannot be bought, sold, or exchanged for real currency.
+            </p>
           </div>
         </div>
-      ) : (
-        /* Advanced Agent & x402 Micropayments Tab (Preserved for Hackathon Track Requirements) */
-        <div className="space-y-6">
-          <div className="p-5 rounded-xl bg-blue-50/50 border border-blue-200 text-xs text-slate-700 space-y-1">
-            <span className="font-bold text-blue-950 block">
-              Autonomous Agent Services (Powered by x402-avm on Algorand TestNet)
-            </span>
-            <p className="text-slate-600 leading-relaxed">
-              For computationally intensive operations (deep portfolio indexing, competitive radar calibration),
-              agents can execute sub-second HTTP 402 micropayments settling on Algorand TestNet via the GoPlausible Facilitator.
+
+        {/* Balance Overview Card */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Current Balance */}
+          <div className="p-6 rounded-card bg-white border border-[#D6DDEC] shadow-sm flex flex-col justify-between transition-colors">
+            <div>
+              <span className="text-[10px] uppercase font-bold text-[#53617B] tracking-wider">
+                Available Contribution Balance
+              </span>
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#17213D] mt-2 flex items-baseline gap-2">
+                <span>{skillCredits}</span>
+                <span className="text-sm font-semibold text-[#53617B]">Credits</span>
+              </div>
+            </div>
+            <p className="text-xs text-[#53617B] mt-5 pt-3 border-t border-[#D6DDEC]">
+              Sufficient for ~{Math.floor(skillCredits / 10)} peer tutoring or code review sessions.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {services.map((srv) => (
-              <Card key={srv.id} className="flex flex-col justify-between">
-                <CardBody className="p-5 space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                        {srv.category}
-                      </span>
-                      <h4 className="text-base font-bold text-slate-900 mt-0.5">
-                        {srv.title}
-                      </h4>
-                    </div>
-                    <Badge variant="brand" size="sm">
-                      {srv.priceAlgo} (₹{srv.priceInr})
-                    </Badge>
-                  </div>
+          {/* How to Earn */}
+          <div className="p-6 rounded-card bg-white border border-[#D6DDEC] shadow-sm space-y-3.5 transition-colors">
+            <span className="text-[10px] uppercase font-bold text-[#53617B] tracking-wider block">
+              How to Earn
+            </span>
+            <ul className="space-y-2.5 text-xs text-[#17213D]">
+              <li className="flex items-center justify-between">
+                <span>Teach a peer session</span>
+                <span className="font-bold text-[#166534]">+20 Credits</span>
+              </li>
+              <li className="flex items-center justify-between">
+                <span>Complete coding challenge</span>
+                <span className="font-bold text-[#166534]">+15 Credits</span>
+              </li>
+              <li className="flex items-center justify-between">
+                <span>Review peer project</span>
+                <span className="font-bold text-[#166534]">+10 Credits</span>
+              </li>
+              <li className="flex items-center justify-between">
+                <span>Complete 7-day roadmap milestone</span>
+                <span className="font-bold text-[#166534]">+10 Credits</span>
+              </li>
+            </ul>
+          </div>
 
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {srv.description}
-                  </p>
-
-                  <ul className="space-y-1 text-xs text-slate-600">
-                    {srv.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardBody>
-
-                <CardFooter className="py-3 px-5 flex items-center justify-between text-xs bg-slate-50/70">
-                  <span className="text-slate-500">Execution: {srv.executionTime}</span>
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    onClick={() => {
-                      setSelectedService(srv);
-                      setCompletedTx(null);
-                    }}
-                  >
-                    Run Agent Inference
-                  </Button>
-                </CardFooter>
-              </Card>
-            ))}
+          {/* How to Spend */}
+          <div className="p-6 rounded-card bg-white border border-[#D6DDEC] shadow-sm space-y-3.5 transition-colors">
+            <span className="text-[10px] uppercase font-bold text-[#53617B] tracking-wider block">
+              How to Allocate
+            </span>
+            <ul className="space-y-2.5 text-xs text-[#17213D]">
+              <li className="flex items-center justify-between">
+                <span>Book 1-on-1 peer mentor</span>
+                <span className="font-bold text-[#17213D]">10-20 Credits</span>
+              </li>
+              <li className="flex items-center justify-between">
+                <span>Request expert code review</span>
+                <span className="font-bold text-[#17213D]">10 Credits</span>
+              </li>
+              <li className="flex items-center justify-between">
+                <span>Post community skill request</span>
+                <span className="font-bold text-[#17213D]">15 Credits</span>
+              </li>
+            </ul>
           </div>
         </div>
-      )}
 
-      {/* x402 Execution Modal */}
-      {selectedService && (
-        <Modal
-          isOpen={!!selectedService}
-          onClose={() => setSelectedService(null)}
-          title={`x402 Micropayment: ${selectedService.title}`}
-          subtitle={`Protocol: x402-avm/1.0 • Settlement: Algorand TestNet (${selectedService.priceAlgo})`}
-        >
-          <div className="space-y-4 text-xs text-slate-800">
-            {completedTx ? (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                  <span>Settlement Finalized on Algorand TestNet</span>
-                </div>
-                <div className="p-2.5 rounded bg-white border border-emerald-200 font-mono text-[11px] text-slate-700 space-y-1">
-                  <div>Tx ID: {completedTx.txHash}</div>
-                  <div>Block Round: {completedTx.blockRound || 43920250}</div>
-                  <div>Facilitator: https://facilitator.goplausible.xyz</div>
-                </div>
-                <div className="pt-2 flex items-center justify-between">
-                  <a
-                    href={completedTx.loraExplorerUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-blue-600 hover:underline font-semibold"
-                  >
-                    <span>View on LoRA Algorand Explorer</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSelectedService(null)}
-                  >
-                    Close
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <>
-                <p className="text-slate-600 leading-relaxed">
-                  You are about to execute pay-per-inference agent intelligence via x402 micropayments.
-                  Sub-second finality is guaranteed by the Algorand consensus round.
-                </p>
-
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Service:</span>
-                    <span className="font-bold text-slate-900">{selectedService.title}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Amount:</span>
-                    <span className="font-bold text-blue-700">{selectedService.priceAlgo} (₹{selectedService.priceInr})</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Network:</span>
-                    <span className="font-medium text-slate-800">Algorand TestNet Node</span>
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSelectedService(null)}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    isLoading={isProcessingX402}
-                    onClick={() => handleExecuteX402(selectedService)}
-                  >
-                    Settle & Execute ({selectedService.priceAlgo})
-                  </Button>
-                </div>
-              </>
-            )}
+        {/* Activity Ledger Table */}
+        <div className="bg-white rounded-card border border-[#D6DDEC] overflow-hidden shadow-sm transition-colors">
+          <div className="p-5 sm:p-6 border-b border-[#D6DDEC] flex items-center justify-between">
+            <div>
+              <h3 className="text-base font-bold text-[#17213D]">
+                Contribution Activity Ledger
+              </h3>
+              <p className="text-xs text-[#53617B] mt-0.5">
+                History of earned and allocated SkillCredits in your learning journey.
+              </p>
+            </div>
+            <Badge variant="brand" size="sm">
+              {logs.length} Transactions Logged
+            </Badge>
           </div>
-        </Modal>
-      )}
+
+          <div className="divide-y divide-[#D6DDEC] text-xs">
+            {logs.map((log) => {
+              const isEarned = log.category === 'Earned';
+              return (
+                <div
+                  key={log.id}
+                  className="p-4 sm:p-5 flex items-center justify-between hover:bg-[#E9EDF6]/50 transition-colors"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                        isEarned 
+                          ? 'bg-[#DCFCE7] text-[#166534] border border-[#86EFAC]' 
+                          : 'bg-[#E9EDF6] text-[#53617B] border border-[#D6DDEC]'
+                      }`}
+                    >
+                      {isEarned ? (
+                        <ArrowDownLeft className="w-4 h-4" />
+                      ) : (
+                        <ArrowUpRight className="w-4 h-4" />
+                      )}
+                    </div>
+                    <div>
+                      <div className="font-bold text-[#17213D]">{log.action}</div>
+                      <div className="text-[11px] text-[#53617B] mt-0.5">
+                        {log.date}
+                        {log.counterpart && <span> • With {log.counterpart}</span>}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    className={`font-extrabold text-sm ${
+                      isEarned ? 'text-[#166534]' : 'text-[#17213D]'
+                    }`}
+                  >
+                    {isEarned ? `+${log.amount}` : `-${log.amount}`} Credits
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Link to Future Payments Roadmap */}
+        <div className="p-4 sm:p-5 rounded-card bg-white border border-[#D6DDEC] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs transition-colors">
+          <div className="flex items-center gap-2.5 text-[#17213D]">
+            <ShieldCheck className="w-4 h-4 text-[#657BFA]" />
+            <span>Interested in institutional sponsorship & recruitment payment specifications?</span>
+          </div>
+          <Link
+            to="/payments"
+            className="inline-flex items-center gap-1 text-[#657BFA] hover:text-[#5266E5] font-semibold"
+          >
+            <span>View Payments Roadmap</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </div>
     </div>
   );
 };

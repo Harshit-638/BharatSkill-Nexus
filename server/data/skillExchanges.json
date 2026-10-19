@@ -1,5 +1,215 @@
 [
   {
+    "type": "teach",
+    "title": "Regression Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792387369005_evd6",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-19T05:22:49.005Z"
+  },
+  {
+    "type": "teach",
+    "title": "Regression Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792301281282_l7sc",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-18T05:28:01.282Z"
+  },
+  {
+    "type": "teach",
+    "title": "Regression Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792300587514_du4a",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-18T05:16:27.514Z"
+  },
+  {
+    "type": "teach",
+    "title": "Regression Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792297009757_4w63",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-18T04:16:49.757Z"
+  },
+  {
+    "type": "teach",
+    "title": "Regression Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792296829090_3q8t",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-18T04:13:49.090Z"
+  },
+  {
+    "type": "teach",
+    "title": "Regression Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792296729284_e1s0",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-18T04:12:09.285Z"
+  },
+  {
+    "type": "teach",
+    "title": "Regression Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792296304036_6l6u",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-18T04:05:04.036Z"
+  },
+  {
+    "type": "teach",
+    "title": "Regression Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792296191750_12d8",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-18T04:03:11.750Z"
+  },
+  {
+    "type": "teach",
+    "title": "Regression Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792295271052_jtcy",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-18T03:47:51.052Z"
+  },
+  {
+    "type": "teach",
+    "title": "Automated Test Peer Session",
+    "author": "Test Peer",
+    "authorRole": "Student Builder",
+    "authorAvatar": "TE",
+    "category": "Web Development",
+    "tags": [
+      "TypeScript Best Practices",
+      "System Design"
+    ],
+    "rate": 25,
+    "rateUnit": "SC / session",
+    "description": "Reviewing TypeScript patterns and architecture",
+    "availability": "Available Now",
+    "sessionDuration": "45 mins",
+    "id": "se_1792294864932_nmn8",
+    "rating": 5,
+    "reviewsCount": 1,
+    "createdAt": "2026-10-18T03:41:04.932Z"
+  },
+  {
     "id": "se_01",
     "type": "offer",
     "title": "React 19 & TypeScript State Architecture 1-on-1",
@@ -7,7 +217,12 @@
     "authorRole": "Frontend Specialist @ Nexus Guild",
     "authorAvatar": "AP",
     "category": "Web Development",
-    "tags": ["React", "TypeScript", "Tailwind CSS", "State Management"],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "State Management"
+    ],
     "rate": 25,
     "rateUnit": "SC / session",
     "rating": 4.9,
@@ -24,10 +239,15 @@
     "authorRole": "AI Engineer @ DevNexus",
     "authorAvatar": "PS",
     "category": "Artificial Intelligence",
-    "tags": ["Python", "LangChain", "Autonomous Agents", "Vector DBs"],
+    "tags": [
+      "Python",
+      "LangChain",
+      "Autonomous Agents",
+      "Vector DBs"
+    ],
     "rate": 40,
     "rateUnit": "SC / session",
-    "rating": 5.0,
+    "rating": 5,
     "reviewsCount": 52,
     "description": "Hands-on walkthrough for structuring agent tool calls, memory persistence, planning loops, and prompt evaluations.",
     "availability": "Available Tomorrow",
@@ -41,7 +261,12 @@
     "authorRole": "Blockchain Core Contributor",
     "authorAvatar": "RV",
     "category": "Blockchain",
-    "tags": ["Algorand", "x402-avm", "GoPlausible", "Smart Contracts"],
+    "tags": [
+      "Algorand",
+      "x402-avm",
+      "GoPlausible",
+      "Smart Contracts"
+    ],
     "rate": 35,
     "rateUnit": "SC / session",
     "rating": 4.8,
@@ -58,7 +283,12 @@
     "authorRole": "Backend Apprentice",
     "authorAvatar": "SG",
     "category": "Backend Engineering",
-    "tags": ["Node.js", "Express", "TypeScript", "Code Review"],
+    "tags": [
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "Code Review"
+    ],
     "rate": 30,
     "rateUnit": "SC Reward",
     "rating": 4.7,
@@ -75,7 +305,12 @@
     "authorRole": "Product Designer",
     "authorAvatar": "AD",
     "category": "Product Design",
-    "tags": ["Figma", "UI/UX", "Design Systems", "Accessibility"],
+    "tags": [
+      "Figma",
+      "UI/UX",
+      "Design Systems",
+      "Accessibility"
+    ],
     "rate": 20,
     "rateUnit": "SC / session",
     "rating": 4.9,
@@ -92,7 +327,12 @@
     "authorRole": "Data Enthusiast",
     "authorAvatar": "DR",
     "category": "Data Science",
-    "tags": ["Python", "Pandas", "ETL", "Performance"],
+    "tags": [
+      "Python",
+      "Pandas",
+      "ETL",
+      "Performance"
+    ],
     "rate": 30,
     "rateUnit": "SC Reward",
     "rating": 4.6,

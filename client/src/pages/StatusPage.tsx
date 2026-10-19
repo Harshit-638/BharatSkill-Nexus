@@ -51,7 +51,7 @@ export const StatusPage: React.FC = () => {
           BHARATSKILL NEXUS
         </h1>
         <p className="text-sm sm:text-base text-slate-300 font-medium max-w-2xl mx-auto">
-          An Agentic Skill-to-Opportunity Ecosystem powered by x402 & Algorand
+          India's Skill-to-Opportunity Engine — Learn, Prove, Match, Grow
         </p>
         <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-xs text-slate-400 mt-2">
           <span>Foundation Verification & Health Monitor</span>

@@ -1,0 +1,128 @@
+// BharatSkill Nexus - Prisma Schema for Supabase PostgreSQL
+// Configured with dual connection URLs for connection pooling and direct migrations
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// -----------------------------------------------------------------------------
+// 1. User & Skill Identity Model
+// -----------------------------------------------------------------------------
+model User {
+  id                 String          @id // Preserves existing IDs (e.g., bsn_1788289918083_9oisd)
+  name               String
+  email              String          @unique
+  location           String          @default("")
+  education          String          @default("")
+  skills             String[]        @default([])
+  interests          String[]        @default([])
+  careerGoal         String          @default("")
+  experienceLevel    String          @default("Beginner")
+  learningPreference String          @default("Build Projects")
+  profileStrength    Int             @default(0)
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  analyses           AgentAnalysis[]
+
+  @@map("users")
+}
+
+// -----------------------------------------------------------------------------
+// 2. Opportunities Model (Hackathons, Internships, Bounties, Fellowships)
+// -----------------------------------------------------------------------------
+model Opportunity {
+  id                  String   @id // Preserves existing IDs (e.g., opp_1)
+  title               String
+  organization        String
+  category            String
+  description         String
+  fullDescription     String   @db.Text
+  requiredSkills      String[] @default([])
+  preferredSkills     String[] @default([])
+  difficulty          String   @default("Intermediate")
+  experienceLevel     String   @default("Intermediate")
+  location            String   @default("Remote")
+  deadline            String
+  stipendOrReward     String
+  spotsAvailable      Int      @default(1)
+  featured            Boolean  @default(false)
+  trending            Boolean  @default(false)
+  unlockPrerequisites Json?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("opportunities")
+}
+
+// -----------------------------------------------------------------------------
+// 3. Agent Diagnostic Analysis & Growth Roadmap Model
+// -----------------------------------------------------------------------------
+model AgentAnalysis {
+  id                 String   @id // Preserves existing IDs (e.g., analysis_...)
+  userId             String?
+  readinessScore     Int      @default(0)
+  readinessLabel     String   @default("Building Foundation")
+  summary            String   @db.Text
+  strengths          String[] @default([])
+  growingAreas       String[] @default([])
+  skillGaps          String[] @default([])
+  recommendedSkills  String[] @default([])
+  growthRoadmap      Json     @default("[]")
+  opportunityMatches Json     @default("[]")
+  analyzedAt         DateTime @default(now())
+  createdAt          DateTime @default(now())
+  user               User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("agent_analyses")
+}
+
+// -----------------------------------------------------------------------------
+// 4. On-Demand Premium Agent Services Catalog Model
+// -----------------------------------------------------------------------------
+model AgentService {
+  id            String   @id // Preserves existing IDs (e.g., srv_deep_intelligence)
+  title         String
+  iconName      String   @default("Sparkles")
+  category      String
+  description   String   @db.Text
+  priceInr      Int      @default(5)
+  executionTime String   @default("Instant")
+  features      String[] @default([])
+  samplePrompt  String   @db.Text
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("agent_services")
+}
+
+// -----------------------------------------------------------------------------
+// 5. Peer Skill Exchange & Mentorship Listings Model
+// -----------------------------------------------------------------------------
+model SkillExchange {
+  id              String   @id // Preserves existing IDs (e.g., se_1)
+  type            String   @default("offer") // "offer" | "request"
+  title           String
+  author          String
+  authorRole      String   @default("Student Builder")
+  authorAvatar    String   @default("BS")
+  category        String   @default("Web Development")
+  tags            String[] @default([])
+  rate            Int      @default(20)
+  rateUnit        String   @default("SC / session")
+  rating          Float    @default(5.0)
+  reviewsCount    Int      @default(0)
+  description     String   @db.Text
+  availability    String   @default("Available Now")
+  sessionDuration String   @default("45 mins")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("skill_exchanges")
+}

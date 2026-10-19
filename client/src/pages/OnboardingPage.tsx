@@ -14,7 +14,8 @@ import {
   Briefcase,
   AlertCircle,
   Loader2,
-  ShieldCheck
+  ShieldCheck,
+  Sparkles
 } from 'lucide-react';
 import { OnboardingFormData, UserProfile } from '../types/api';
 import { saveProfile } from '../services/api';
@@ -178,28 +179,27 @@ export const OnboardingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen py-10 px-4 sm:px-6 flex flex-col justify-center items-center bg-slate-50">
+    <div className="min-h-screen py-10 px-4 sm:px-6 flex flex-col justify-center items-center bg-[#E9EDF6] animate-fade-in-up">
       <div className="max-w-xl w-full">
         {/* Header */}
-        <div className="text-center mb-6 space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold mb-2">
-            <span>BharatSkill Nexus</span>
-            <span>•</span>
-            <span>Skill Onboarding</span>
+        <div className="text-center mb-6 space-y-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DDE2FF] border border-[#657BFA]/30 text-[#657BFA] text-xs font-semibold mb-1">
+            <Sparkles className="w-3.5 h-3.5 text-[#657BFA]" />
+            <span>BharatSkill Nexus • Skill Onboarding</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17213D] tracking-tight">
             Create Your Skill Identity
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-[#53617B]">
             Tell us about your strengths and goals to unlock tailored opportunities and roadmap intelligence.
           </p>
         </div>
 
         {/* Step Indicator */}
-        <div className="bg-white border border-slate-200 rounded-xl p-4 mb-6 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2">
+        <div className="bg-white border border-[#D6DDEC] rounded-card p-4 mb-6 shadow-sm">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#17213D] mb-2">
             <span>Step {currentStep} of 4</span>
-            <span className="text-blue-600 font-bold">
+            <span className="text-[#657BFA] font-bold">
               {currentStep === 1
                 ? 'Basic Profile'
                 : currentStep === 2
@@ -209,18 +209,18 @@ export const OnboardingPage: React.FC = () => {
                 : 'Experience Level'}
             </span>
           </div>
-          <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-[#E9EDF6] h-2 rounded-full overflow-hidden border border-[#D6DDEC]">
             <div
-              className="bg-blue-600 h-full rounded-full transition-all duration-300"
+              className="bg-[#657BFA] h-full rounded-full transition-all duration-300"
               style={{ width: `${(currentStep / 4) * 100}%` }}
             />
           </div>
         </div>
 
         {/* Form Card */}
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+        <div className="bg-white border border-[#D6DDEC] rounded-card p-6 sm:p-8 shadow-sm">
           {errorMessage && (
-            <div className="mb-5 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+            <div className="mb-5 p-3.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
               <span>{errorMessage}</span>
             </div>
@@ -230,47 +230,47 @@ export const OnboardingPage: React.FC = () => {
           {currentStep === 1 && (
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Full Name</label>
+                <label className="block font-semibold text-[#17213D] mb-1">Full Name</label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Harshit Sharma"
-                  className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-[#E9EDF6]/40 text-[#17213D] placeholder:text-[#53617B]/60 text-xs focus:bg-white focus:bg-white focus:ring-2 focus:ring-[#657BFA]/30 focus:border-[#657BFA] focus:outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Email Address</label>
+                <label className="block font-semibold text-[#17213D] mb-1">Email Address</label>
                 <input
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="e.g. harshit@example.com"
-                  className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-[#E9EDF6]/40 text-[#17213D] placeholder:text-[#53617B]/60 text-xs focus:bg-white focus:bg-white focus:ring-2 focus:ring-[#657BFA]/30 focus:border-[#657BFA] focus:outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">City / Location</label>
+                <label className="block font-semibold text-[#17213D] mb-1">City / Location</label>
                 <input
                   type="text"
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                   placeholder="e.g. Ghaziabad, Uttar Pradesh"
-                  className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-[#E9EDF6]/40 text-[#17213D] placeholder:text-[#53617B]/60 text-xs focus:bg-white focus:bg-white focus:ring-2 focus:ring-[#657BFA]/30 focus:border-[#657BFA] focus:outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Education Level</label>
+                <label className="block font-semibold text-[#17213D] mb-1">Education Level</label>
                 <select
                   value={formData.education}
                   onChange={(e) => setFormData({ ...formData, education: e.target.value })}
-                  className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-[#E9EDF6]/40 text-[#17213D] text-xs focus:bg-white focus:bg-white focus:ring-2 focus:ring-[#657BFA]/30 focus:border-[#657BFA] focus:outline-none transition-all cursor-pointer"
                 >
                   {EDUCATION_LEVELS.map((lvl) => (
-                    <option key={lvl} value={lvl}>
+                    <option key={lvl} value={lvl} className="bg-white bg-white">
                       {lvl}
                     </option>
                   ))}
@@ -283,19 +283,19 @@ export const OnboardingPage: React.FC = () => {
           {currentStep === 2 && (
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1.5">
+                <label className="block font-semibold text-[#17213D] mb-1.5">
                   Selected Skills ({formData.skills.length})
                 </label>
-                <div className="flex flex-wrap gap-1.5 min-h-12 p-3 rounded-lg border border-slate-200 bg-slate-50">
+                <div className="flex flex-wrap gap-1.5 min-h-12 p-3 rounded-card border border-[#D6DDEC] bg-[#E9EDF6]/40">
                   {formData.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-800 border border-slate-200 shadow-xs"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-white bg-white text-[#17213D] border border-[#D6DDEC] shadow-xs"
                     >
                       <span>{skill}</span>
                       <button
                         onClick={() => removeSkill(skill)}
-                        className="text-slate-400 hover:text-rose-600 ml-1"
+                        className="text-[#53617B] hover:text-rose-600 ml-1 transition-colors"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -311,7 +311,7 @@ export const OnboardingPage: React.FC = () => {
                   value={customSkillInput}
                   onChange={(e) => setCustomSkillInput(e.target.value)}
                   placeholder="Add custom skill..."
-                  className="flex-1 p-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="flex-1 p-2.5 rounded-lg border border-[#D6DDEC] bg-[#E9EDF6]/40 text-[#17213D] placeholder:text-[#53617B]/60 text-xs focus:bg-white focus:bg-white focus:ring-2 focus:ring-[#657BFA]/30 focus:border-[#657BFA] focus:outline-none"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
@@ -338,23 +338,23 @@ export const OnboardingPage: React.FC = () => {
 
               {/* Suggested Skills */}
               <div>
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-2">
+                <span className="text-[11px] font-bold text-[#53617B] uppercase tracking-wider block mb-2">
                   Suggested Skills (Click to add)
                 </span>
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {Object.entries(SUGGESTED_SKILLS).map(([cat, list]) => (
                     <div key={cat}>
-                      <span className="text-[11px] text-slate-500 font-medium block mb-1">{cat}</span>
-                      <div className="flex flex-wrap gap-1">
+                      <span className="text-[11px] text-[#53617B] font-semibold block mb-1">{cat}</span>
+                      <div className="flex flex-wrap gap-1.5">
                         {list.map((s) => (
                           <button
                             key={s}
                             onClick={() => addSkill(s)}
                             disabled={formData.skills.includes(s)}
-                            className={`px-2 py-0.5 rounded text-[11px] font-medium border transition-colors ${
+                            className={`px-2.5 py-1 rounded text-[11px] font-medium border transition-colors ${
                               formData.skills.includes(s)
-                                ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-default'
-                                : 'bg-white text-slate-700 border-slate-300 hover:border-blue-500 hover:text-blue-600'
+                                ? 'bg-[#E9EDF6] text-[#53617B] border-[#D6DDEC] opacity-50 cursor-default'
+                                : 'bg-white bg-white text-[#17213D] border-[#D6DDEC] hover:border-accent-blue hover:text-[#657BFA]'
                             }`}
                           >
                             + {s}
@@ -372,16 +372,16 @@ export const OnboardingPage: React.FC = () => {
           {currentStep === 3 && (
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1.5">
+                <label className="block font-semibold text-[#17213D] mb-1.5">
                   Career Goal / Target Role
                 </label>
                 <select
                   value={formData.careerGoal}
                   onChange={(e) => setFormData({ ...formData, careerGoal: e.target.value })}
-                  className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-[#E9EDF6]/40 text-[#17213D] text-xs focus:bg-white focus:bg-white focus:ring-2 focus:ring-[#657BFA]/30 focus:border-[#657BFA] focus:outline-none cursor-pointer"
                 >
                   {CAREER_GOALS.map((goal) => (
-                    <option key={goal} value={goal}>
+                    <option key={goal} value={goal} className="bg-white bg-white">
                       {goal}
                     </option>
                   ))}
@@ -389,7 +389,7 @@ export const OnboardingPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1.5">
+                <label className="block font-semibold text-[#17213D] mb-1.5">
                   Technical Interests (Select 1 or more)
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -399,10 +399,10 @@ export const OnboardingPage: React.FC = () => {
                       <button
                         key={interest}
                         onClick={() => toggleInterest(interest)}
-                        className={`p-2.5 rounded-lg border text-left text-xs font-medium transition-all ${
+                        className={`p-3 rounded-card border text-left text-xs font-medium transition-all ${
                           isSelected
-                            ? 'bg-blue-50 border-blue-500 text-blue-900 font-semibold'
-                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                            ? 'bg-[#DDE2FF] border-[#657BFA] text-[#657BFA] font-bold shadow-xs'
+                            : 'bg-[#E9EDF6]/40 border-[#D6DDEC] text-[#17213D] hover:border-[#657BFA]/40'
                         }`}
                       >
                         {isSelected ? '✓ ' : ''}{interest}
@@ -418,7 +418,7 @@ export const OnboardingPage: React.FC = () => {
           {currentStep === 4 && (
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-2">
+                <label className="block font-semibold text-[#17213D] mb-2">
                   Experience Level
                 </label>
                 <div className="space-y-2">
@@ -428,14 +428,14 @@ export const OnboardingPage: React.FC = () => {
                       <div
                         key={lvl.level}
                         onClick={() => setFormData({ ...formData, experienceLevel: lvl.level })}
-                        className={`p-3 rounded-lg border cursor-pointer transition-all ${
+                        className={`p-3.5 rounded-card border cursor-pointer transition-all ${
                           isSelected
-                            ? 'bg-blue-50 border-blue-500 text-blue-900'
-                            : 'bg-white border-slate-200 hover:border-slate-300'
+                            ? 'bg-[#DDE2FF] border-[#657BFA] text-[#17213D] shadow-xs'
+                            : 'bg-[#E9EDF6]/40 border-[#D6DDEC] text-[#17213D] hover:border-[#657BFA]/40'
                         }`}
                       >
                         <div className="font-bold">{lvl.level}</div>
-                        <div className="text-[11px] text-slate-500 mt-0.5">{lvl.desc}</div>
+                        <div className="text-[11px] text-[#53617B] mt-0.5">{lvl.desc}</div>
                       </div>
                     );
                   })}
@@ -443,25 +443,25 @@ export const OnboardingPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[#17213D] mb-1">
                   Preferred Learning Mode
                 </label>
                 <select
                   value={formData.learningPreference}
                   onChange={(e) => setFormData({ ...formData, learningPreference: e.target.value })}
-                  className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-[#E9EDF6]/40 text-[#17213D] text-xs focus:bg-white focus:bg-white focus:ring-2 focus:ring-[#657BFA]/30 focus:border-[#657BFA] focus:outline-none cursor-pointer"
                 >
-                  <option value="Build Projects">Build Hands-On Projects</option>
-                  <option value="Guided Learning">Guided Lessons & Paths</option>
-                  <option value="Peer Mentorship">Peer Mentorship & Reviews</option>
-                  <option value="Competitions">Hackathons & Challenges</option>
+                  <option value="Build Projects" className="bg-white bg-white">Build Hands-On Projects</option>
+                  <option value="Guided Learning" className="bg-white bg-white">Guided Lessons & Paths</option>
+                  <option value="Peer Mentorship" className="bg-white bg-white">Peer Mentorship & Reviews</option>
+                  <option value="Competitions" className="bg-white bg-white">Hackathons & Challenges</option>
                 </select>
               </div>
             </div>
           )}
 
           {/* Navigation Controls */}
-          <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+          <div className="pt-6 mt-6 border-t border-[#D6DDEC] flex items-center justify-between">
             {currentStep > 1 ? (
               <Button
                 variant="outline"

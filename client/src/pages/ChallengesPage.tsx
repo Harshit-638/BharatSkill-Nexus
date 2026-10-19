@@ -11,7 +11,9 @@ import {
   Code2,
   Sparkles,
   Check,
-  X
+  X,
+  Terminal,
+  Zap
 } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import Button from '../components/ui/Button';
@@ -157,19 +159,23 @@ export const ChallengesPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-8 pb-12 animate-fade-in-up">
       {/* 1. Header */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-card border border-[#D6DDEC] p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-            Challenges
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Prove what you can build. Complete hands-on benchmarks to add machine-verifiable evidence to your profile.
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FFF3ED] text-[#FF986B] border border-[#FF986B]/30 mb-2">
+            <Trophy className="w-3.5 h-3.5 text-[#FF986B]" />
+            <span>Hands-on Skill Verification</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#17213D]">
+            Developer Challenges
+          </h1>
+          <p className="text-sm text-[#53617B] mt-1 max-w-xl">
+            Prove what you can build. Complete hands-on benchmarks to add machine-verifiable evidence and earn SkillCredits.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5 shrink-0">
           <Button
             variant="outline"
             size="sm"
@@ -187,59 +193,61 @@ export const ChallengesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Filter Bar (Section 24) */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center gap-3 text-xs">
-        <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-          Difficulty:
-        </span>
-        {difficulties.map((d) => (
-          <button
-            key={d}
-            onClick={() => setSelectedDifficulty(d)}
-            className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-              selectedDifficulty === d
-                ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
-          >
-            {d}
-          </button>
-        ))}
-
-        <div className="h-4 w-px bg-slate-200 mx-2" />
-
-        <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-          Skill:
-        </span>
-        <select
-          value={selectedSkill}
-          onChange={(e) => setSelectedSkill(e.target.value)}
-          className="px-2.5 py-1 rounded-md border border-slate-200 bg-white text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
-        >
-          {skillFilters.map((s) => (
-            <option key={s} value={s}>
-              {s === 'All' ? 'All Skills' : s}
-            </option>
+      {/* 2. Filter Bar */}
+      <div className="bg-white rounded-card border border-[#D6DDEC] p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs transition-colors">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-bold text-[#53617B] uppercase tracking-wider mr-1">
+            Difficulty:
+          </span>
+          {difficulties.map((d) => (
+            <button
+              key={d}
+              onClick={() => setSelectedDifficulty(d)}
+              className={`px-3 py-1.5 rounded-md font-medium text-xs transition-all ${
+                selectedDifficulty === d
+                  ? 'bg-[#17213D] text-white shadow-xs font-semibold'
+                  : 'bg-[#E9EDF6] text-[#53617B] hover:text-[#17213D] border border-[#D6DDEC]'
+              }`}
+            >
+              {d}
+            </button>
           ))}
-        </select>
+        </div>
+
+        <div className="flex items-center gap-2 ml-auto">
+          <span className="text-[11px] font-bold text-[#53617B] uppercase tracking-wider hidden sm:inline-block">
+            Skill:
+          </span>
+          <select
+            value={selectedSkill}
+            onChange={(e) => setSelectedSkill(e.target.value)}
+            className="px-2.5 py-1.5 rounded-md border border-[#D6DDEC] bg-[#E9EDF6] text-[#17213D] text-xs focus:outline-none focus:ring-2 focus:ring-[#657BFA]/30 cursor-pointer"
+          >
+            {skillFilters.map((s) => (
+              <option key={s} value={s} className="bg-white text-[#17213D]">
+                {s === 'All' ? 'All Skills' : s}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
-      {/* 3. Challenge Cards Grid (Section 24) */}
+      {/* 3. Challenge Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {filteredChallenges.map((chal) => (
-          <Card key={chal.id} hoverable onClick={() => startChallenge(chal)} className="flex flex-col justify-between">
-            <CardBody className="p-5 space-y-3">
+          <Card key={chal.id} hoverable onClick={() => startChallenge(chal)} className="flex flex-col justify-between group">
+            <CardBody className="p-5 sm:p-6 space-y-3.5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
-                    <span className="font-semibold text-slate-700">{chal.type}</span>
-                    <span>•</span>
+                  <div className="flex items-center gap-2 text-xs text-[#53617B] mb-1">
+                    <span className="font-semibold text-[#17213D]">{chal.type}</span>
+                    <span className="text-[#D6DDEC]">•</span>
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-400" />
+                      <Clock className="w-3 h-3 text-[#53617B]" />
                       {chal.duration}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-[#17213D] leading-snug group-hover:text-[#657BFA] transition-colors">
                     {chal.title}
                   </h3>
                 </div>
@@ -250,7 +258,7 @@ export const ChallengesPage: React.FC = () => {
                       ? 'success'
                       : chal.difficulty === 'Intermediate'
                       ? 'brand'
-                      : 'warning'
+                      : 'coral'
                   }
                   size="sm"
                 >
@@ -258,20 +266,20 @@ export const ChallengesPage: React.FC = () => {
                 </Badge>
               </div>
 
-              <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+              <p className="text-xs text-[#53617B] line-clamp-2 leading-relaxed">
                 {chal.description}
               </p>
 
               {/* Skills tested */}
               <div>
-                <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                <div className="text-[11px] font-bold text-[#53617B] uppercase tracking-wider mb-1.5">
                   Skills Tested
                 </div>
-                <div className="flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-1.5">
                   {chal.skills.map((s) => (
                     <span
                       key={s}
-                      className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200"
+                      className="px-2 py-0.5 rounded text-[11px] font-medium bg-[#E9EDF6] text-[#17213D] border border-[#D6DDEC]"
                     >
                       {s}
                     </span>
@@ -280,14 +288,14 @@ export const ChallengesPage: React.FC = () => {
               </div>
             </CardBody>
 
-            <CardFooter className="py-3 px-5 flex items-center justify-between text-xs bg-slate-50/70">
-              <div className="flex items-center gap-1.5 text-emerald-700 font-medium">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Potential: {chal.potentialEvidence}</span>
+            <CardFooter className="py-3 px-5 sm:px-6 flex items-center justify-between text-xs bg-[#F8FAFC] border-t border-[#D6DDEC] transition-colors">
+              <div className="flex items-center gap-1.5 text-[#166534] font-semibold text-xs">
+                <ShieldCheck className="w-4 h-4 text-[#166534] shrink-0" />
+                <span>{chal.potentialEvidence}</span>
               </div>
 
               <Button
-                variant="primary"
+                variant="coral"
                 size="sm"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -310,70 +318,70 @@ export const ChallengesPage: React.FC = () => {
           title={activeChallenge.title}
           subtitle={`${activeChallenge.difficulty} • Duration: ${activeChallenge.duration} • ${activeChallenge.potentialEvidence}`}
         >
-          <div className="space-y-5 text-xs text-slate-800">
-            <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 leading-relaxed text-slate-700">
-              <span className="font-bold text-slate-900 block mb-1">Challenge Task:</span>
-              {activeChallenge.starterTask}
+          <div className="space-y-5 text-xs text-[#17213D]">
+            <div className="p-4 rounded-card bg-[#F8FAFC] border border-[#D6DDEC] leading-relaxed">
+              <span className="font-bold text-[#17213D] block mb-1 uppercase tracking-wider text-[10px]">Challenge Task:</span>
+              <p className="text-[#53617B] text-xs">{activeChallenge.starterTask}</p>
             </div>
 
             {/* Test suites checklist */}
             <div>
-              <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px] mb-2">
+              <h4 className="font-bold text-[#17213D] uppercase tracking-wider text-[11px] mb-2.5">
                 Automated Verification Suites ({activeChallenge.tests.length})
               </h4>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {activeChallenge.tests.map((t, idx) => (
                   <div
                     key={idx}
-                    className="p-2.5 rounded-lg border border-slate-200 flex items-center justify-between bg-white"
+                    className="p-3 rounded-lg border border-[#D6DDEC] flex items-center justify-between bg-white shadow-xs"
                   >
-                    <span className="text-slate-700 font-mono text-[11px]">{t.name}</span>
+                    <span className="text-[#17213D] font-mono text-[11px]">{t.name}</span>
                     {testResults ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#166534]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#166534]" />
                         Passed
                       </span>
                     ) : (
-                      <span className="text-slate-400 text-[11px]">Pending run</span>
+                      <span className="text-[#53617B] text-[11px]">Pending verification</span>
                     )}
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Structured Evidence added confirmation (Section 12) */}
+            {/* Structured Evidence added confirmation */}
             {evidenceAdded && (
-              <div className="p-4 rounded-xl bg-emerald-50/90 border border-emerald-200 text-emerald-900 space-y-3 animate-fadeIn">
+              <div className="p-4 rounded-card bg-[#DCFCE7] border border-[#86EFAC] text-[#166534] space-y-3 animate-fade-in-up">
                 <div className="flex items-start justify-between">
                   <div>
-                    <div className="flex items-center gap-1.5 font-bold text-base text-emerald-900">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                    <div className="flex items-center gap-1.5 font-bold text-base text-[#166534]">
+                      <CheckCircle2 className="w-5 h-5 text-[#166534] shrink-0" />
                       <span>Challenge Complete ✓</span>
                     </div>
-                    <p className="text-xs text-emerald-700 font-medium mt-0.5">
-                      Skill Evidence Added
+                    <p className="text-xs text-[#166534] font-medium mt-0.5">
+                      Skill Evidence Added to Profile
                     </p>
                   </div>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#DCFCE7] text-[#166534] border border-[#86EFAC]">
                     +15 Credits Earned
                   </span>
                 </div>
 
-                <div className="bg-white/80 rounded-lg p-3 border border-emerald-200/80">
-                  <div className="text-xs font-semibold text-slate-800 mb-2">
+                <div className="bg-white rounded-lg p-3.5 border border-[#86EFAC]">
+                  <div className="text-xs font-bold text-[#17213D] mb-2">
                     {activeChallenge.skills[0]} • <span className="capitalize">{activeChallenge.difficulty}</span>
                   </div>
-                  <div className="space-y-1.5 text-xs text-slate-600">
+                  <div className="space-y-1.5 text-xs text-[#53617B]">
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#166534] shrink-0" />
                       <span>✓ Challenge: {activeChallenge.title}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#166534] shrink-0" />
                       <span>✓ Project: Production Implementation Verified</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#166534] shrink-0" />
                       <span>✓ Learning activity: Automated Test Suite Validated</span>
                     </div>
                   </div>
@@ -381,7 +389,7 @@ export const ChallengesPage: React.FC = () => {
               </div>
             )}
 
-            <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+            <div className="pt-3 border-t border-[#D6DDEC] flex items-center justify-between">
               <Button
                 variant="outline"
                 size="sm"
@@ -393,7 +401,7 @@ export const ChallengesPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 {!evidenceAdded ? (
                   <Button
-                    variant="primary"
+                    variant="coral"
                     size="sm"
                     isLoading={isRunningTests}
                     onClick={runTestSuites}

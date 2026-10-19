@@ -139,5 +139,236 @@
     "profileStrength": 95,
     "createdAt": "2026-09-03T09:26:05.129Z",
     "updatedAt": "2026-09-03T09:26:05.129Z"
+  },
+  {
+    "id": "bsn_1792261078379_novhu",
+    "name": "Harshit Sharma",
+    "email": "fghjk@gmail.com",
+    "location": "ghaziabad",
+    "education": "Undergraduate",
+    "skills": [
+      "Python",
+      "React",
+      "Graphic Design"
+    ],
+    "interests": [
+      "Artificial Intelligence",
+      "Web Development"
+    ],
+    "careerGoal": "Get an Internship",
+    "experienceLevel": "Intermediate",
+    "learningPreference": "Build Projects",
+    "profileStrength": 86,
+    "createdAt": "2026-10-17T18:17:58.379Z",
+    "updatedAt": "2026-10-17T18:17:58.379Z"
+  },
+  {
+    "id": "bsn_1792294535036_p0fs4",
+    "name": "Test Candidate",
+    "email": "testuser_1792294535034@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T03:35:35.036Z",
+    "updatedAt": "2026-10-18T03:35:35.036Z"
+  },
+  {
+    "id": "bsn_1792294864794_2ibt4",
+    "name": "Test Candidate",
+    "email": "testuser_1792294864793@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T03:41:04.794Z",
+    "updatedAt": "2026-10-18T03:41:04.794Z"
+  },
+  {
+    "id": "bsn_1792295270884_64n58",
+    "name": "Test Candidate",
+    "email": "testuser_1792295270877@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T03:47:50.883Z",
+    "updatedAt": "2026-10-18T03:47:50.883Z"
+  },
+  {
+    "id": "bsn_1792296191630_f0olf",
+    "name": "Test Candidate",
+    "email": "testuser_1792296191624@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T04:03:11.630Z",
+    "updatedAt": "2026-10-18T04:03:11.630Z"
+  },
+  {
+    "id": "bsn_1792296303860_3n2ov",
+    "name": "Test Candidate",
+    "email": "testuser_1792296303859@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T04:05:03.860Z",
+    "updatedAt": "2026-10-18T04:05:03.860Z"
+  },
+  {
+    "id": "bsn_1792296729128_s62y4",
+    "name": "Test Candidate",
+    "email": "testuser_1792296729128@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T04:12:09.127Z",
+    "updatedAt": "2026-10-18T04:12:09.127Z"
+  },
+  {
+    "id": "bsn_1792296828942_tt8ia",
+    "name": "Test Candidate",
+    "email": "testuser_1792296828941@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T04:13:48.942Z",
+    "updatedAt": "2026-10-18T04:13:48.942Z"
+  },
+  {
+    "id": "bsn_1792297009606_agg2l",
+    "name": "Test Candidate",
+    "email": "testuser_1792297009602@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T04:16:49.606Z",
+    "updatedAt": "2026-10-18T04:16:49.606Z"
+  },
+  {
+    "id": "bsn_1792300587459_x4hzk",
+    "name": "Test Candidate",
+    "email": "testuser_1792300587457@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T05:16:27.459Z",
+    "updatedAt": "2026-10-18T05:16:27.459Z"
+  },
+  {
+    "id": "bsn_1792301281165_xby0f",
+    "name": "Test Candidate",
+    "email": "testuser_1792301281162@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-18T05:28:01.164Z",
+    "updatedAt": "2026-10-18T05:28:01.164Z"
+  },
+  {
+    "id": "bsn_1792387368811_oqntz",
+    "name": "Test Candidate",
+    "email": "testuser_1792387368809@example.com",
+    "location": "",
+    "education": "",
+    "skills": [
+      "Python",
+      "Docker",
+      "FastAPI"
+    ],
+    "interests": [],
+    "careerGoal": "",
+    "experienceLevel": "beginner",
+    "learningPreference": "Build Projects",
+    "profileStrength": 53,
+    "createdAt": "2026-10-19T05:22:48.811Z",
+    "updatedAt": "2026-10-19T05:22:48.811Z"
   }
 ]

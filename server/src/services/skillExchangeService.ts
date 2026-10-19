@@ -31,9 +31,9 @@ export interface BookingReceipt {
   exchangeTitle: string;
   mentorName: string;
   learnerName: string;
-  creditsEscrowed: number;
+  creditsReserved: number;
   sessionTime: string;
-  status: 'escrow_locked' | 'completed';
+  status: 'confirmed' | 'completed';
   meetingLink: string;
   timestamp: string;
 }
@@ -113,9 +113,9 @@ export function bookExchangeSession(exchangeId: string, learnerName: string, sch
     exchangeTitle: title,
     mentorName: mentor,
     learnerName: learnerName || 'You',
-    creditsEscrowed: rate,
+    creditsReserved: rate,
     sessionTime: scheduledTime || 'Scheduled for Today @ 5:00 PM IST',
-    status: 'escrow_locked',
+    status: 'confirmed',
     meetingLink: `https://meet.bharatskill.nexus/room/${meetingId}`,
     timestamp: new Date().toISOString()
   };

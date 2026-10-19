@@ -2,139 +2,124 @@ import React from 'react';
 import { 
   Bot, 
   Zap, 
-  ArrowRight, 
   ShieldCheck, 
   Layers, 
   Cpu, 
   Terminal,
-  Check
+  Check,
+  Sparkles
 } from 'lucide-react';
 
 export const AgenticSection: React.FC = () => {
-  const transactionSteps = [
-    { label: 'User', sub: 'Action request', icon: Cpu, color: 'text-blue-400 bg-blue-500/10' },
-    { label: 'AI Agent Service', sub: 'Autonomous analysis', icon: Bot, color: 'text-cyan-400 bg-cyan-500/10' },
-    { label: 'x402 Payment', sub: 'Micro-escrow token', icon: Zap, color: 'text-orange-400 bg-orange-500/10' },
-    { label: 'Algorand Testnet', sub: 'Settlement protocol', icon: ShieldCheck, color: 'text-emerald-400 bg-emerald-500/10' },
-    { label: 'Result', sub: 'Verified output', icon: Check, color: 'text-purple-400 bg-purple-500/10' },
+  const diagnosticSteps = [
+    { label: 'Skill Profile', sub: 'Input Stack & Evidence', icon: Cpu, color: 'text-[#657BFA] bg-[#657BFA]/20 border-[#657BFA]/40' },
+    { label: 'Diagnostic Engine', sub: 'Readiness Scoring', icon: Bot, color: 'text-[#A18AF5] bg-[#A18AF5]/20 border-[#A18AF5]/40' },
+    { label: 'Verification', sub: 'Cryptographic Proof Hash', icon: Zap, color: 'text-[#FF986B] bg-[#FF986B]/20 border-[#FF986B]/40' },
+    { label: 'Opportunity Match', sub: 'Calibrated Ranking', icon: ShieldCheck, color: 'text-emerald-400 bg-emerald-500/20 border-emerald-500/40' },
+    { label: 'Actionable Roadmap', sub: '7-Day Milestones', icon: Check, color: 'text-[#DDE2FF] bg-[#657BFA]/20 border-[#657BFA]/40' },
   ];
 
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden">
+    <section className="py-20 md:py-24 bg-[#17213D] text-white relative overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-[#657BFA]/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-10 right-10 w-[300px] h-[300px] bg-[#A18AF5]/15 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-semibold uppercase tracking-wider">
-            <span>Architecture & Innovation</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#A18AF5]/20 text-[#A18AF5] border border-[#A18AF5]/30">
+            <Sparkles className="w-3.5 h-3.5 text-[#A18AF5]" />
+            <span>Diagnostic Intelligence</span>
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
             Intelligence That{' '}
-            <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-cyan-400 bg-clip-text text-transparent">
-              Can Act.
+            <span className="bg-gradient-to-r from-[#657BFA] via-[#A18AF5] to-[#FF986B] bg-clip-text text-transparent">
+              Empowers Action.
             </span>
           </h2>
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            BharatSkill Nexus doesn't just recommend opportunities. Agentic AI can analyze your skill profile, identify gaps, and perform specialized actions for your growth journey.
+          <p className="text-[#D6DEEF] text-base leading-relaxed">
+            BharatSkill Nexus doesn't just display static listings. Our diagnostic engine evaluates your evidence, calculates readiness percentages, and outlines clear milestones to unlock target opportunities.
           </p>
         </div>
 
-        {/* 2 Highlighted Architecture Cards */}
+        {/* 2 Architecture Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
           
-          {/* Card 1: AI Agents */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-7 sm:p-8 relative overflow-hidden shadow-2xl backdrop-blur-sm group hover:border-cyan-500/40 transition-all duration-300">
-            <div className="flex items-center space-x-3 mb-5">
-              <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-400">
+          {/* Card 1: Diagnostic AI Engine */}
+          <div className="bg-[#1E2B4D] border border-[#29385C] rounded-2xl p-7 sm:p-8 relative overflow-hidden shadow-lg group hover:border-[#657BFA]/60 transition-all">
+            <div className="flex items-center gap-3.5 mb-5">
+              <div className="p-3 rounded-xl bg-[#657BFA]/20 border border-[#657BFA]/40 text-[#657BFA]">
                 <Bot className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-white">AI Agents</h3>
-                <span className="text-xs text-cyan-400 font-mono">Autonomous Execution Engine</span>
+                <h3 className="text-xl font-bold text-white">Diagnostic AI Engine</h3>
+                <span className="text-xs text-[#657BFA] font-mono font-medium">Explainable Readiness Analysis</span>
               </div>
             </div>
 
-            <p className="text-slate-300 text-sm leading-relaxed mb-6">
-              Autonomous agents analyze skills, opportunities, eligibility, and learning gaps. They simulate candidate evaluations and provide targeted optimization paths before you ever apply.
+            <p className="text-[#D6DEEF] text-sm leading-relaxed mb-6">
+              Evaluates student skill stacks against real employer criteria. Instead of a generic fit score, you receive a 4-pillar breakdown (Skills, Evidence, Eligibility, Experience) showing exactly what gaps remain.
             </p>
 
-            <div className="space-y-2.5 text-xs text-slate-400">
-              <div className="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
-                <Terminal className="w-4 h-4 text-cyan-400" />
-                <span>Context-aware eligibility scoring across bounties & jobs</span>
+            <div className="space-y-2.5 text-xs text-[#D6DEEF]">
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#243356] border border-[#394B73]">
+                <Terminal className="w-4 h-4 text-[#657BFA] shrink-0" />
+                <span>Explainable match scoring across hackathons, bounties & roles</span>
               </div>
-              <div className="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
-                <Layers className="w-4 h-4 text-cyan-400" />
-                <span>Multi-step roadmap generation tailored to target roles</span>
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#243356] border border-[#394B73]">
+                <Layers className="w-4 h-4 text-[#A18AF5] shrink-0" />
+                <span>Identification of high-leverage skill gaps before you apply</span>
               </div>
             </div>
           </div>
 
-          {/* Card 2: x402 + Algorand */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-7 sm:p-8 relative overflow-hidden shadow-2xl backdrop-blur-sm group hover:border-orange-500/40 transition-all duration-300">
-            <div className="flex items-center space-x-3 mb-5">
-              <div className="p-3 rounded-2xl bg-orange-500/10 border border-orange-500/25 text-orange-400">
-                <Zap className="w-6 h-6" />
+          {/* Card 2: Verifiable Proof Architecture */}
+          <div className="bg-[#1E2B4D] border border-[#29385C] rounded-2xl p-7 sm:p-8 relative overflow-hidden shadow-lg group hover:border-[#A18AF5]/60 transition-all">
+            <div className="flex items-center gap-3.5 mb-5">
+              <div className="p-3 rounded-xl bg-[#A18AF5]/20 border border-[#A18AF5]/40 text-[#A18AF5]">
+                <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-white">x402 + Algorand</h3>
-                <span className="text-xs text-orange-400 font-mono">Decentralized Value Rail</span>
+                <h3 className="text-xl font-bold text-white">Verified Proof Architecture</h3>
+                <span className="text-xs text-[#A18AF5] font-mono font-medium">Tamper-Proof Credential Records</span>
               </div>
             </div>
 
-            <p className="text-slate-300 text-sm leading-relaxed mb-6">
-              Specialized agent services can be unlocked through instant micropayments using x402 on Algorand Testnet. Pay strictly per analysis with transparent, verifiable settlement.
+            <p className="text-[#D6DEEF] text-sm leading-relaxed mb-6">
+              Every solved challenge, verified mentorship session, and GitHub project milestone can generate a verifiable proof hash, creating an immutable student skill record without third-party fees.
             </p>
 
-            <div className="space-y-2.5 text-xs text-slate-400">
-              <div className="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Zero-friction HTTP-402 micropayments powered by @x402-avm</span>
+            <div className="space-y-2.5 text-xs text-[#D6DEEF]">
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#243356] border border-[#394B73]">
+                <Zap className="w-4 h-4 text-[#FF986B] shrink-0" />
+                <span>Direct GitHub repository and unit test verification</span>
               </div>
-              <div className="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
-                <Zap className="w-4 h-4 text-orange-400" />
-                <span>Sub-second settlement on Algorand Testnet with ₹0 gas overhead</span>
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#243356] border border-[#394B73]">
+                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Zero cryptocurrency or financial integration required</span>
               </div>
             </div>
           </div>
 
         </div>
 
-        {/* Visual Transaction Architecture Flow */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-slate-950/80 border border-slate-800 relative">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                Architectural Execution Lifecycle
-              </h4>
-            </div>
-            <span className="text-[11px] text-slate-500 font-mono">
-              Planned Protocol Flow (Phase 2)
-            </span>
+        {/* Diagnostic Flow Line */}
+        <div className="p-6 rounded-2xl bg-[#1E2B4D] border border-[#29385C]">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#D6DEEF] mb-4 text-center font-bold">
+            Verification & Execution Pipeline
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 relative">
-            {transactionSteps.map((step, idx) => {
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {diagnosticSteps.map((step) => {
               const Icon = step.icon;
               return (
-                <div key={step.label} className="relative flex flex-col justify-between p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
-                  <div className="flex flex-col items-center">
-                    <div className={`p-2.5 rounded-xl mb-3 ${step.color}`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="text-xs font-bold text-white mb-1">{step.label}</div>
-                    <div className="text-[11px] text-slate-400">{step.sub}</div>
+                <div key={step.label} className="p-3 rounded-xl bg-[#243356] border border-[#394B73] text-center">
+                  <div className={`w-8 h-8 mx-auto rounded-lg border flex items-center justify-center mb-2 ${step.color}`}>
+                    <Icon className="w-4 h-4" />
                   </div>
-                  
-                  {idx < transactionSteps.length - 1 && (
-                    <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10">
-                      <ArrowRight className="w-4 h-4 text-slate-600" />
-                    </div>
-                  )}
+                  <div className="text-xs font-bold text-white truncate">{step.label}</div>
+                  <div className="text-[10.5px] text-[#D6DEEF] truncate mt-0.5">{step.sub}</div>
                 </div>
               );
             })}

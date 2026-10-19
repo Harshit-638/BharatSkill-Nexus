@@ -162,19 +162,23 @@ export const RoadmapPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-8 pb-12 animate-fade-in-up">
       {/* 1. Header */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-card border border-[#D6DDEC] p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F3E8FF] text-[#6B21A8] border border-[#A18AF5]/30 mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-[#A18AF5]" />
+            <span>AI Accelerated Learning Engine</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#17213D]">
             Skill Gap & 7-Day Roadmap
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          </h1>
+          <p className="text-sm text-[#53617B] mt-1 max-w-xl">
             Targeted daily progression to close high-priority gaps and reach 90%+ opportunity readiness.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5 shrink-0">
           <Button
             variant="outline"
             size="sm"
@@ -193,55 +197,65 @@ export const RoadmapPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Your Skill Gap Overview (Section 21) */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+      {/* 2. Your Skill Gap Overview */}
+      <div className="bg-white rounded-card border border-[#D6DDEC] p-6 sm:p-7 shadow-sm space-y-6 transition-colors">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#D6DDEC]">
           <div>
-            <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
+            <span className="text-[10px] uppercase font-bold text-[#53617B] tracking-wider">
               Target Opportunity
             </span>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+            <h3 className="text-lg sm:text-xl font-bold text-[#17213D] mt-0.5">
               National Web Innovation Hackathon
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#53617B] mt-0.5">
               National Innovation Network • Deadline: 24 Sep 2026
             </p>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-3 text-xs">
             <div
-              className={`p-3 rounded-lg border transition-all duration-300 ${
+              className={`p-3.5 rounded-card border transition-all duration-300 min-w-[130px] ${
                 readinessTicking
-                  ? 'bg-emerald-100 border-emerald-400 scale-105 shadow-sm'
-                  : 'bg-slate-50 border-slate-200'
+                  ? 'bg-[#DCFCE7] border-[#86EFAC] scale-105 shadow-sm'
+                  : 'bg-[#E9EDF6] border-[#D6DDEC]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-500 block text-[10px] uppercase font-semibold">Current Readiness</span>
+                <span className="text-[#53617B] block text-[10px] font-bold uppercase tracking-wider">
+                  Readiness
+                </span>
                 {readinessTicking && (
-                  <span className="text-[10px] font-bold text-emerald-700 animate-pulse">+2%</span>
+                  <span className="text-[10px] font-bold text-[#166534] animate-pulse">+2%</span>
                 )}
               </div>
-              <span className={`text-lg font-bold transition-colors ${readinessTicking ? 'text-emerald-800' : 'text-slate-900'}`}>
+              <span className={`text-xl font-extrabold transition-colors ${readinessTicking ? 'text-[#166534]' : 'text-[#17213D]'}`}>
                 {currentReadiness}%
               </span>
             </div>
-            <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
-              <span className="text-emerald-700 block text-[10px] uppercase font-semibold">Target Goal</span>
-              <span className="text-lg font-bold text-emerald-800">90%+</span>
+            <div className="p-3.5 rounded-card bg-[#DCFCE7] border border-[#86EFAC] min-w-[110px]">
+              <span className="text-[#166534] block text-[10px] font-bold uppercase tracking-wider">
+                Target Goal
+              </span>
+              <span className="text-xl font-extrabold text-[#166534]">
+                90%+
+              </span>
             </div>
           </div>
         </div>
 
         {/* Readiness progress meter */}
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-600 font-medium">Roadmap Readiness Progression</span>
-            <span className="font-bold text-slate-900">{completedCount} of {days.length} Days Finished ({currentReadiness}%)</span>
+            <span className="text-[#53617B] font-medium">
+              Roadmap Readiness Progression
+            </span>
+            <span className="font-bold text-[#17213D]">
+              {completedCount} of {days.length} Days Finished ({currentReadiness}%)
+            </span>
           </div>
-          <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+          <div className="h-2.5 w-full bg-[#E9EDF6] rounded-full overflow-hidden border border-[#D6DDEC]">
             <div
-              className="h-full bg-emerald-600 rounded-full transition-all duration-500 ease-out"
+              className="h-full bg-emerald-500 rounded-full transition-all duration-500 ease-out"
               style={{ width: `${(currentReadiness / 100) * 100}%` }}
             />
           </div>
@@ -249,34 +263,34 @@ export const RoadmapPage: React.FC = () => {
 
         {/* Missing Skills */}
         <div>
-          <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
-            Missing Skills & Focus Areas
+          <h4 className="text-[11px] font-bold text-[#53617B] uppercase tracking-wider mb-2.5">
+            Diagnosed Skill Gaps & Focus Areas
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3 rounded-lg bg-amber-50/60 border border-amber-200 text-amber-950">
-              <div className="font-bold flex items-center gap-1.5 mb-0.5">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+            <div className="p-3.5 rounded-card bg-[#FFFBEB] border border-[#FDE68A] text-[#17213D]">
+              <div className="font-bold flex items-center gap-1.5 mb-1 text-[#17213D]">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>REST APIs</span>
               </div>
-              <p className="text-[11px] text-amber-800">
+              <p className="text-[11px] text-[#92400E] leading-relaxed">
                 Need demonstrated endpoint construction and HTTP response architecture.
               </p>
             </div>
-            <div className="p-3 rounded-lg bg-amber-50/60 border border-amber-200 text-amber-950">
-              <div className="font-bold flex items-center gap-1.5 mb-0.5">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+            <div className="p-3.5 rounded-card bg-[#FFFBEB] border border-[#FDE68A] text-[#17213D]">
+              <div className="font-bold flex items-center gap-1.5 mb-1 text-[#17213D]">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>React API Integration</span>
               </div>
-              <p className="text-[11px] text-amber-800">
+              <p className="text-[11px] text-[#92400E] leading-relaxed">
                 Custom hooks, state synchronization, and error handling.
               </p>
             </div>
-            <div className="p-3 rounded-lg bg-amber-50/60 border border-amber-200 text-amber-950">
-              <div className="font-bold flex items-center gap-1.5 mb-0.5">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+            <div className="p-3.5 rounded-card bg-[#FFFBEB] border border-[#FDE68A] text-[#17213D]">
+              <div className="font-bold flex items-center gap-1.5 mb-1 text-[#17213D]">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>Backend Integration</span>
               </div>
-              <p className="text-[11px] text-amber-800">
+              <p className="text-[11px] text-[#92400E] leading-relaxed">
                 End-to-end full-stack wiring between client and server layers.
               </p>
             </div>
@@ -288,11 +302,11 @@ export const RoadmapPage: React.FC = () => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-lg font-bold text-[#17213D]">
               7-Day Action Plan
             </h3>
-            <p className="text-xs text-slate-500">
-              Currently on: <strong className="text-blue-600">Day {currentDay} of 7</strong> ({completedCount} completed)
+            <p className="text-xs text-[#53617B]">
+              Currently on: <strong className="text-[#657BFA] font-semibold">Day {currentDay} of 7</strong> ({completedCount} completed)
             </p>
           </div>
           <Badge variant="brand" size="sm">
@@ -301,29 +315,29 @@ export const RoadmapPage: React.FC = () => {
         </div>
 
         {/* Daily Roadmap Timeline Cards */}
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {days.map((dayItem) => {
             const isCurrent = dayItem.day === currentDay && !dayItem.isCompleted;
 
             return (
               <div
                 key={dayItem.day}
-                className={`p-5 rounded-xl border transition-all ${
+                className={`p-5 rounded-card border transition-all ${
                   dayItem.isCompleted
-                    ? 'bg-emerald-50/30 border-emerald-200'
+                    ? 'bg-[#DCFCE7]/40 border-[#86EFAC]'
                     : isCurrent
-                    ? 'bg-white border-blue-500 shadow-sm ring-1 ring-blue-500/20'
-                    : 'bg-white border-slate-200'
+                    ? 'bg-white border-[#657BFA] shadow-md ring-1 ring-[#657BFA]/30'
+                    : 'bg-white border-[#D6DDEC] shadow-sm'
                 }`}
               >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                  <div className="flex items-start gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                  <div className="flex items-start gap-3.5">
                     <button
                       onClick={() => toggleDay(dayItem.day)}
-                      className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                      className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 transition-colors cursor-pointer ${
                         dayItem.isCompleted
                           ? 'bg-emerald-600 text-white'
-                          : 'border-2 border-slate-300 hover:border-slate-500 text-transparent'
+                          : 'border-2 border-[#D6DDEC] hover:border-[#657BFA] text-transparent'
                       }`}
                       title="Toggle day completion"
                     >
@@ -332,18 +346,18 @@ export const RoadmapPage: React.FC = () => {
 
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-bold text-slate-900">
+                        <span className="text-xs font-bold text-[#17213D]">
                           Day {dayItem.day}
                         </span>
-                        <span className="text-slate-300">•</span>
-                        <span className="text-xs text-slate-500">{dayItem.duration}</span>
-                        <span className="text-slate-300">•</span>
+                        <span className="text-[#D6DDEC]">•</span>
+                        <span className="text-xs text-[#53617B]">{dayItem.duration}</span>
+                        <span className="text-[#D6DDEC]">•</span>
                         <Badge
                           variant={
                             dayItem.type === 'challenge'
-                              ? 'warning'
+                              ? 'coral'
                               : dayItem.type === 'peer_review'
-                              ? 'neutral'
+                              ? 'violet'
                               : 'brand'
                           }
                           size="sm"
@@ -352,18 +366,18 @@ export const RoadmapPage: React.FC = () => {
                         </Badge>
                       </div>
 
-                      <h4 className="text-sm sm:text-base font-bold text-slate-900">
+                      <h4 className="text-sm sm:text-base font-bold text-[#17213D]">
                         {dayItem.title}
                       </h4>
-                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                      <p className="text-xs text-[#53617B] mt-1 leading-relaxed">
                         {dayItem.description}
                       </p>
 
                       {/* Daily action checklist */}
-                      <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
+                      <ul className="mt-3 space-y-1.5 text-xs text-[#53617B]">
                         {dayItem.tasks.map((task, idx) => (
                           <li key={idx} className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#657BFA] shrink-0" />
                             <span>{task}</span>
                           </li>
                         ))}
@@ -374,7 +388,7 @@ export const RoadmapPage: React.FC = () => {
                   <div className="shrink-0 flex items-center gap-2 sm:self-start">
                     {dayItem.type === 'challenge' ? (
                       <Button
-                        variant="primary"
+                        variant="coral"
                         size="sm"
                         onClick={() => navigate('/challenges')}
                         icon={<Trophy className="w-3.5 h-3.5" />}
@@ -388,7 +402,7 @@ export const RoadmapPage: React.FC = () => {
                         onClick={() => navigate('/peers')}
                         icon={<Users className="w-3.5 h-3.5" />}
                       >
-                        Request Peer Review
+                        Request Review
                       </Button>
                     ) : (
                       <Button
@@ -396,7 +410,7 @@ export const RoadmapPage: React.FC = () => {
                         size="sm"
                         onClick={() => toggleDay(dayItem.day)}
                       >
-                        {dayItem.isCompleted ? 'Mark Incomplete' : 'Mark Day Complete'}
+                        {dayItem.isCompleted ? 'Mark Incomplete' : 'Complete Day'}
                       </Button>
                     )}
                   </div>

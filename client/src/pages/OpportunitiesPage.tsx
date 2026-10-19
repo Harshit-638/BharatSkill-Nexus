@@ -10,7 +10,9 @@ import {
   Layers,
   Sparkles,
   ArrowRight,
-  RefreshCw
+  RefreshCw,
+  SlidersHorizontal,
+  X
 } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import { OpportunityMatchResult, OpportunityStats } from '../types/api';
@@ -106,27 +108,51 @@ export const OpportunitiesPage: React.FC = () => {
     });
   }, [opportunities, searchQuery, selectedCategory, selectedSkill, selectedLevel, selectedMode, minMatch]);
 
+  const activeFiltersCount = (selectedCategory !== 'All' ? 1 : 0) +
+    (selectedSkill !== 'All' ? 1 : 0) +
+    (selectedLevel !== 'All' ? 1 : 0) +
+    (searchQuery.trim() ? 1 : 0);
+
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('All');
+    setSelectedSkill('All');
+    setSelectedLevel('All');
+    setSelectedMode('All');
+    setMinMatch(0);
+  };
+
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-6 pb-12 animate-fade-in-up">
       {/* 1. Page Header */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-card border border-[#D6DDEC] p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-colors">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-            Opportunities
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Find opportunities that match what you can demonstrate.
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DDE2FF] text-[#17213D] border border-[#657BFA]/30 mb-2.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#657BFA]" />
+            <span>AI Verified Matchmaking</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#17213D]">
+            Explore Opportunities
+          </h1>
+          <p className="text-sm text-[#53617B] mt-1 max-w-xl">
+            Live hackathons, paid internships, open-source bounties, and fellowships ranked by your verified skill evidence.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 text-xs">
-          <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600">
-            <span className="text-slate-400 block text-[10px] uppercase font-semibold">Total Indexed</span>
-            <span className="text-sm font-bold text-slate-900">{opportunities.length}</span>
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="px-4 py-3 rounded-card bg-[#E9EDF6] border border-[#D6DDEC] text-left min-w-[110px]">
+            <span className="text-[#53617B] block text-[10px] font-bold uppercase tracking-wider">
+              Total Indexed
+            </span>
+            <span className="text-xl font-extrabold text-[#17213D]">
+              {opportunities.length}
+            </span>
           </div>
-          <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
-            <span className="text-emerald-700 block text-[10px] uppercase font-semibold">Best Match</span>
-            <span className="text-sm font-bold text-emerald-800">
+          <div className="px-4 py-3 rounded-card bg-[#DCFCE7] border border-[#86EFAC] text-left min-w-[110px]">
+            <span className="text-[#166534] block text-[10px] font-bold uppercase tracking-wider">
+              Best Match
+            </span>
+            <span className="text-xl font-extrabold text-[#166534]">
               {stats.bestMatchScore || (opportunities[0]?.matchPercentage ?? 93)}%
             </span>
           </div>
@@ -134,82 +160,96 @@ export const OpportunitiesPage: React.FC = () => {
       </div>
 
       {/* 2. Search & Filter Bar */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+      <div className="bg-white rounded-card border border-[#D6DDEC] p-4 sm:p-5 shadow-sm space-y-4 transition-colors">
         {/* Search input */}
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#53617B] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search hackathons, internships, fellowships by title, organization or required skill..."
-            className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-slate-200 bg-slate-50/50 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#D6DDEC] bg-[#E9EDF6] text-sm text-[#17213D] placeholder:text-[#53617B]/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#657BFA]/30 focus:border-[#657BFA] transition-all"
           />
-        </div>
-
-        {/* Filter chips row */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">
-            Type:
-          </span>
-          {categories.map((cat) => (
+          {searchQuery && (
             <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                selectedCategory === cat
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
-              }`}
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-0.5 text-[#53617B] hover:text-[#17213D]"
             >
-              {cat}
-            </button>
-          ))}
-
-          <div className="h-4 w-px bg-slate-200 mx-1 hidden sm:block" />
-
-          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline-block">
-            Skill:
-          </span>
-          <select
-            value={selectedSkill}
-            onChange={(e) => setSelectedSkill(e.target.value)}
-            className="px-2.5 py-1 rounded-md border border-slate-200 bg-white text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
-          >
-            {skillFilters.map((s) => (
-              <option key={s} value={s}>
-                {s === 'All' ? 'All Skills' : s}
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={selectedLevel}
-            onChange={(e) => setSelectedLevel(e.target.value)}
-            className="px-2.5 py-1 rounded-md border border-slate-200 bg-white text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
-          >
-            {levelFilters.map((l) => (
-              <option key={l} value={l}>
-                {l === 'All' ? 'All Difficulties' : `${l} Level`}
-              </option>
-            ))}
-          </select>
-
-          {/* Reset button if active filters */}
-          {(searchQuery || selectedCategory !== 'All' || selectedSkill !== 'All' || selectedLevel !== 'All') && (
-            <button
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedCategory('All');
-                setSelectedSkill('All');
-                setSelectedLevel('All');
-                setMinMatch(0);
-              }}
-              className="text-[11px] text-blue-600 hover:underline font-medium ml-auto"
-            >
-              Clear filters
+              <X className="w-4 h-4" />
             </button>
           )}
+        </div>
+
+        {/* Filter controls row */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-bold text-[#53617B] uppercase tracking-wider mr-1">
+              Category:
+            </span>
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                  selectedCategory === cat
+                    ? 'bg-[#17213D] text-white shadow-xs font-semibold'
+                    : 'bg-[#E9EDF6] text-[#53617B] hover:text-[#17213D] border border-[#D6DDEC]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2.5 ml-auto">
+            {/* Skill dropdown */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-bold text-[#53617B] uppercase tracking-wider hidden sm:inline-block">
+                Skill:
+              </span>
+              <select
+                value={selectedSkill}
+                onChange={(e) => setSelectedSkill(e.target.value)}
+                className="px-2.5 py-1.5 rounded-md border border-[#D6DDEC] bg-[#E9EDF6] text-[#17213D] text-xs focus:outline-none focus:ring-2 focus:ring-[#657BFA]/30 cursor-pointer"
+              >
+                {skillFilters.map((s) => (
+                  <option key={s} value={s} className="bg-white text-[#17213D]">
+                    {s === 'All' ? 'All Skills' : s}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Level dropdown */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-bold text-[#53617B] uppercase tracking-wider hidden sm:inline-block">
+                Level:
+              </span>
+              <select
+                value={selectedLevel}
+                onChange={(e) => setSelectedLevel(e.target.value)}
+                className="px-2.5 py-1.5 rounded-md border border-[#D6DDEC] bg-[#E9EDF6] text-[#17213D] text-xs focus:outline-none focus:ring-2 focus:ring-[#657BFA]/30 cursor-pointer"
+              >
+                {levelFilters.map((l) => (
+                  <option key={l} value={l} className="bg-white text-[#17213D]">
+                    {l === 'All' ? 'All Levels' : `${l}`}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Reset button if active filters */}
+            {activeFiltersCount > 0 && (
+              <button
+                onClick={handleResetFilters}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#657BFA] hover:text-[#5266E5] ml-1 transition-colors"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Clear ({activeFiltersCount})</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -219,26 +259,28 @@ export const OpportunitiesPage: React.FC = () => {
           {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
-              className="h-48 rounded-xl bg-white border border-slate-200 animate-pulse p-5 space-y-4"
+              className="h-56 rounded-card bg-white border border-[#D6DDEC] animate-pulse p-6 space-y-4"
             >
-              <div className="h-4 bg-slate-100 rounded w-1/3" />
-              <div className="h-6 bg-slate-100 rounded w-3/4" />
-              <div className="h-10 bg-slate-50 rounded" />
+              <div className="flex justify-between items-center">
+                <div className="h-4 bg-[#D6DDEC] rounded w-1/4" />
+                <div className="h-6 bg-[#D6DDEC] rounded-full w-20" />
+              </div>
+              <div className="h-6 bg-[#D6DDEC] rounded w-3/4" />
+              <div className="h-12 bg-[#E9EDF6] rounded" />
+              <div className="flex gap-2 pt-2">
+                <div className="h-5 bg-[#D6DDEC] rounded w-16" />
+                <div className="h-5 bg-[#D6DDEC] rounded w-16" />
+              </div>
             </div>
           ))}
         </div>
       ) : filteredOpportunities.length === 0 ? (
         <EmptyState
-          icon={<Briefcase className="w-6 h-6" />}
+          icon={<Briefcase className="w-8 h-8 text-[#53617B]" />}
           title="No matching opportunities found"
-          description="Try broadening your search query, clearing filters, or adding skills to your profile to unlock additional opportunities."
+          description="Try broadening your search query, clearing category or skill filters, or adding more skills to your profile to unlock new opportunities."
           actionText="Clear All Filters"
-          onAction={() => {
-            setSearchQuery('');
-            setSelectedCategory('All');
-            setSelectedSkill('All');
-            setSelectedLevel('All');
-          }}
+          onAction={handleResetFilters}
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

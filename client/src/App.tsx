@@ -10,10 +10,13 @@ import LearnPage from './pages/LearnPage';
 import ChallengesPage from './pages/ChallengesPage';
 import FindPeersPage from './pages/FindPeersPage';
 import SkillCreditsPage from './pages/SkillCreditsPage';
+import PaymentsFuturePage from './pages/PaymentsFuturePage';
 import ProfilePage from './pages/ProfilePage';
 import OnboardingPage from './pages/OnboardingPage';
 import LandingPage from './pages/LandingPage';
 import AboutPage from './pages/AboutPage';
+import StatusPage from './pages/StatusPage';
+import CertificateVaultPage from './pages/CertificateVaultPage';
 
 export const App: React.FC = () => {
   return (
@@ -31,15 +34,18 @@ export const App: React.FC = () => {
             <Route path="challenges" element={<ChallengesPage />} />
             <Route path="peers" element={<FindPeersPage />} />
             <Route path="credits" element={<SkillCreditsPage />} />
+            <Route path="vault" element={<CertificateVaultPage />} />
+            <Route path="certificates" element={<CertificateVaultPage />} />
             <Route path="profile" element={<ProfilePage />} />
 
-            {/* Backwards-compatible aliases */}
+            {/* Backwards-compatible aliases & Future Enhancement Pages */}
             <Route path="analysis" element={<RoadmapPage />} />
             <Route path="skill-exchange" element={<FindPeersPage />} />
-            <Route path="payments" element={<SkillCreditsPage />} />
-            <Route path="agent-services" element={<SkillCreditsPage />} />
+            <Route path="payments" element={<PaymentsFuturePage />} />
+            <Route path="agent-services" element={<PaymentsFuturePage />} />
             <Route path="landing" element={<LandingPage />} />
             <Route path="about" element={<AboutPage />} />
+            <Route path="status" element={<StatusPage />} />
           </Route>
 
           {/* Standalone Onboarding route */}

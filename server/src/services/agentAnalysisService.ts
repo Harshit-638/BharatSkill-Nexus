@@ -124,8 +124,10 @@ export function saveAnalysis(report: AgentAnalysisReport): AgentAnalysisReport {
  * Autonomous Agent Analysis Engine
  */
 export function analyzeUserProfile(profile: UserProfile): AgentAnalysisReport {
-  const userSkillsLower = new Set(profile.skills.map(s => s.toLowerCase().trim()));
-  const interests = profile.interests.length > 0 ? profile.interests : ['Web Development'];
+  const skills = Array.isArray(profile.skills) ? profile.skills : [];
+  const userSkillsLower = new Set(skills.map(s => String(s).toLowerCase().trim()));
+  const rawInterests = Array.isArray(profile.interests) ? profile.interests : [];
+  const interests = rawInterests.length > 0 ? rawInterests : ['Web Development'];
   
   // 1. Gather all required skills across user's target interests
   const targetDomainSkills: string[] = [];
@@ -141,7 +143,7 @@ export function analyzeUserProfile(profile: UserProfile): AgentAnalysisReport {
   const skillGaps: string[] = [];
 
   // Categorize possessed skills
-  profile.skills.forEach(skill => {
+  skills.forEach(skill => {
     const isTargetRelevant = targetDomainSkills.some(t => t.toLowerCase() === skill.toLowerCase());
     if (isTargetRelevant) {
       strengths.push(skill);
@@ -152,8 +154,8 @@ export function analyzeUserProfile(profile: UserProfile): AgentAnalysisReport {
   });
 
   // If user has few strengths, allocate first possessed skill to strength
-  if (strengths.length === 0 && profile.skills.length > 0) {
-    strengths.push(profile.skills[0]);
+  if (strengths.length === 0 && skills.length > 0) {
+    strengths.push(skills[0]);
   }
 
   // Detect missing target domain skills
@@ -284,7 +286,7 @@ export function analyzeUserProfile(profile: UserProfile): AgentAnalysisReport {
       matchPercentage: Math.min(94, Math.max(60, readinessScore - 4)),
       stipendOrReward: 'SkillCredits + Bounty',
       requiredSkills: ['Communication', 'Code Review', 'Git/GitHub', 'Problem Solving'],
-      fitReason: `Matches your preferred learning style: ${profile.learningPreference}.`
+      fitReason: `Matches your preferred learning style: ${profile.learningPreference || 'Hands-on Projects'}.`
     }
   ];
 
@@ -292,11 +294,11 @@ export function analyzeUserProfile(profile: UserProfile): AgentAnalysisReport {
   const opportunityMatches = opportunityPool.slice(0, 4);
 
   // 6. Generate Strategic Briefing Summary
-  const summary = `${profile.name} demonstrates a solid foundation with ${strengths.length} verified strength${strengths.length === 1 ? '' : 's'} in ${strengths.slice(0, 3).join(', ')}. To achieve your target goal of "${goal}" in ${interests.join(' & ')}, closing gaps in ${recommendedSkills.slice(0, 2).join(' and ')} will elevate your opportunity readiness into the top tier.`;
+  const summary = `${profile.name || 'The candidate'} demonstrates a solid foundation with ${strengths.length} verified strength${strengths.length === 1 ? '' : 's'} in ${strengths.slice(0, 3).join(', ')}. To achieve your target goal of "${goal}" in ${interests.join(' & ')}, closing gaps in ${recommendedSkills.slice(0, 2).join(' and ')} will elevate your opportunity readiness into the top tier.`;
 
   const report: AgentAnalysisReport = {
     id: `analysis_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-    userId: profile.id,
+    userId: profile.id || 'usr_anonymous',
     readinessScore,
     readinessLabel,
     summary,

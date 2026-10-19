@@ -24,7 +24,27 @@ export const getSkillExchanges = (_req: Request, res: Response): void => {
 
 export const postSkillExchange = (req: Request, res: Response): void => {
   try {
-    const { type, title, author, authorRole, category, tags, rate, rateUnit, description, availability, sessionDuration } = req.body;
+    const { 
+      type, 
+      title: inputTitle, 
+      author: inputAuthor, 
+      creatorName,
+      creator,
+      offeredSkill,
+      wantedSkill,
+      authorRole, 
+      category, 
+      tags, 
+      rate: inputRate, 
+      credits,
+      rateUnit, 
+      description, 
+      availability, 
+      sessionDuration 
+    } = req.body || {};
+
+    const author = inputAuthor || creatorName || creator || 'Community Peer';
+    const title = inputTitle || (offeredSkill ? `Mentorship: ${offeredSkill}` : (wantedSkill ? `Bounty: ${wantedSkill}` : ''));
 
     if (!title || !author) {
       res.status(400).json({
@@ -34,6 +54,9 @@ export const postSkillExchange = (req: Request, res: Response): void => {
       return;
     }
 
+    const rate = Number(inputRate || credits) || 20;
+    const computedTags = Array.isArray(tags) ? tags : [offeredSkill, wantedSkill].filter(Boolean) as string[];
+
     const newItem = createSkillExchange({
       type: type || 'offer',
       title,
@@ -41,8 +64,8 @@ export const postSkillExchange = (req: Request, res: Response): void => {
       authorRole: authorRole || 'Student Builder',
       authorAvatar: author.substring(0, 2).toUpperCase(),
       category: category || 'Web Development',
-      tags: Array.isArray(tags) ? tags : ['Skills', 'Pairing'],
-      rate: Number(rate) || 20,
+      tags: computedTags.length > 0 ? computedTags : ['Skills', 'Pairing'],
+      rate,
       rateUnit: rateUnit || (type === 'request' ? 'SC Reward' : 'SC / session'),
       description: description || 'Peer knowledge sharing session.',
       availability: availability || 'Available Now',
@@ -64,7 +87,7 @@ export const postSkillExchange = (req: Request, res: Response): void => {
 
 export const bookSession = (req: Request, res: Response): void => {
   try {
-    const { exchangeId, learnerName, scheduledTime } = req.body;
+    const { exchangeId, learnerName, scheduledTime } = req.body || {};
 
     if (!exchangeId) {
       res.status(400).json({
@@ -78,6 +101,7 @@ export const bookSession = (req: Request, res: Response): void => {
 
     res.status(200).json({
       status: 'success',
+      data: receipt,
       receipt
     });
   } catch (error: any) {

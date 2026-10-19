@@ -202,37 +202,10 @@ export interface AgentServiceItem {
   category: string;
   description: string;
   priceInr: number;
-  priceAlgo: string;
   executionTime: string;
   features: string[];
   samplePrompt: string;
 }
-
-export interface PaymentTransaction {
-  id: string;
-  serviceId: string;
-  serviceTitle: string;
-  amountInr: number;
-  amountAlgo: string;
-  protocol: string;
-  network: string;
-  status: 'settled' | 'pending' | 'failed';
-  txHash: string;
-  blockRound?: number;
-  facilitator?: string;
-  loraExplorerUrl: string;
-  timestamp: string;
-  userId?: string;
-}
-
-export interface X402PaymentRequest {
-  serviceId: string;
-  userId?: string;
-  profile?: UserProfile;
-  mode?: 'demo' | 'testnet';
-  providedTxId?: string;
-}
-
 export interface PremiumReportResult {
   serviceId: string;
   serviceTitle: string;
@@ -274,9 +247,9 @@ export interface BookingReceipt {
   exchangeTitle: string;
   mentorName: string;
   learnerName: string;
-  creditsEscrowed: number;
+  creditsReserved: number;
   sessionTime: string;
-  status: 'escrow_locked' | 'completed';
+  status: 'confirmed' | 'completed';
   meetingLink: string;
   timestamp: string;
 }
@@ -285,9 +258,76 @@ export interface ApiResponse<T> {
   status: 'success' | 'error';
   message?: string;
   data?: T;
-  transaction?: PaymentTransaction;
   result?: PremiumReportResult;
   receipt?: BookingReceipt;
   stats?: any;
   count?: number;
 }
+
+export type CredentialCategory = 
+  | 'course_certificate'
+  | 'professional_certification'
+  | 'digital_badge'
+  | 'coding_achievement'
+  | 'contest_achievement'
+  | 'other';
+
+export type VerificationStatus = 
+  | 'unverified'
+  | 'verification_unavailable'
+  | 'pending'
+  | 'verified'
+  | 'failed';
+
+export interface CertificateCredential {
+  id: string;
+  userId: string;
+  title: string;
+  issuer: string;
+  category: CredentialCategory;
+  courseName?: string;
+  issueDate: string;
+  expiryDate?: string | null;
+  skills: string[];
+  credentialUrl: string;
+  credentialId?: string | null;
+  description?: string;
+  featured: boolean;
+  verificationStatus: VerificationStatus;
+  evidenceType?: 'manual_url' | 'open_badge' | 'digital_record';
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CourseListing {
+  id: string;
+  title: string;
+  provider: string;
+  officialUrl: string;
+  sourceUrl: string;
+  description: string;
+  skills: string[];
+  category: string;
+  difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
+  learningFormat: string;
+  courseCost: 'Free' | 'Paid';
+  certificateAvailability: 'Free Certificate' | 'Paid Certificate' | 'Not Offered' | 'Unknown';
+  certificateCost: string;
+  lastChecked: string;
+}
+
+export type LearningPlanStatus = 'planned' | 'in_progress' | 'completed';
+
+export interface UserCourseProgress {
+  id: string;
+  userId: string;
+  courseId: string;
+  status: LearningPlanStatus;
+  targetCompletionDate?: string | null;
+  progressPercent: number;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+  course?: CourseListing;
+}
+

@@ -2,9 +2,7 @@ import { Request, Response } from 'express';
 import { 
   readServices, 
   getServiceById, 
-  processX402Payment, 
-  generatePremiumResult,
-  X402PaymentRequest
+  generatePremiumResult 
 } from '../services/paymentService.js';
 import { getUserById, UserProfile } from '../services/userService.js';
 
@@ -30,56 +28,42 @@ export const getAvailableServices = (_req: Request, res: Response): void => {
 
 /**
  * Handle POST /api/payments/process
+ * Note: Payment processing is disabled in the BharatSkill Nexus College Mini-Project Edition.
  */
-export const processPaymentTransaction = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const body = req.body;
-    const { serviceId, userId, profile, mode, providedTxId } = body;
+export const processPaymentTransaction = (req: Request, res: Response): void => {
+  const { serviceId, userId, profile } = req.body || {};
 
-    if (!serviceId) {
-      res.status(400).json({
-        status: 'error',
-        message: 'serviceId is required for x402 payment authorization'
-      });
-      return;
-    }
-
-    const service = getServiceById(serviceId);
-    if (!service) {
-      res.status(404).json({
-        status: 'error',
-        message: 'Requested agent service not found'
-      });
-      return;
-    }
-
-    const tx = await processX402Payment({
-      serviceId,
-      userId,
-      profile,
-      mode: mode || 'demo',
-      providedTxId
-    });
-
-    // Also generate unlocked result
-    let userProfile: UserProfile | undefined = profile;
-    if (!userProfile && userId) {
-      userProfile = getUserById(userId) || undefined;
-    }
-    const result = generatePremiumResult(serviceId, userProfile, tx);
-
-    res.status(200).json({
-      status: 'success',
-      transaction: tx,
-      result
-    });
-  } catch (error: any) {
-    console.error('Error in processPaymentTransaction:', error);
-    res.status(500).json({
+  if (!serviceId) {
+    res.status(400).json({
       status: 'error',
-      message: error?.message || 'x402 payment processing failed'
+      message: 'serviceId is required'
     });
+    return;
   }
+
+  const service = getServiceById(serviceId);
+  if (!service) {
+    res.status(404).json({
+      status: 'error',
+      message: 'Requested agent service not found'
+    });
+    return;
+  }
+
+  let userProfile: UserProfile | undefined = profile;
+  if (!userProfile && userId) {
+    userProfile = getUserById(userId) || undefined;
+  }
+
+  const result = generatePremiumResult(serviceId, userProfile);
+
+  res.status(200).json({
+    status: 'success',
+    paymentsEnabled: false,
+    message: 'Payments are disabled in the BharatSkill Nexus College Mini-Project Edition. Unlocked diagnostic report generated directly for evaluation.',
+    data: result,
+    result
+  });
 };
 
 /**

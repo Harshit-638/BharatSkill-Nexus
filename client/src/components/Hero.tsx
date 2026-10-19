@@ -2,153 +2,189 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
-  Sparkles, 
-  Bot, 
-  Coins, 
-  Target, 
-  Code2, 
-  Palette, 
-  Globe, 
+  Zap, 
   CheckCircle2, 
-  Zap,
-  Network
+  Briefcase, 
+  Trophy, 
+  ShieldCheck, 
+  ChevronRight
 } from 'lucide-react';
+import Button from './ui/Button';
 
 export const Hero: React.FC = () => {
-  const scrollToHowItWorks = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const element = document.getElementById('how-it-works');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28 bg-black">
-      {/* Background Subtle Gradient Blobs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-zinc-800/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+    <section className="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24 bg-[#E9EDF6]">
+      {/* Subtle atmospheric gradient accents */}
+      <div className="absolute top-0 right-1/4 w-[450px] h-[350px] bg-[#657BFA]/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute top-1/3 left-10 w-[350px] h-[300px] bg-[#A18AF5]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Hero Content */}
+          {/* Left Hero Content: Editorial Light Column */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             
-            {/* Tag Badge */}
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 shadow-sm">
-              <Zap className="w-4 h-4 text-amber-400 fill-amber-400/20" />
-              <span className="text-xs font-semibold text-zinc-300 tracking-wide uppercase font-mono">
-                Powered by x402 &bull; Algorand TestNet
+            {/* Pill Tag */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#D6DDEC] shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#FF986B] animate-pulse" />
+              <span className="text-xs font-semibold text-[#17213D] tracking-wide">
+                BharatSkill Nexus • AI-Powered Education & Career Platform
               </span>
             </div>
 
-            {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12]">
-              Turn Your Skills Into{' '}
-              <span className="text-zinc-400">
-                Opportunities.
+            {/* Headline */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#17213D] leading-[1.12]">
+              Your Skills.{' '}
+              <span className="bg-gradient-to-r from-[#657BFA] via-[#A18AF5] to-[#FF986B] bg-clip-text text-transparent">
+                A Bigger Tomorrow.
               </span>
             </h1>
 
             {/* Supporting Text */}
-            <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              An Agentic Skill-to-Opportunity Ecosystem connecting student skills, peer learning, AI-powered discovery, and decentralized value exchange via x402.
+            <p className="text-base sm:text-lg text-[#53617B] font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Build real skills, discover verified opportunities, connect with student mentors, and shape your career with autonomous AI guidance — all in one unified ecosystem.
             </p>
 
             {/* Action CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <Link
-                to="/opportunities"
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-7 py-3.5 rounded-2xl bg-white hover:bg-zinc-200 text-black font-extrabold shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all text-sm"
-              >
-                <span>Explore Opportunities</span>
-                <ArrowRight className="w-4 h-4" />
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+              <Link to="/dashboard" className="w-full sm:w-auto">
+                <Button 
+                  variant="primary" 
+                  size="lg" 
+                  className="w-full sm:w-auto font-bold px-7 py-3 text-sm shadow-sm"
+                  icon={<ArrowRight className="w-4 h-4" />}
+                  iconPosition="right"
+                >
+                  Start Your Journey
+                </Button>
               </Link>
 
-              <Link
-                to="/payments"
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold border border-zinc-700 transition-all text-sm"
-              >
-                <Zap className="w-4 h-4 text-amber-400" />
-                <span>Agent Services (x402)</span>
+              <Link to="/opportunities" className="w-full sm:w-auto">
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="w-full sm:w-auto px-6 py-3 text-sm font-semibold"
+                  icon={<Briefcase className="w-4 h-4 text-[#657BFA]" />}
+                >
+                  Explore Opportunities
+                </Button>
               </Link>
             </div>
 
-            {/* Feature Highlights */}
-            <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-6 text-xs text-zinc-400 font-mono">
-              <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-white" />
-                <span>Zero Subscription Lock-In</span>
+            {/* Platform Credibility Highlights */}
+            <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-y-2.5 gap-x-6 text-xs text-[#53617B]">
+              <div className="flex items-center gap-1.5 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span>Verified Project Evidence</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-white" />
-                <span>Sub-Second Algorand Settlement</span>
+              <div className="flex items-center gap-1.5 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-[#657BFA]" />
+                <span>Zero Cost for Students</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-white" />
-                <span>₹0 Hackathon Demo Mode</span>
+              <div className="flex items-center gap-1.5 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-[#FF986B]" />
+                <span>Non-Monetary SkillCredits</span>
               </div>
             </div>
 
           </div>
 
-          {/* Right Interactive Ecosystem Graphic */}
+          {/* Right Hero Panel: Midnight-Navy Growth Showcase Panel */}
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
-              {/* Central Glowing Card */}
-              <div className="relative rounded-3xl p-6 sm:p-8 bg-zinc-950/90 border border-zinc-800 shadow-2xl backdrop-blur-xl space-y-6">
+              {/* Feature Panel Surface: Selective Deep Navy */}
+              <div className="rounded-2xl bg-[#17213D] text-white p-6 sm:p-7 border border-[#29385C] shadow-xl relative overflow-hidden group">
                 
-                {/* Header in Card */}
-                <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-bold shadow-md">
-                      <Bot className="w-5 h-5 text-black" />
+                {/* Decorative background glow */}
+                <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#657BFA]/20 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-[#A18AF5]/20 rounded-full blur-3xl pointer-events-none" />
+
+                {/* Panel Header */}
+                <div className="flex items-center justify-between pb-5 border-b border-[#29385C]">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#657BFA] to-[#A18AF5] flex items-center justify-center font-bold text-white shadow-sm">
+                      AP
                     </div>
                     <div>
-                      <h2 className="text-sm font-bold text-white">Agentic Skill Graph</h2>
-                      <span className="text-[10px] text-amber-400 font-mono">x402 Micropayment Active</span>
+                      <div className="text-sm font-semibold flex items-center gap-1.5 text-white">
+                        <span>Aarav Patel</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      </div>
+                      <div className="text-xs text-[#D6DEEF]">3rd Year B.Tech • Bengaluru</div>
                     </div>
                   </div>
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-900 border border-emerald-500/30 text-emerald-400">
-                    Live TestNet
-                  </span>
-                </div>
 
-                {/* Simulated Visual Nodes */}
-                <div className="space-y-3 font-mono text-xs">
-                  <div className="p-3.5 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-between text-zinc-200">
-                    <div className="flex items-center space-x-2.5">
-                      <Code2 className="w-4 h-4 text-white" />
-                      <span>Full-Stack & Web3</span>
-                    </div>
-                    <span className="text-emerald-400 font-bold">96% Match</span>
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-between text-zinc-200">
-                    <div className="flex items-center space-x-2.5">
-                      <Zap className="w-4 h-4 text-amber-400" />
-                      <span>x402 Payment Settlement</span>
-                    </div>
-                    <span className="text-amber-400 font-bold">0.10 ALGO</span>
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-between text-zinc-200">
-                    <div className="flex items-center space-x-2.5">
-                      <Coins className="w-4 h-4 text-white" />
-                      <span>Peer SkillCredits Balance</span>
-                    </div>
-                    <span className="text-white font-bold">120 SC</span>
+                  <div className="text-right">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FF986B]/20 text-[#FF986B] border border-[#FF986B]/30">
+                      <Zap className="w-3 h-3 fill-[#FF986B]" />
+                      <span>93% Match</span>
+                    </span>
+                    <div className="text-[10px] text-[#D6DEEF] mt-0.5">National Hackathon</div>
                   </div>
                 </div>
 
-                {/* Live Activity Pulse */}
-                <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400">
-                  <span className="flex items-center space-x-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Algorand Consensus: 2.8s finality</span>
-                  </span>
-                  <span className="text-zinc-500 font-mono">LoRA TestNet</span>
+                {/* Growth Metric Showcase */}
+                <div className="py-5 space-y-4">
+                  <div>
+                    <div className="flex items-center justify-between text-xs mb-1.5">
+                      <span className="text-[#D6DEEF]">Diagnostic Skill Readiness</span>
+                      <span className="font-semibold text-[#657BFA]">88% (Opportunity Ready)</span>
+                    </div>
+                    <div className="w-full h-2 rounded-full bg-[#243356] overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-[#657BFA] to-[#A18AF5] rounded-full transition-all duration-1000" style={{ width: '88%' }} />
+                    </div>
+                  </div>
+
+                  {/* Verified Skill Badges */}
+                  <div>
+                    <div className="text-xs text-[#D6DEEF] mb-2 font-medium">Verified Skill Stack</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['React 19', 'TypeScript', 'REST APIs', 'Node.js', 'AI Agents'].map((skill, idx) => (
+                        <span 
+                          key={skill}
+                          className={`text-xs px-2.5 py-1 rounded-lg font-medium border ${
+                            idx === 0 
+                              ? 'bg-[#657BFA]/20 text-[#DDE2FF] border-[#657BFA]/40' 
+                              : idx === 4
+                              ? 'bg-[#A18AF5]/20 text-[#F3E8FF] border-[#A18AF5]/40'
+                              : 'bg-[#243356] text-[#D6DEEF] border-[#394B73]'
+                          }`}
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Opportunity Milestone Snippet */}
+                  <div className="p-3 rounded-xl bg-[#1E2B4D] border border-[#29385C] flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-lg bg-[#FF986B]/20 flex items-center justify-center text-[#FF986B]">
+                        <Trophy className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-semibold text-white">Next Priority Gap: REST APIs</div>
+                        <div className="text-[10.5px] text-[#D6DEEF]">Close with 1 coding challenge (+25 SC)</div>
+                      </div>
+                    </div>
+                    <Link
+                      to="/challenges"
+                      className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+                      title="View challenge"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Panel Footer */}
+                <div className="pt-4 border-t border-[#29385C] flex items-center justify-between text-xs text-[#D6DEEF]">
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <span>Cryptographically Verified Proofs</span>
+                  </div>
+                  <span className="font-semibold text-white">145 SkillCredits</span>
                 </div>
 
               </div>

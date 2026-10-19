@@ -252,40 +252,41 @@ const INITIAL_SKILLS: SkillItem[] = [
     level: 'Intermediate',
     confidence: 'High',
     evidenceCount: 3,
-    lastUpdated: '10 Sep 2026',
+    lastUpdated: '12 Sep 2026',
     status: 'verified',
     whyThisLevel: [
-      'Responsive design across multiple viewports demonstrated',
-      'Custom theme configuration implemented',
+      'Constructed complete production design system tokens',
+      'Fluid responsive layouts across mobile & desktop',
     ],
     evidenceList: [
       {
         type: 'project',
-        title: 'BharatSkill Nexus UI Implementation',
-        date: '10 Sep 2026',
-        description: 'Built clean, professional design system with responsive sidebar, badges, and accessible forms.',
+        title: 'Tailwind Design Token System',
+        date: '12 Sep 2026',
+        description: 'Integrated custom fonts, fluid clamps, and CSS variable color primitives.',
       },
     ],
-    improvementTopics: ['Custom Tailwind Plugins', 'Container Queries', 'Design Tokens Integration'],
+    improvementTopics: ['Container Queries', 'Animation Keyframes', 'Dynamic Theme Providers'],
   },
 ];
 
 export const SkillsPage: React.FC = () => {
-  const { user } = useUser();
+  const { awardCredits } = useUser();
   const navigate = useNavigate();
+
   const [skills, setSkills] = useState<SkillItem[]>(INITIAL_SKILLS);
-  const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
   const [viewMode, setViewMode] = useState<'grid' | 'graph3d'>('grid');
   const [isAddEvidenceOpen, setIsAddEvidenceOpen] = useState(false);
 
   const categories = ['All', 'Programming', 'Web Development', 'Tools & Infrastructure'];
 
-  const filteredSkills = skills.filter((s) =>
-    activeCategory === 'All' ? true : s.category === activeCategory
-  );
+  const filteredSkills = skills.filter((s) => {
+    if (activeCategory !== 'All' && s.category !== activeCategory) return false;
+    return true;
+  });
 
-  // Consolidated Chronological Evidence Timeline
   const allEvidence = [
     {
       date: 'Sep 12',
@@ -325,19 +326,23 @@ export const SkillsPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-8 pb-12 animate-fade-in-up">
       {/* 1. Page Header */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-card border border-[#D6DDEC] p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DDE2FF] text-[#657BFA] border border-[#657BFA]/20 mb-2">
+            <Layers className="w-3.5 h-3.5 text-[#657BFA]" />
+            <span>Verifiable Skill Evidence</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#17213D]">
             My Skills & Evidence
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          </h1>
+          <p className="text-sm text-[#53617B] mt-1 max-w-xl">
             Build skills. Add verifiable evidence. Strengthen your profile for high-match opportunities.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5 shrink-0">
           <Button
             variant="outline"
             size="sm"
@@ -358,16 +363,16 @@ export const SkillsPage: React.FC = () => {
       </div>
 
       {/* 2. Category Filter & View Mode Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#D6DDEC]">
         <div className="flex items-center gap-2 overflow-x-auto">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                 activeCategory === cat
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-[#17213D] text-white shadow-xs'
+                  : 'text-[#53617B] hover:text-[#17213D] hover:bg-[#E9EDF6]'
               }`}
             >
               {cat}
@@ -376,22 +381,26 @@ export const SkillsPage: React.FC = () => {
         </div>
 
         {/* View mode toggle: Grid vs 3D Knowledge Map */}
-        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start sm:self-auto text-xs font-semibold">
+        <div className="flex items-center gap-1 bg-[#E9EDF6] border border-[#D6DDEC] p-1 rounded-card self-start sm:self-auto text-xs font-semibold">
           <button
             onClick={() => setViewMode('grid')}
             className={`px-3 py-1 rounded-md transition-colors ${
-              viewMode === 'grid' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              viewMode === 'grid' 
+                ? 'bg-white text-[#17213D] shadow-xs' 
+                : 'text-[#53617B] hover:text-[#17213D]'
             }`}
           >
             Curated Grid
           </button>
           <button
             onClick={() => setViewMode('graph3d')}
-            className={`px-3 py-1 rounded-md transition-colors flex items-center gap-1 ${
-              viewMode === 'graph3d' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+            className={`px-3 py-1 rounded-md transition-colors flex items-center gap-1.5 ${
+              viewMode === 'graph3d' 
+                ? 'bg-white text-[#657BFA] shadow-xs' 
+                : 'text-[#53617B] hover:text-[#17213D]'
             }`}
           >
-            <Sparkles className="w-3 h-3 text-blue-600" />
+            <Sparkles className="w-3.5 h-3.5 text-[#657BFA]" />
             <span>Interactive 3D Graph</span>
           </button>
         </div>
@@ -402,7 +411,7 @@ export const SkillsPage: React.FC = () => {
         <SkillGraph3D className="animate-fade-in-up" />
       )}
 
-      {/* 3. Skill Cards Grid (NO percentage bars; labels, evidence counts & confidence) */}
+      {/* 3. Skill Cards Grid */}
       {viewMode === 'grid' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fade-in-up">
         {filteredSkills.map((skill) => {
@@ -413,15 +422,15 @@ export const SkillsPage: React.FC = () => {
               key={skill.id}
               hoverable
               onClick={() => setSelectedSkill(skill)}
-              className={isGap ? 'border-amber-200 bg-amber-50/20' : ''}
+              className={isGap ? 'border-[#FF986B]/40 bg-[#FFF3ED]/40' : ''}
             >
-              <CardBody className="p-5 space-y-3">
+              <CardBody className="p-5 sm:p-6 space-y-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
+                    <span className="text-[10px] uppercase font-bold text-[#53617B] tracking-wider">
                       {skill.category}
                     </span>
-                    <h3 className="text-base font-bold text-slate-900 mt-0.5 flex items-center gap-2">
+                    <h3 className="text-base font-bold text-[#17213D] mt-0.5 flex items-center gap-2">
                       {skill.name}
                       {skill.confidence === 'High' && (
                         <span title="High Evidence Confidence">
@@ -432,7 +441,7 @@ export const SkillsPage: React.FC = () => {
                   </div>
 
                   <Badge
-                    variant={isGap ? 'warning' : 'success'}
+                    variant={isGap ? 'coral' : 'success'}
                     size="sm"
                     icon={isGap ? <AlertTriangle className="w-3 h-3" /> : <CheckCircle2 className="w-3 h-3" />}
                   >
@@ -441,32 +450,32 @@ export const SkillsPage: React.FC = () => {
                 </div>
 
                 {/* Evidence Metrics */}
-                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+                <div className="p-3 rounded-card bg-[#E9EDF6]/50 border border-[#D6DDEC] flex items-center justify-between text-xs">
                   <div>
-                    <span className="text-slate-500 block text-[11px]">Confidence</span>
-                    <span className="font-semibold text-slate-800">{skill.confidence}</span>
+                    <span className="text-[#53617B] block text-[11px]">Confidence</span>
+                    <span className="font-bold text-[#17213D]">{skill.confidence}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[11px]">Evidence</span>
-                    <span className="font-semibold text-slate-800">
+                    <span className="text-[#53617B] block text-[11px]">Evidence</span>
+                    <span className="font-bold text-[#17213D]">
                       {skill.evidenceCount} {skill.evidenceCount === 1 ? 'Proof' : 'Proofs'}
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[11px]">Updated</span>
-                    <span className="font-semibold text-slate-800">{skill.lastUpdated}</span>
+                    <span className="text-[#53617B] block text-[11px]">Updated</span>
+                    <span className="font-bold text-[#17213D]">{skill.lastUpdated}</span>
                   </div>
                 </div>
 
                 {/* Why this level brief */}
-                <div className="text-xs text-slate-600 line-clamp-2">
+                <div className="text-xs text-[#53617B] line-clamp-2">
                   ✓ {skill.whyThisLevel[0]}
                 </div>
               </CardBody>
 
-              <CardFooter className="py-3 px-5 flex items-center justify-between text-xs">
-                <span className="text-slate-500 font-medium">Click to inspect</span>
-                <span className="font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              <CardFooter className="py-3 px-5 sm:px-6 flex items-center justify-between text-xs bg-[#F8FAFC] border-t border-[#D6DDEC] transition-colors">
+                <span className="text-[#53617B] font-medium">Click to inspect</span>
+                <span className="font-bold text-[#657BFA] hover:underline flex items-center gap-1">
                   View Evidence →
                 </span>
               </CardFooter>
@@ -476,41 +485,41 @@ export const SkillsPage: React.FC = () => {
         </div>
       )}
 
-      {/* 4. Evidence Timeline Section (Section 17) */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+      {/* 4. Evidence Timeline Section */}
+      <div className="bg-white rounded-card border border-[#D6DDEC] p-6 sm:p-7 shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-lg font-bold text-[#17213D]">
               Evidence Timeline
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#53617B] mt-0.5">
               Chronological proof of your projects, challenges, and peer reviews.
             </p>
           </div>
-          <Badge variant="neutral" size="sm">
+          <Badge variant="brand" size="sm">
             5 Total Proofs Logged
           </Badge>
         </div>
 
-        <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+        <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#D6DDEC]">
           {allEvidence.map((item, idx) => (
             <div key={idx} className="relative group">
               {/* Timeline marker */}
-              <div className="absolute -left-[1.85rem] top-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-blue-600 group-hover:scale-125 transition-transform" />
+              <div className="absolute -left-[1.85rem] top-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-[#657BFA] group-hover:scale-125 transition-transform" />
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-slate-900">{item.date}</span>
-                  <span className="text-slate-400">•</span>
-                  <span className="font-semibold text-slate-900">{item.title}</span>
+                  <span className="font-bold text-[#17213D]">{item.date}</span>
+                  <span className="text-[#D6DDEC]">•</span>
+                  <span className="font-semibold text-[#17213D]">{item.title}</span>
                   <Badge
                     variant={
                       item.type === 'project'
                         ? 'brand'
                         : item.type === 'challenge'
-                        ? 'warning'
+                        ? 'coral'
                         : item.type === 'peer_review'
-                        ? 'neutral'
+                        ? 'violet'
                         : 'success'
                     }
                     size="sm"
@@ -518,9 +527,9 @@ export const SkillsPage: React.FC = () => {
                     {item.type.replace('_', ' ')}
                   </Badge>
                 </div>
-                <span className="text-slate-500 font-medium">{item.skill}</span>
+                <span className="text-[#53617B] font-medium">{item.skill}</span>
               </div>
-              <p className="text-xs text-slate-600 mt-1 pl-0 leading-relaxed">
+              <p className="text-xs text-[#53617B] mt-1 leading-relaxed">
                 {item.desc}
               </p>
             </div>
@@ -528,7 +537,7 @@ export const SkillsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 5. Skill Detail Modal (Section 16) */}
+      {/* 5. Skill Detail Modal */}
       {selectedSkill && (
         <Modal
           isOpen={!!selectedSkill}
@@ -537,7 +546,7 @@ export const SkillsPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <span>{selectedSkill.name}</span>
               <Badge
-                variant={selectedSkill.status === 'gap' ? 'warning' : 'success'}
+                variant={selectedSkill.status === 'gap' ? 'coral' : 'success'}
                 size="sm"
               >
                 {selectedSkill.level} — Evidence-backed estimate
@@ -546,17 +555,17 @@ export const SkillsPage: React.FC = () => {
           }
           subtitle={`Category: ${selectedSkill.category} • Confidence: ${selectedSkill.confidence}`}
         >
-          <div className="space-y-6 text-slate-800">
+          <div className="space-y-6 text-[#17213D]">
             {/* Why this level? */}
             <div>
-              <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+              <h4 className="text-xs font-bold text-[#53617B] uppercase tracking-wider mb-2">
                 Why this level?
               </h4>
               <ul className="space-y-2 text-xs">
                 {selectedSkill.whyThisLevel.map((reason, i) => (
-                  <li key={i} className="flex items-start gap-2 text-slate-700">
+                  <li key={i} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{reason}</span>
+                    <span className="leading-relaxed">{reason}</span>
                   </li>
                 ))}
               </ul>
@@ -564,7 +573,7 @@ export const SkillsPage: React.FC = () => {
 
             {/* Evidence items */}
             <div>
-              <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+              <h4 className="text-xs font-bold text-[#53617B] uppercase tracking-wider mb-2">
                 Verified Evidence ({selectedSkill.evidenceList.length})
               </h4>
               <div className="space-y-2.5">
@@ -581,26 +590,26 @@ export const SkillsPage: React.FC = () => {
             </div>
 
             {/* Improve this skill */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <h4 className="text-xs font-semibold text-slate-900 mb-1.5 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+            <div className="p-4 rounded-card bg-[#E9EDF6]/40 border border-[#D6DDEC]">
+              <h4 className="text-xs font-bold text-[#17213D] mb-1.5 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#657BFA]" />
                 <span>Improve {selectedSkill.name}</span>
               </h4>
-              <p className="text-xs text-slate-600 mb-3">
+              <p className="text-xs text-[#53617B] mb-3 leading-relaxed">
                 Focus on these high-leverage topics to advance to the next proficiency benchmark:
               </p>
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {selectedSkill.improvementTopics.map((topic) => (
                   <span
                     key={topic}
-                    className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700"
+                    className="px-2.5 py-1 rounded-md bg-white border border-[#D6DDEC] text-xs font-medium text-[#17213D]"
                   >
                     {topic}
                   </span>
                 ))}
               </div>
 
-              <div className="flex items-center gap-3 pt-2 border-t border-slate-200">
+              <div className="flex items-center gap-3 pt-3 border-t border-[#D6DDEC]">
                 <Button
                   variant="primary"
                   size="sm"
@@ -637,55 +646,55 @@ export const SkillsPage: React.FC = () => {
           title="Add Skill Evidence"
           subtitle="Submit a project URL, repository, or completed activity for verification"
         >
-          <div className="space-y-4 text-xs">
+          <div className="space-y-4 text-xs text-[#17213D]">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+              <label className="block font-semibold mb-1">
                 Evidence Type
               </label>
-              <select className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
-                <option>GitHub Project / Repository</option>
-                <option>Coding Challenge Completion</option>
-                <option>Peer Review Confirmation</option>
-                <option>Course Certificate / Learning Milestone</option>
+              <select className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-white text-[#17213D] text-xs focus:ring-2 focus:ring-[#657BFA]/30 focus:outline-none cursor-pointer">
+                <option className="bg-white">GitHub Project / Repository</option>
+                <option className="bg-white">Coding Challenge Completion</option>
+                <option className="bg-white">Peer Review Confirmation</option>
+                <option className="bg-white">Course Certificate / Learning Milestone</option>
               </select>
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+              <label className="block font-semibold mb-1">
                 Associated Skill
               </label>
-              <select className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
-                <option>React</option>
-                <option>REST APIs</option>
-                <option>C++</option>
-                <option>Data Structures & Algorithms</option>
-                <option>Git & GitHub</option>
+              <select className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-white text-[#17213D] text-xs focus:ring-2 focus:ring-[#657BFA]/30 focus:outline-none cursor-pointer">
+                <option className="bg-white">React</option>
+                <option className="bg-white">REST APIs</option>
+                <option className="bg-white">C++</option>
+                <option className="bg-white">Data Structures & Algorithms</option>
+                <option className="bg-white">Git & GitHub</option>
               </select>
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+              <label className="block font-semibold mb-1">
                 Evidence Title
               </label>
               <input
                 type="text"
                 placeholder="e.g. Built Express REST API for Task Management"
-                className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-white text-[#17213D] placeholder:text-[#53617B]/60 text-xs focus:ring-2 focus:ring-[#657BFA]/30 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">
+              <label className="block font-semibold mb-1">
                 Proof URL (Repository or Live Demo)
               </label>
               <input
                 type="url"
                 placeholder="https://github.com/your-username/project"
-                className="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full p-2.5 rounded-lg border border-[#D6DDEC] bg-white text-[#17213D] placeholder:text-[#53617B]/60 text-xs focus:ring-2 focus:ring-[#657BFA]/30 focus:outline-none"
               />
             </div>
 
-            <div className="pt-3 flex items-center justify-end gap-2 border-t border-slate-200">
+            <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#D6DDEC]">
               <Button
                 variant="outline"
                 size="sm"

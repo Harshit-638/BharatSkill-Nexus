@@ -1,7 +1,5 @@
 import fs from 'fs';
-import path from 'path';
-import { UserProfile, getUserById } from './userService.js';
-import { verifyAndSettlePayment, X402VerificationResult } from './x402Service.js';
+import { UserProfile } from './userService.js';
 import { resolveDataFilePath } from '../utils/dataPath.js';
 
 const getServicesFilePath = (): string => {
@@ -15,35 +13,9 @@ export interface AgentServiceItem {
   category: string;
   description: string;
   priceInr: number;
-  priceAlgo: string;
   executionTime: string;
   features: string[];
   samplePrompt: string;
-}
-
-export interface PaymentTransaction {
-  id: string;
-  serviceId: string;
-  serviceTitle: string;
-  amountInr: number;
-  amountAlgo: string;
-  protocol: string;
-  network: string;
-  status: 'settled' | 'pending' | 'failed';
-  txHash: string;
-  blockRound?: number;
-  facilitator: string;
-  loraExplorerUrl: string;
-  timestamp: string;
-  userId?: string;
-}
-
-export interface X402PaymentRequest {
-  serviceId: string;
-  userId?: string;
-  profile?: UserProfile;
-  mode?: 'demo' | 'testnet';
-  providedTxId?: string;
 }
 
 export interface PremiumReportResult {
@@ -58,12 +30,10 @@ export interface PremiumReportResult {
   strategicChecklist: string[];
   competitiveEdgeRating: string;
   estimatedStipendRange: string;
-  txHash?: string;
-  loraExplorerUrl?: string;
 }
 
 /**
- * Read all available premium agent services
+ * Read all available agent services from local data catalog
  */
 export function readServices(): AgentServiceItem[] {
   const filePath = getServicesFilePath();
@@ -94,39 +64,9 @@ export function getServiceById(id: string): AgentServiceItem | null {
 }
 
 /**
- * Process x402 payment settlement (Algorand TestNet / GoPlausible Facilitator)
+ * Generate diagnostic intelligence report for an agent service
  */
-export async function processX402Payment(req: X402PaymentRequest): Promise<PaymentTransaction> {
-  const service = getServiceById(req.serviceId);
-  const title = service ? service.title : 'Agent Intelligence Service';
-  const priceInr = service ? service.priceInr : 5;
-  const priceAlgo = service ? service.priceAlgo : '0.10 ALGO';
-
-  const mode = req.mode || 'demo';
-  const verification = await verifyAndSettlePayment(req.serviceId, priceAlgo, mode, req.providedTxId);
-
-  return {
-    id: `pay_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-    serviceId: req.serviceId,
-    serviceTitle: title,
-    amountInr: priceInr,
-    amountAlgo: priceAlgo,
-    protocol: verification.protocol,
-    network: verification.network,
-    status: 'settled',
-    txHash: verification.txId,
-    blockRound: verification.blockRound,
-    facilitator: verification.facilitator,
-    loraExplorerUrl: verification.loraExplorerUrl,
-    timestamp: verification.confirmedAt,
-    userId: req.userId
-  };
-}
-
-/**
- * Generate premium report for an unlocked service
- */
-export function generatePremiumResult(serviceId: string, profileInput?: UserProfile, txData?: PaymentTransaction): PremiumReportResult {
+export function generatePremiumResult(serviceId: string, profileInput?: UserProfile): PremiumReportResult {
   const service = getServiceById(serviceId);
   const title = service ? service.title : 'Deep Career Intelligence Report';
 
@@ -134,26 +74,21 @@ export function generatePremiumResult(serviceId: string, profileInput?: UserProf
   const skills = profileInput?.skills?.join(', ') || 'React, Python, TypeScript';
   const goal = profileInput?.careerGoal || 'Internship';
 
-  const txHash = txData?.txHash;
-  const loraExplorerUrl = txData?.loraExplorerUrl;
-
   switch (serviceId) {
     case 'srv_opp_optimization':
       return {
         serviceId,
         serviceTitle: title,
         generatedAt: new Date().toISOString(),
-        txHash,
-        loraExplorerUrl,
-        executiveBriefing: `Tailored pitch synthesis for ${name}. Your candidate profile ranks in the top 12% for full-stack and agentic hackathon challenges.`,
+        executiveBriefing: `Tailored pitch synthesis for ${name}. Your candidate profile ranks in the top 12% for full-stack and engineering challenges.`,
         keyInsights: [
           {
             heading: 'Custom Pitch Formulation',
-            detail: `“Proven builder with verified competencies in ${skills}. Deployed full-stack applications with modular TypeScript architectures and autonomous agentic workflows.”`
+            detail: `“Proven builder with verified competencies in ${skills}. Deployed full-stack applications with modular TypeScript architectures and structured workflows.”`
           },
           {
             heading: 'Interview Simulation Edge',
-            detail: 'Expect technical drill-downs on state management isolation, REST micro-escrow handling, and asynchronous event loops.'
+            detail: 'Expect technical drill-downs on state management isolation, modular service architecture, and asynchronous event loops.'
           }
         ],
         strategicChecklist: [
@@ -170,22 +105,20 @@ export function generatePremiumResult(serviceId: string, profileInput?: UserProf
         serviceId,
         serviceTitle: title,
         generatedAt: new Date().toISOString(),
-        txHash,
-        loraExplorerUrl,
         executiveBriefing: `Specialized project repository blueprints for ${name} targeting ${goal} in modern software engineering.`,
         keyInsights: [
           {
-            heading: 'Capstone Architecture: x402 Micro-Escrow Gateway',
-            detail: 'Build an Express middleware intercepting HTTP 402 headers, validating testnet transactions, and issuing stateless JSON web tokens.'
+            heading: 'Capstone Architecture: Modular API Gateway',
+            detail: 'Build an Express service architecture with type-safe routing, structured error middleware, and stateless authentication tokens.'
           },
           {
-            heading: 'Multi-Agent Skill Match Engine',
-            detail: 'Construct vector embedding cosine similarity matching between candidate skills and live GitHub opportunity issues.'
+            heading: 'Skill-to-Opportunity Engine',
+            detail: 'Implement structured similarity matching between candidate skills and live project opportunities.'
           }
         ],
         strategicChecklist: [
-          'Week 1-2: Implement Algorand testnet account creation & transaction broadcast scripts',
-          'Week 3-4: Build React interactive frontend with real-time SSE payment verification stream',
+          'Week 1-2: Implement database schema design and service layer abstractions',
+          'Week 3-4: Build React interactive frontend with real-time UI feedback',
           'Week 5-6: Write automated integration test suite with >80% coverage'
         ],
         competitiveEdgeRating: '95th Percentile',
@@ -197,22 +130,20 @@ export function generatePremiumResult(serviceId: string, profileInput?: UserProf
         serviceId,
         serviceTitle: title,
         generatedAt: new Date().toISOString(),
-        txHash,
-        loraExplorerUrl,
-        executiveBriefing: `Instant re-calibration complete for ${name}. Recalculated 14 opportunities with fresh weights.`,
+        executiveBriefing: `Instant re-calibration complete for ${name}. Recalculated opportunity match scores with fresh profile weights.`,
         keyInsights: [
           {
             heading: 'Opportunity Readiness Recalibration',
-            detail: 'Readiness index boosted to 84% following recent project graph verification.'
+            detail: 'Readiness index boosted to 84% following recent project verification.'
           },
           {
             heading: 'Unlocked Tier Status',
-            detail: 'Unlocked 2 additional hackathon challenges in Web3 & Agentic AI domains.'
+            detail: 'Unlocked 2 additional challenge milestones in modern engineering domains.'
           }
         ],
         strategicChecklist: [
-          'Apply immediately to AI Innovation Challenge to secure early submission review',
-          'Share SkillCredits contribution badge on social profiles'
+          'Apply directly to priority opportunities to secure early review',
+          'Share SkillCredits contribution milestones on community profile'
         ],
         competitiveEdgeRating: '88th Percentile',
         estimatedStipendRange: '₹25,000 - ₹35,000 / month'
@@ -224,23 +155,21 @@ export function generatePremiumResult(serviceId: string, profileInput?: UserProf
         serviceId,
         serviceTitle: title,
         generatedAt: new Date().toISOString(),
-        txHash,
-        loraExplorerUrl,
-        executiveBriefing: `Deep multi-dimensional positioning analysis for ${name}. Verified strengths in ${skills} position you exceptionally well for high-growth tech ecosystems.`,
+        executiveBriefing: `Deep multi-dimensional positioning analysis for ${name}. Verified strengths in ${skills} position you exceptionally well for top engineering internships.`,
         keyInsights: [
           {
             heading: 'Competitive Domain Positioning',
-            detail: 'Candidates with paired frontend (React/TypeScript) and AI foundation skills represent only 14% of applicants, granting significant leverage in hackathon team formation.'
+            detail: 'Candidates with paired frontend (React/TypeScript) and modern backend skills represent only 14% of applicants, granting significant advantage in hackathons and internships.'
           },
           {
             heading: 'Ecosystem Value Capture',
-            detail: 'Transitioning from learning consumer to peer contributor increases hiring manager outreach by 4.1x.'
+            detail: 'Transitioning from learning consumer to peer contributor increases profile visibility by 4.1x.'
           }
         ],
         strategicChecklist: [
           'Publish 1 open-source component kit to BharatSkill community repository',
           'Complete 2 peer code reviews to achieve Community Contributor badge',
-          'Deploy capstone project on live testnet environment'
+          'Deploy capstone project on a live staging environment'
         ],
         competitiveEdgeRating: '94th Percentile',
         estimatedStipendRange: '₹30,000 - ₹50,000 / month'

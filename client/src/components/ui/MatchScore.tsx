@@ -3,12 +3,6 @@ import { Check, AlertTriangle, X } from 'lucide-react';
 
 export type MatchTier = 'Strong' | 'Partial' | 'Missing';
 
-interface MatchBreakdownItem {
-  label: string;
-  status: MatchTier;
-  detail?: string;
-}
-
 interface MatchScoreProps {
   score: number;
   explanation?: string;
@@ -35,19 +29,19 @@ export const MatchScore: React.FC<MatchScoreProps> = ({
   className = '',
 }) => {
   const getScoreColor = (val: number) => {
-    if (val >= 85) return 'text-emerald-700 bg-emerald-50 border-emerald-200';
-    if (val >= 65) return 'text-amber-700 bg-amber-50 border-amber-200';
-    return 'text-slate-700 bg-slate-100 border-slate-200';
+    if (val >= 85) return 'text-[#166534] bg-[#DCFCE7] border-[#86EFAC]';
+    if (val >= 65) return 'text-[#92400E] bg-[#FEF3C7] border-[#FDE68A]';
+    return 'text-[#17213D] bg-[#DDE2FF] border-[#657BFA]/30';
   };
 
   const getStatusIcon = (status: MatchTier) => {
     switch (status) {
       case 'Strong':
-        return <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[2.5]" />;
+        return <Check className="w-3.5 h-3.5 text-[#166534] stroke-[2.5]" />;
       case 'Partial':
-        return <AlertTriangle className="w-3.5 h-3.5 text-amber-600 stroke-[2.5]" />;
+        return <AlertTriangle className="w-3.5 h-3.5 text-[#92400E] stroke-[2.5]" />;
       case 'Missing':
-        return <X className="w-3.5 h-3.5 text-rose-600 stroke-[2.5]" />;
+        return <X className="w-3.5 h-3.5 text-[#991B1B] stroke-[2.5]" />;
     }
   };
 
@@ -71,15 +65,15 @@ export const MatchScore: React.FC<MatchScoreProps> = ({
   }
 
   return (
-    <div className={`p-4 bg-slate-50/80 rounded-xl border border-slate-200 ${className}`}>
-      <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-200">
+    <div className={`p-4 bg-[#F8FAFC] rounded-card border border-[#D6DDEC] ${className}`}>
+      <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#D6DDEC]">
         <div>
-          <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+          <span className="text-xs font-medium text-[#53617B] uppercase tracking-wider">
             Match Assessment
           </span>
-          <div className="text-2xl font-bold text-slate-900 mt-0.5 flex items-baseline gap-2">
+          <div className="text-2xl font-bold text-[#17213D] mt-0.5 flex items-baseline gap-2">
             <span>{score}% Match</span>
-            <span className="text-xs font-normal text-slate-500">
+            <span className="text-xs font-normal text-[#53617B]">
               {score >= 85 ? 'High Fit' : score >= 65 ? 'Moderate Fit' : 'Foundation Level'}
             </span>
           </div>
@@ -95,39 +89,39 @@ export const MatchScore: React.FC<MatchScoreProps> = ({
       </div>
 
       {/* Structured 4-pillar explainable breakdown */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-3 text-xs border-b border-slate-200">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-3 text-xs border-b border-[#D6DDEC]">
         <div className="flex items-center gap-1.5">
           {getStatusIcon(breakdown.skills || 'Strong')}
-          <span className="text-slate-600">Skills:</span>
-          <span className="font-semibold text-slate-900">
+          <span className="text-[#53617B]">Skills:</span>
+          <span className="font-semibold text-[#17213D]">
             {getStatusLabel(breakdown.skills || 'Strong', 'Skills')}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
           {getStatusIcon(breakdown.evidence || 'Strong')}
-          <span className="text-slate-600">Evidence:</span>
-          <span className="font-semibold text-slate-900">
+          <span className="text-[#53617B]">Evidence:</span>
+          <span className="font-semibold text-[#17213D]">
             {getStatusLabel(breakdown.evidence || 'Strong', 'Evidence')}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
           {getStatusIcon(breakdown.eligibility || 'Strong')}
-          <span className="text-slate-600">Eligibility:</span>
-          <span className="font-semibold text-slate-900">
+          <span className="text-[#53617B]">Eligibility:</span>
+          <span className="font-semibold text-[#17213D]">
             {getStatusLabel(breakdown.eligibility || 'Strong', 'Eligibility')}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
           {getStatusIcon(breakdown.experience || 'Partial')}
-          <span className="text-slate-600">Experience:</span>
-          <span className="font-semibold text-slate-900">
+          <span className="text-[#53617B]">Experience:</span>
+          <span className="font-semibold text-[#17213D]">
             {getStatusLabel(breakdown.experience || 'Partial', 'Experience')}
           </span>
         </div>
       </div>
 
       {explanation && (
-        <p className="text-xs text-slate-600 pt-2.5 leading-relaxed">
+        <p className="text-xs text-[#53617B] pt-2.5 leading-relaxed">
           {explanation}
         </p>
       )}
